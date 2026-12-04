@@ -3,6 +3,9 @@ import styled, { css } from 'styled-components';
 import { media } from '@styles/breakpoints';
 
 const BOTTOM_NAV_HEIGHT = '64px';
+
+/** Distância do fim da tela até o topo da barra inferior do celular, já com a área do gesto (`safe-area`). */
+export const BOTTOM_NAV_OFFSET = `calc(${BOTTOM_NAV_HEIGHT} + env(safe-area-inset-bottom))`;
 const SIDEBAR_WIDTH = '248px';
 
 export const Shell = styled.div`

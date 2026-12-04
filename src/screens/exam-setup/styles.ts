@@ -55,10 +55,20 @@ export const ModeDescription = styled.p`
   line-height: 1.5;
 `;
 
+/** Matéria e quantidade lado a lado só quando o cartão é largo; no celular, um embaixo do outro. */
 export const ModeOptions = styled.div`
-  display: grid;
-  grid-template-columns: 2fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: ${({ theme }) => theme.space[2]};
+
+  > * {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+
+  > *:first-child {
+    flex: 2 1 200px;
+  }
 `;
 
 export const Notice = styled.p`

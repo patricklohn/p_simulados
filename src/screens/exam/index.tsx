@@ -4,11 +4,21 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { LuArrowLeft, LuArrowRight, LuCircleCheck, LuCloud, LuCloudOff, LuFlag, LuTimer } from 'react-icons/lu';
+import {
+  LuArrowLeft,
+  LuArrowRight,
+  LuCircleCheck,
+  LuCloud,
+  LuCloudOff,
+  LuFlag,
+  LuLayoutGrid,
+  LuTimer,
+} from 'react-icons/lu';
 import { AnswerGrid } from '@components/answer-grid';
 import { Button } from '@components/button';
 import { ConfirmDialog } from '@components/confirm-dialog';
 import { EmptyState } from '@components/empty-state';
+import { Modal } from '@components/modal';
 import { ProgressBar } from '@components/progress-bar';
 import { QuestionCard } from '@components/question-card';
 import { Spinner } from '@components/spinner';
@@ -22,7 +32,20 @@ import { ROUTES, examResultRoute } from '@shell/routes';
 import type { iExamSession } from '@/types/exam';
 import type { tAlternativeKey } from '@/types/question';
 import { formatClock } from '@utils/format-duration';
-import { Layout, Main, Nav, SaveStatus, Side, SideCard, Timer, TopBar } from './styles';
+import {
+  GridButtonSlot,
+  Layout,
+  Main,
+  Nav,
+  NavLabel,
+  SaveStatus,
+  Side,
+  SideCard,
+  Timer,
+  Title,
+  TopBar,
+  WideLabel,
+} from './styles';
 
 const KEYS: tAlternativeKey[] = ['A', 'B', 'C', 'D', 'E'];
 const MODE_TITLE = { completo: 'Prova completa', materia: 'Simulado por matéria', rapido: 'Simulado rápido' } as const;
@@ -74,6 +97,7 @@ function ExamRunner({ session }: { session: iExamSession }) {
   const [flagged, setFlagged] = useState(exam.flagged);
   const [currentIndex, setCurrentIndex] = useState(Math.min(exam.currentIndex, questions.length - 1));
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [isFinishing, setIsFinishing] = useState(false);
   const [saveState, setSaveState] = useState<'saved' | 'saving' | 'error'>('saved');
 
@@ -185,13 +209,52 @@ function ExamRunner({ session }: { session: iExamSession }) {
   const blanks = total - answeredCount;
   const isLowTime = remaining < 10 * 60;
 
+  /** Progresso, cartão-resposta, entrega e status do salvamento: ao lado no desktop, em bottom sheet no celular. */
+  const renderPanel = (onPick?: () => void) => (
+    <>
+      <ProgressBar
+        label="Respondidas"
+        value={total ? answeredCount / total : 0}
+        valueText={`${answeredCount} de ${total}`}
+      />
+      <AnswerGrid
+        total={total}
+        currentIndex={currentIndex}
+        isAnswered={(index) => answers[questions[index].id] !== undefined}
+        isFlagged={(index) => flagged.includes(questions[index].id)}
+        onSelect={(index) => {
+          goTo(index);
+          onPick?.();
+        }}
+      />
+      <Button
+        variant="secondary"
+        isFullWidth
+        onClick={() => {
+          onPick?.();
+          setIsConfirmOpen(true);
+        }}
+      >
+        Entregar prova
+      </Button>
+      <SaveStatus $isError={saveState === 'error'} role="status">
+        {saveState === 'error' ? <LuCloudOff aria-hidden /> : <LuCloud aria-hidden />}
+        {saveState === 'saving'
+          ? 'Salvando...'
+          : saveState === 'error'
+            ? 'Sem conexão: as respostas serão enviadas na entrega'
+            : 'Respostas salvas (dá para continuar em outro aparelho)'}
+      </SaveStatus>
+    </>
+  );
+
   return (
     <>
       <TopBar>
-        <div>
+        <Title title={exam.subjectId ? `${MODE_TITLE[exam.mode]} · ${subjectName(exam.subjectId)}` : undefined}>
           <strong>{MODE_TITLE[exam.mode]}</strong>
           {exam.subjectId && <span> · {subjectName(exam.subjectId)}</span>}
-        </div>
+        </Title>
         <Timer $isLow={isLowTime} role="timer" aria-label={`Tempo restante: ${formatClock(remaining)}`}>
           <LuTimer aria-hidden /> {formatClock(remaining)}
         </Timer>
@@ -212,19 +275,45 @@ function ExamRunner({ session }: { session: iExamSession }) {
               icon={<LuArrowLeft aria-hidden />}
               onClick={() => goTo(currentIndex - 1)}
               disabled={currentIndex === 0}
+              aria-label="Questão anterior"
             >
-              Anterior
+              <WideLabel>Anterior</WideLabel>
             </Button>
-            <Button variant={isFlagged ? 'secondary' : 'ghost'} icon={<LuFlag aria-hidden />} onClick={toggleFlag}>
-              {isFlagged ? 'Marcada' : 'Revisar'}
+            <Button
+              variant={isFlagged ? 'secondary' : 'ghost'}
+              icon={<LuFlag aria-hidden />}
+              onClick={toggleFlag}
+              aria-pressed={isFlagged}
+              aria-label={isFlagged ? 'Desmarcar revisão' : 'Marcar para revisar'}
+            >
+              <WideLabel>{isFlagged ? 'Marcada' : 'Revisar'}</WideLabel>
             </Button>
+            <GridButtonSlot>
+              <Button
+                variant="ghost"
+                icon={<LuLayoutGrid aria-hidden />}
+                onClick={() => setIsPanelOpen(true)}
+                aria-label={`Cartão-resposta: questão ${currentIndex + 1} de ${total}`}
+                aria-haspopup="dialog"
+              >
+                {currentIndex + 1}/{total}
+              </Button>
+            </GridButtonSlot>
             {currentIndex < total - 1 ? (
-              <Button icon={<LuArrowRight aria-hidden />} onClick={() => goTo(currentIndex + 1)}>
-                Próxima
+              <Button
+                icon={<LuArrowRight aria-hidden />}
+                onClick={() => goTo(currentIndex + 1)}
+                aria-label="Próxima questão"
+              >
+                <NavLabel>Próxima</NavLabel>
               </Button>
             ) : (
-              <Button icon={<LuCircleCheck aria-hidden />} onClick={() => setIsConfirmOpen(true)}>
-                Finalizar
+              <Button
+                icon={<LuCircleCheck aria-hidden />}
+                onClick={() => setIsConfirmOpen(true)}
+                aria-label="Finalizar prova"
+              >
+                <NavLabel>Finalizar</NavLabel>
               </Button>
             )}
           </Nav>
@@ -232,33 +321,15 @@ function ExamRunner({ session }: { session: iExamSession }) {
 
         <Side>
           <SideCard>
-            <ProgressBar
-              label="Respondidas"
-              value={total ? answeredCount / total : 0}
-              valueText={`${answeredCount} de ${total}`}
-            />
-            <AnswerGrid
-              total={total}
-              currentIndex={currentIndex}
-              isAnswered={(index) => answers[questions[index].id] !== undefined}
-              isFlagged={(index) => flagged.includes(questions[index].id)}
-              onSelect={goTo}
-            />
-            <Button variant="secondary" isFullWidth onClick={() => setIsConfirmOpen(true)}>
-              Entregar prova
-            </Button>
-            <SaveStatus $isError={saveState === 'error'} role="status">
-              {saveState === 'error' ? <LuCloudOff aria-hidden /> : <LuCloud aria-hidden />}
-              {saveState === 'saving'
-                ? 'Salvando...'
-                : saveState === 'error'
-                  ? 'Sem conexão: as respostas serão enviadas na entrega'
-                  : 'Respostas salvas (dá para continuar em outro aparelho)'}
-            </SaveStatus>
+            {renderPanel()}
             <small>Atalhos: teclas A a E marcam a resposta; setas mudam de questão.</small>
           </SideCard>
         </Side>
       </Layout>
+
+      <Modal isOpen={isPanelOpen} onClose={() => setIsPanelOpen(false)} title="Cartão-resposta">
+        <SideCard as="div">{renderPanel(() => setIsPanelOpen(false))}</SideCard>
+      </Modal>
 
       <ConfirmDialog
         isOpen={isConfirmOpen}

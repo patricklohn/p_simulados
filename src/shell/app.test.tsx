@@ -198,7 +198,11 @@ describe('app', () => {
     await user.click(options[0]);
     expect(options[0]).toHaveAttribute('aria-checked', 'true');
 
-    await user.click(screen.getByRole('button', { name: 'Entregar prova' }));
+    // No celular o cartão-resposta (com o "Entregar prova") abre num bottom sheet
+    await user.click(screen.getByRole('button', { name: /Cartão-resposta/ }));
+    await user.click(
+      within(screen.getByRole('dialog', { name: 'Cartão-resposta' })).getByRole('button', { name: 'Entregar prova' })
+    );
     await user.click(screen.getByRole('button', { name: 'Entregar e ver nota' }));
     await waitFor(() => expect(mockNavigation.replace).toHaveBeenCalledWith(`${ROUTES.examResult}?id=${EXAM.id}`));
     const finishCall = api.mock.calls.find(([url]) => String(url).endsWith('/entregar'));

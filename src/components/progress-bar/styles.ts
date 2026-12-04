@@ -15,9 +15,16 @@ export const Row = styled.div`
   gap: ${({ theme }) => theme.space[2]};
   font-size: ${({ theme }) => theme.font.size.sm};
   color: ${({ theme }) => theme.colors.textMuted};
+
+  /* O valor ("3 de 12") nunca quebra; quem quebra é o rótulo */
+  > span:last-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
 `;
 
 export const Label = styled.span`
+  min-width: 0;
   color: ${({ theme }) => theme.colors.text};
   font-weight: ${({ theme }) => theme.font.weight.medium};
 `;

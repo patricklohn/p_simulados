@@ -21,6 +21,8 @@ import {
   UserName,
 } from './styles';
 
+export { BOTTOM_NAV_OFFSET, TOPBAR_OFFSET } from './styles';
+
 export interface iNavItem {
   to: string;
   label: string;
