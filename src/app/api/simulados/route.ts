@@ -1,25 +1,26 @@
+import { requireSimuladoContext } from '@server/context';
 import { HTTP_STATUS } from '@server/errors';
 import { noContent, ok, parseBody, route } from '@server/http';
 import { createExamSchema } from '@server/schemas';
-import { AuthService } from '@server/services/auth';
 import { ExamService } from '@server/services/exam';
 
-/** Simulado em andamento e histórico. */
-export const GET = route(async (request) => {
-  const user = await AuthService.requireUser(request);
-  return ok(await ExamService.overview(user.uuid));
-});
+const scopeOf = async (request: Request) => {
+  const { user, simulado } = await requireSimuladoContext(request);
+  return { userUuid: user.uuid, simulado };
+};
 
-/** Começa um simulado: a API sorteia as questões e devolve sem gabarito. */
+/** Prova em andamento e histórico do simulado escolhido. */
+export const GET = route(async (request) => ok(await ExamService.overview(await scopeOf(request))));
+
+/** Começa uma prova: a API sorteia as questões e devolve sem gabarito. */
 export const POST = route(async (request) => {
-  const user = await AuthService.requireUser(request);
+  const scope = await scopeOf(request);
   const input = await parseBody(request, createExamSchema);
-  return ok(await ExamService.create(user.uuid, input), HTTP_STATUS.created);
+  return ok(await ExamService.create(scope, input), HTTP_STATUS.created);
 });
 
-/** Apaga o histórico de simulados entregues. */
+/** Apaga o histórico de provas entregues do simulado escolhido. */
 export const DELETE = route(async (request) => {
-  const user = await AuthService.requireUser(request);
-  await ExamService.clearHistory(user.uuid);
+  await ExamService.clearHistory(await scopeOf(request));
   return noContent();
 });

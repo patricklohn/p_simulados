@@ -11,6 +11,7 @@ import type {
   iExamSession,
 } from '@/types/exam';
 import type { tAlternativeKey, tDifficulty } from '@/types/question';
+import type { iCurrentSimulado } from '@/types/simulado';
 import type { tSubjectId } from '@/types/subject';
 import { HTTP_STATUS, ServiceError } from '../errors';
 import { QUICK_EXAM_SIZE, buildFullExam, buildQuickExam, buildSubjectExam, timeLimitFor } from '../rules/exam-builder';
@@ -19,6 +20,12 @@ import { ContentService } from './content';
 
 /** Tolerância depois do prazo para a última resposta chegar (rede lenta). */
 const SAVE_GRACE_MS = 60_000;
+
+/** Usuário e simulado da requisição (já conferidos em `requireSimuladoContext`). */
+export interface iExamScope {
+  userUuid: string;
+  simulado: iCurrentSimulado;
+}
 
 const notFound = () => new ServiceError(HTTP_STATUS.notFound, 'EXAM_NOT_FOUND', 'Simulado não encontrado.');
 
@@ -91,15 +98,19 @@ const toPublicQuestion = (row: tQuestionRow): iExamQuestion => ({
   dificuldade: row.difficulty as tDifficulty,
 });
 
-/** Simulados: a API sorteia as questões, guarda as respostas durante a prova e corrige na entrega. */
+/**
+ * Provas: a API sorteia as questões, guarda as respostas durante a prova e corrige na entrega. Tudo dentro do
+ * simulado (concurso) escolhido: cada simulado tem o seu histórico e a sua prova em andamento.
+ */
 export class ExamService {
-  /** Simulado em andamento e histórico. Prova com o prazo vencido é entregue antes. */
-  static async overview(userUuid: string): Promise<iExamOverview> {
-    await this.finishExpired(userUuid);
+  /** Prova em andamento e histórico. Prova com o prazo vencido é entregue antes. */
+  static async overview(scope: iExamScope): Promise<iExamOverview> {
+    await this.finishExpired(scope);
     const rows = await getDb()
       .selectFrom('exam')
       .selectAll()
-      .where('user_uuid', '=', userUuid)
+      .where('user_uuid', '=', scope.userUuid)
+      .where('simulado_id', '=', scope.simulado.id)
       .orderBy('started_at', 'desc')
       .limit(101)
       .execute();
@@ -128,13 +139,15 @@ export class ExamService {
    *
    * @throws {ServiceError} 409 `EXAM_IN_PROGRESS` · 422 `NOT_ENOUGH_QUESTIONS`
    */
-  static async create(userUuid: string, input: iCreateExamInput): Promise<iExamSession> {
+  static async create(scope: iExamScope, input: iCreateExamInput): Promise<iExamSession> {
     const db = getDb();
-    await this.finishExpired(userUuid);
+    const { userUuid, simulado } = scope;
+    await this.finishExpired(scope);
     const current = await db
       .selectFrom('exam')
       .select('uuid')
       .where('user_uuid', '=', userUuid)
+      .where('simulado_id', '=', simulado.id)
       .where('status', '=', eExamStatus.in_progress)
       .executeTakeFirst();
     if (current && !input.shouldReplaceCurrent) {
@@ -142,16 +155,23 @@ export class ExamService {
     }
 
     const [pool, seenRows, content] = await Promise.all([
-      db.selectFrom('question').select(['id', 'subject_id as subjectId']).where('is_active', '=', true).execute(),
+      db
+        .selectFrom('question')
+        .innerJoin('subject', 'subject.id', 'question.subject_id')
+        .select(['question.id', 'question.subject_id as subjectId'])
+        .where('subject.simulado_id', '=', simulado.id)
+        .where('question.is_active', '=', true)
+        .execute(),
       input.shouldPreferUnseen
         ? db
             .selectFrom('exam')
             .select('question_ids')
             .where('user_uuid', '=', userUuid)
+            .where('simulado_id', '=', simulado.id)
             .where('status', '=', eExamStatus.finished)
             .execute()
         : Promise.resolve([]),
-      ContentService.load(),
+      ContentService.load(simulado),
     ]);
     const seenIds = new Set(seenRows.flatMap((row) => row.question_ids));
     const subjectOrder = content.notice.provaObjetiva.distribuicao.map((item) => item.materia);
@@ -184,6 +204,7 @@ export class ExamService {
         .insertInto('exam')
         .values({
           user_uuid: userUuid,
+          simulado_id: simulado.id,
           mode: input.mode as eExamMode,
           subject_id: input.mode === 'materia' ? (input.subjectId ?? null) : null,
           question_ids: JSON.stringify(picked.map((question) => question.id)),
@@ -199,28 +220,29 @@ export class ExamService {
   }
 
   /** Simulado do usuário: em andamento vem sem gabarito; entregue vem com resultado e gabarito comentado. */
-  static async get(userUuid: string, examId: string): Promise<iExamSession | iExamReview> {
-    let row = await this.findOwn(userUuid, examId);
+  static async get(scope: iExamScope, examId: string): Promise<iExamSession | iExamReview> {
+    let row = await this.findOwn(scope, examId);
     if (row.status === eExamStatus.in_progress && this.isExpired(row)) {
-      row = await this.finishRow(row);
+      row = await this.finishRow(scope, row);
     }
     if (row.status === eExamStatus.finished) {
-      return this.review(row);
+      return this.review(scope, row);
     }
     return { exam: toExam(row), questions: (await loadQuestions(row.question_ids)).map(toPublicQuestion) };
   }
 
   /** Último simulado entregue (tela de resultado sem id). */
-  static async lastReview(userUuid: string): Promise<iExamReview | null> {
+  static async lastReview(scope: iExamScope): Promise<iExamReview | null> {
     const row = await getDb()
       .selectFrom('exam')
       .selectAll()
-      .where('user_uuid', '=', userUuid)
+      .where('user_uuid', '=', scope.userUuid)
+      .where('simulado_id', '=', scope.simulado.id)
       .where('status', '=', eExamStatus.finished)
       .orderBy('finished_at', 'desc')
       .limit(1)
       .executeTakeFirst();
-    return row ? this.review(row) : null;
+    return row ? this.review(scope, row) : null;
   }
 
   /**
@@ -229,11 +251,11 @@ export class ExamService {
    * @throws {ServiceError} 409 `EXAM_FINISHED` · 422 `INVALID_ANSWERS`
    */
   static async saveProgress(
-    userUuid: string,
+    scope: iExamScope,
     examId: string,
     input: { answers?: Record<string, tAlternativeKey>; flagged?: string[]; currentIndex?: number }
   ): Promise<{ saved: true }> {
-    const row = await this.findOwn(userUuid, examId);
+    const row = await this.findOwn(scope, examId);
     if (row.status !== eExamStatus.in_progress || Date.now() > row.deadline_at.getTime() + SAVE_GRACE_MS) {
       throw new ServiceError(HTTP_STATUS.conflict, 'EXAM_FINISHED', 'Este simulado já foi entregue.');
     }
@@ -258,37 +280,40 @@ export class ExamService {
    * @throws {ServiceError} 422 `INVALID_ANSWERS`
    */
   static async finish(
-    userUuid: string,
+    scope: iExamScope,
     examId: string,
     input: { answers?: Record<string, tAlternativeKey>; flagged?: string[] }
   ): Promise<iExamReview> {
-    const row = await this.findOwn(userUuid, examId);
+    const row = await this.findOwn(scope, examId);
     if (row.status === eExamStatus.finished) {
-      return this.review(row);
+      return this.review(scope, row);
     }
     // Respostas enviadas depois do prazo (+ tolerância) não valem: fica o que estava salvo
     const isOnTime = Date.now() <= row.deadline_at.getTime() + SAVE_GRACE_MS;
     if (isOnTime) this.assertBelongs(row, input.answers, input.flagged);
     const answers = isOnTime && input.answers ? input.answers : row.answers;
     const flagged = isOnTime && input.flagged ? input.flagged : row.flagged;
-    return this.review(await this.finishRow({ ...row, answers, flagged }));
+    return this.review(scope, await this.finishRow(scope, { ...row, answers, flagged }));
   }
 
   /** Descarta o simulado em andamento (não entra no histórico). */
-  static async discard(userUuid: string, examId: string): Promise<void> {
+  static async discard(scope: iExamScope, examId: string): Promise<void> {
+    if (!/^[0-9a-f-]{36}$/i.test(examId)) return;
     await getDb()
       .deleteFrom('exam')
       .where('uuid', '=', examId)
-      .where('user_uuid', '=', userUuid)
+      .where('user_uuid', '=', scope.userUuid)
+      .where('simulado_id', '=', scope.simulado.id)
       .where('status', '=', eExamStatus.in_progress)
       .execute();
   }
 
-  /** Apaga o histórico de simulados entregues. */
-  static async clearHistory(userUuid: string): Promise<void> {
+  /** Apaga o histórico de provas entregues do simulado. */
+  static async clearHistory(scope: iExamScope): Promise<void> {
     await getDb()
       .deleteFrom('exam')
-      .where('user_uuid', '=', userUuid)
+      .where('user_uuid', '=', scope.userUuid)
+      .where('simulado_id', '=', scope.simulado.id)
       .where('status', '=', eExamStatus.finished)
       .execute();
   }
@@ -297,7 +322,7 @@ export class ExamService {
     return Date.now() > row.deadline_at.getTime() + SAVE_GRACE_MS;
   }
 
-  private static async findOwn(userUuid: string, examId: string): Promise<tExamSelectable> {
+  private static async findOwn({ userUuid, simulado }: iExamScope, examId: string): Promise<tExamSelectable> {
     // uuid inválido derrubaria a query: trata como inexistente
     if (!/^[0-9a-f-]{36}$/i.test(examId)) throw notFound();
     const row = await getDb()
@@ -305,6 +330,7 @@ export class ExamService {
       .selectAll()
       .where('uuid', '=', examId)
       .where('user_uuid', '=', userUuid)
+      .where('simulado_id', '=', simulado.id)
       .executeTakeFirst();
     if (!row) throw notFound();
     return row;
@@ -319,20 +345,24 @@ export class ExamService {
     }
   }
 
-  private static async finishExpired(userUuid: string) {
+  private static async finishExpired(scope: iExamScope) {
     const expired = await getDb()
       .selectFrom('exam')
       .selectAll()
-      .where('user_uuid', '=', userUuid)
+      .where('user_uuid', '=', scope.userUuid)
+      .where('simulado_id', '=', scope.simulado.id)
       .where('status', '=', eExamStatus.in_progress)
       .where('deadline_at', '<', new Date(Date.now() - SAVE_GRACE_MS))
       .execute();
-    for (const row of expired) await this.finishRow(row);
+    for (const row of expired) await this.finishRow(scope, row);
   }
 
   /** Corrige e grava o resultado. A correção usa o gabarito do banco, nunca o que vem do app. */
-  private static async finishRow(row: tExamSelectable): Promise<tExamSelectable> {
-    const [questions, context] = await Promise.all([loadQuestions(row.question_ids), ContentService.scoringContext()]);
+  private static async finishRow(scope: iExamScope, row: tExamSelectable): Promise<tExamSelectable> {
+    const [questions, context] = await Promise.all([
+      loadQuestions(row.question_ids),
+      ContentService.scoringContext(scope.simulado),
+    ]);
     const result = scoreExam(
       { questionIds: row.question_ids, answers: row.answers },
       new Map(questions.map((q) => [q.id, { materia: q.subject_id as tSubjectId, correta: q.correct_option }])),
@@ -358,8 +388,11 @@ export class ExamService {
       .executeTakeFirstOrThrow();
   }
 
-  private static async review(row: tExamSelectable): Promise<iExamReview> {
-    const [questions, context] = await Promise.all([loadQuestions(row.question_ids), ContentService.scoringContext()]);
+  private static async review(scope: iExamScope, row: tExamSelectable): Promise<iExamReview> {
+    const [questions, context] = await Promise.all([
+      loadQuestions(row.question_ids),
+      ContentService.scoringContext(scope.simulado),
+    ]);
     const result = scoreExam(
       { questionIds: row.question_ids, answers: row.answers },
       new Map(questions.map((q) => [q.id, { materia: q.subject_id as tSubjectId, correta: q.correct_option }])),

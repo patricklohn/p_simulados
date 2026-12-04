@@ -1,9 +1,9 @@
+import { requireSimuladoContext } from '@server/context';
 import { ok, route } from '@server/http';
-import { AuthService } from '@server/services/auth';
 import { ContentService } from '@server/services/content';
 
-/** Todo o conteúdo do app (edital, cronograma, matérias, tópicos, redação e contagem de questões). */
+/** Conteúdo do simulado escolhido (edital, cronograma, matérias, tópicos, redação e contagem de questões). */
 export const GET = route(async (request) => {
-  await AuthService.requireUser(request);
-  return ok(await ContentService.load());
+  const { simulado } = await requireSimuladoContext(request);
+  return ok(await ContentService.load(simulado));
 });

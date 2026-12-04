@@ -2,12 +2,20 @@ import { z } from 'zod';
 
 const ALTERNATIVE = z.enum(['A', 'B', 'C', 'D', 'E']);
 const SUBJECT_ID = z.string().min(1).max(60);
+const SIMULADO_ID = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9-]*$/, 'Simulado inválido')
+  .max(60);
 
 export const registerSchema = z.object({
   name: z.string().trim().min(1, 'Informe seu nome').max(255),
   email: z.string().trim().toLowerCase().email('E-mail inválido').max(255),
   password: z.string().min(8, 'A senha precisa ter ao menos 8 caracteres').max(72, 'No máximo 72 caracteres'),
+  simuladoIds: z.array(SIMULADO_ID).min(1, 'Escolha ao menos um simulado').max(50),
 });
+
+/** Pedido de acesso ou troca do simulado atual. */
+export const simuladoSchema = z.object({ simuladoId: SIMULADO_ID });
 
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().min(1, 'Informe o e-mail').email('E-mail inválido'),

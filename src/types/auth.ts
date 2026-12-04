@@ -1,3 +1,5 @@
+import type { iUserSimulado } from './simulado';
+
 /** Sessão devolvida pelo login e pela renovação (mesmo formato do facilita_mei_api). */
 export interface iAuthSession {
   access_token: string;
@@ -14,4 +16,10 @@ export interface iMe {
   name: string;
   email: string;
   role: 'student' | 'admin';
+}
+
+/** `GET /api/auth/eu`: usuário com os simulados que pediu e o último usado. */
+export interface iMeDetails extends iMe {
+  simulados: iUserSimulado[];
+  lastSimuladoId: string | null;
 }

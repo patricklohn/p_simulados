@@ -3,29 +3,34 @@ import { sql } from 'kysely';
 import { getDb } from '@/database/db/kysely';
 import type { iContent } from '@/types/content';
 import type { iNotice } from '@/types/notice';
+import type { iCurrentSimulado } from '@/types/simulado';
 import type { tAreaId, tSubjectId } from '@/types/subject';
 import { HTTP_STATUS, ServiceError } from '../errors';
 import type { iScoringContext } from '../rules/scoring';
 
 /** Conteúdo muda pouco: cada instância do servidor guarda por alguns segundos para não consultar o banco sempre. */
 const CACHE_MS = 30_000;
-let cache: { content: iContent; loadedAt: number } | undefined;
+const cache = new Map<string, { content: tSimuladoContent; loadedAt: number }>();
 
-/** Conteúdo do app montado a partir do banco, no mesmo formato que as telas usam. */
+type tSimuladoContent = Omit<iContent, 'simulado'>;
+
+/** Conteúdo de um simulado montado a partir do banco, no mesmo formato que as telas usam. */
 export class ContentService {
-  static async load(): Promise<iContent> {
-    if (cache && Date.now() - cache.loadedAt < CACHE_MS) {
-      return cache.content;
+  static async load(simulado: iCurrentSimulado): Promise<iContent> {
+    const cached = cache.get(simulado.id);
+    if (cached && Date.now() - cached.loadedAt < CACHE_MS) {
+      return { simulado, ...cached.content };
     }
-    const content = await this.fetch();
-    cache = { content, loadedAt: Date.now() };
-    return content;
+    const content = await this.fetch(simulado.id);
+    cache.set(simulado.id, { content, loadedAt: Date.now() });
+    return { simulado, ...content };
   }
 
-  /** Áreas e ordem das matérias, para a correção. */
-  static async scoringContext(): Promise<iScoringContext> {
-    const { notice } = await this.load();
+  /** Áreas e ordem das matérias e a regra de aprovação do simulado, para a correção. */
+  static async scoringContext(simulado: iCurrentSimulado): Promise<iScoringContext> {
+    const { notice } = await this.load(simulado);
     return {
+      rules: simulado.rules,
       areaOfSubject: Object.fromEntries(
         notice.provaObjetiva.areas.flatMap((area) => area.materias.map((subjectId) => [subjectId, area.id]))
       ),
@@ -34,29 +39,46 @@ export class ContentService {
     };
   }
 
-  private static async fetch(): Promise<iContent> {
+  private static async fetch(simuladoId: string): Promise<tSimuladoContent> {
     const db = getDb();
     const [contest, areas, subjects, topics, groups, events, tafTests, guide, themes, counts] = await Promise.all([
-      db.selectFrom('contest').selectAll().where('id', '=', 1).executeTakeFirst(),
-      db.selectFrom('area').selectAll().orderBy('position').execute(),
-      db.selectFrom('subject').selectAll().orderBy('position').execute(),
-      db.selectFrom('topic').selectAll().orderBy('subject_id').orderBy('position').execute(),
-      db.selectFrom('schedule_group').selectAll().orderBy('position').execute(),
+      db.selectFrom('contest').selectAll().where('simulado_id', '=', simuladoId).executeTakeFirst(),
+      db.selectFrom('area').selectAll().where('simulado_id', '=', simuladoId).orderBy('position').execute(),
+      db.selectFrom('subject').selectAll().where('simulado_id', '=', simuladoId).orderBy('position').execute(),
+      db
+        .selectFrom('topic')
+        .innerJoin('subject', 'subject.id', 'topic.subject_id')
+        .selectAll('topic')
+        .where('subject.simulado_id', '=', simuladoId)
+        .orderBy('topic.subject_id')
+        .orderBy('topic.position')
+        .execute(),
+      db.selectFrom('schedule_group').selectAll().where('simulado_id', '=', simuladoId).orderBy('position').execute(),
       db
         .selectFrom('schedule_event')
-        .selectAll()
-        .orderBy('group_id')
-        .orderBy('position')
-        .orderBy('starts_on')
+        .innerJoin('schedule_group', 'schedule_group.id', 'schedule_event.group_id')
+        .selectAll('schedule_event')
+        .where('schedule_group.simulado_id', '=', simuladoId)
+        .orderBy('schedule_event.group_id')
+        .orderBy('schedule_event.position')
+        .orderBy('schedule_event.starts_on')
         .execute(),
-      db.selectFrom('taf_test').selectAll().orderBy('position').execute(),
-      db.selectFrom('essay_guide').selectAll().where('id', '=', 1).executeTakeFirst(),
-      db.selectFrom('essay_theme').selectAll().where('is_active', '=', true).orderBy('position').execute(),
+      db.selectFrom('taf_test').selectAll().where('simulado_id', '=', simuladoId).orderBy('position').execute(),
+      db.selectFrom('essay_guide').selectAll().where('simulado_id', '=', simuladoId).executeTakeFirst(),
+      db
+        .selectFrom('essay_theme')
+        .selectAll()
+        .where('simulado_id', '=', simuladoId)
+        .where('is_active', '=', true)
+        .orderBy('position')
+        .execute(),
       db
         .selectFrom('question')
-        .select(['subject_id', 'topic_id', sql<string>`count(*)`.as('count')])
-        .where('is_active', '=', true)
-        .groupBy(['subject_id', 'topic_id'])
+        .innerJoin('subject', 'subject.id', 'question.subject_id')
+        .select(['question.subject_id', 'question.topic_id', sql<string>`count(*)`.as('count')])
+        .where('subject.simulado_id', '=', simuladoId)
+        .where('question.is_active', '=', true)
+        .groupBy(['question.subject_id', 'question.topic_id'])
         .execute(),
     ]);
 
@@ -64,7 +86,7 @@ export class ContentService {
       throw new ServiceError(
         HTTP_STATUS.notFound,
         'CONTENT_NOT_LOADED',
-        'O conteúdo ainda não foi carregado no banco (pnpm migrate:seed 01_content).'
+        `O conteúdo deste simulado ainda não foi carregado no banco (pnpm migrate:seed 01_content --simulado=${simuladoId}).`
       );
     }
 
@@ -163,6 +185,7 @@ export class ContentService {
             referencias: topic.legal_refs,
           })),
       })),
+      hasEssay: Boolean(guide),
       essay: {
         orientacoes: guide?.guidelines ?? [],
         criterios: guide?.criteria ?? [],

@@ -2,12 +2,13 @@ import 'server-only';
 import { Env } from '@/configs/env';
 import { getDb, type tTransactionTrx } from '@/database/db/kysely';
 import { eUserRole, eUserStatus } from '@/database/db/model';
-import type { iAuthSession, iMe } from '@/types/auth';
+import type { iAuthSession, iMe, iMeDetails } from '@/types/auth';
 import { HTTP_STATUS, ServiceError } from '../errors';
 import { eRefreshTokenState } from '../rules/refresh-token';
 import { type iAccessTokenPayload, signAccessToken, verifyAccessToken } from './jwt';
 import { comparePassword, getDummyHash, hashPassword } from './password';
 import { type iIssuedRefreshToken, RefreshTokenService } from './refresh-token';
+import { SimuladoService } from './simulado';
 
 /** Usuários que podem usar o app: ativos e não excluídos. */
 const activeUserQuery = (trx: tTransactionTrx = getDb()) =>
@@ -28,11 +29,22 @@ const INVALID_REFRESH = () =>
 /** Cadastro, login e sessões (access token JWT + refresh token rotativo). */
 export class AuthService {
   /**
-   * Cria o usuário com status `pending`: ele só consegue entrar depois de liberado no banco.
+   * Cria o usuário com status `pending` e os pedidos de acesso aos simulados escolhidos (também `pending`). Ele só
+   * consegue entrar depois de liberado no banco, e só usa os simulados liberados.
    *
-   * @throws {ServiceError} 409 `EMAIL_IN_USE`
+   * @throws {ServiceError} 409 `EMAIL_IN_USE` · 422 `SIMULADO_NOT_FOUND`
    */
-  static async register({ name, email, password }: { name: string; email: string; password: string }) {
+  static async register({
+    name,
+    email,
+    password,
+    simuladoIds,
+  }: {
+    name: string;
+    email: string;
+    password: string;
+    simuladoIds: string[];
+  }) {
     const exists = await getDb()
       .selectFrom('user')
       .select('uuid')
@@ -42,11 +54,18 @@ export class AuthService {
     if (exists) {
       throw new ServiceError(HTTP_STATUS.conflict, 'EMAIL_IN_USE', 'Este e-mail já tem cadastro.');
     }
+    const passwordHash = await hashPassword(password);
     const user = await getDb()
-      .insertInto('user')
-      .values({ name, email, password_hash: await hashPassword(password) })
-      .returning(['uuid', 'status'])
-      .executeTakeFirstOrThrow();
+      .transaction()
+      .execute(async (trx) => {
+        const created = await trx
+          .insertInto('user')
+          .values({ name, email, password_hash: passwordHash })
+          .returning(['uuid', 'status'])
+          .executeTakeFirstOrThrow();
+        await SimuladoService.request(created.uuid, simuladoIds, trx);
+        return created;
+      });
     return { uuid: user.uuid, status: user.status };
   }
 
@@ -132,6 +151,16 @@ export class AuthService {
       throw new ServiceError(HTTP_STATUS.unauthorized, 'UNAUTHORIZED', 'Sessão expirada. Entre de novo.');
     }
     return { uuid: user.uuid, name: user.name, email: user.email, role: user.role };
+  }
+
+  /** Usuário da sessão com os simulados que ele pediu (e o status de cada um) e o último usado. */
+  static async me(request: Request): Promise<iMeDetails> {
+    const user = await this.requireUser(request);
+    const [simulados, lastSimuladoId] = await Promise.all([
+      SimuladoService.listForUser(user.uuid),
+      SimuladoService.lastOf(user.uuid),
+    ]);
+    return { ...user, simulados, lastSimuladoId };
   }
 
   private static async toSession(payload: iAccessTokenPayload, refresh: iIssuedRefreshToken): Promise<iAuthSession> {

@@ -1,9 +1,10 @@
 import type { iExamResult } from '@/types/exam';
 import type { tAlternativeKey } from '@/types/question';
+import type { iSimuladoRules } from '@/types/simulado';
 import type { tAreaId, tSubjectId } from '@/types/subject';
 
-/** Nota mínima da objetiva: 50% dos pontos (item 8.4). */
-export const PASSING_PERCENT = 50;
+/** Regra padrão (a do PMSC, item 8.4): 50% dos pontos e nenhuma área zerada. */
+export const DEFAULT_RULES: iSimuladoRules = { minPercent: 50, noZeroArea: true };
 
 /** O que a correção precisa saber de cada questão. */
 export interface iScoringQuestion {
@@ -11,16 +12,18 @@ export interface iScoringQuestion {
   correta: tAlternativeKey;
 }
 
-/** Ordem e áreas das matérias, vindas do banco. */
+/** Ordem e áreas das matérias e a regra de aprovação do simulado, vindas do banco. */
 export interface iScoringContext {
   areaOfSubject: Record<string, tAreaId>;
   subjectOrder: string[];
   areaOrder: string[];
+  /** Sem regra, vale {@link DEFAULT_RULES}. */
+  rules?: iSimuladoRules;
 }
 
 /**
- * Corrige a prova. Aprovação segue o item 8.4 do edital: pelo menos 50% de acerto e nenhuma área de
- * conhecimento zerada (só conta área que tinha questão na prova).
+ * Corrige a prova. Aprovação segue a regra do simulado: acerto mínimo (`minPercent`) e, se `noZeroArea`, nenhuma
+ * área de conhecimento zerada (só conta área que tinha questão na prova).
  */
 export function scoreExam(
   exam: { questionIds: string[]; answers: Record<string, tAlternativeKey> },
@@ -57,7 +60,8 @@ export function scoreExam(
   const byArea = [...areaTotals.entries()]
     .map(([areaId, value]) => ({ areaId, ...value }))
     .sort((a, b) => context.areaOrder.indexOf(a.areaId) - context.areaOrder.indexOf(b.areaId));
-  const zeroedAreas = byArea.filter((area) => area.correct === 0).map((area) => area.areaId);
+  const rules = context.rules ?? DEFAULT_RULES;
+  const zeroedAreas = rules.noZeroArea ? byArea.filter((area) => area.correct === 0).map((area) => area.areaId) : [];
 
   return {
     correct,
@@ -66,6 +70,6 @@ export function scoreExam(
     bySubject,
     byArea,
     zeroedAreas,
-    isApproved: total > 0 && percent >= PASSING_PERCENT && zeroedAreas.length === 0,
+    isApproved: total > 0 && percent >= rules.minPercent && zeroedAreas.length === 0,
   };
 }

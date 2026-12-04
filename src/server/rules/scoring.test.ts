@@ -69,4 +69,16 @@ describe('scoreExam (item 8.4 do edital)', () => {
     expect(result.byArea.map((area) => area.areaId)).toEqual(['direito', 'legislacao', 'comuns']);
     expect(result.byArea[1]).toEqual({ areaId: 'legislacao', correct: 0, total: 2 });
   });
+
+  it('usa a regra do simulado: outro percentual mínimo e área zerada liberada', () => {
+    const answers = { c1: 'A', c2: 'A', l1: 'A', l2: 'A', p1: 'B', i1: 'C' } as const;
+    const rules = { minPercent: 60, noZeroArea: false };
+    const result = scoreExam({ questionIds: IDS, answers }, BY_ID, { ...CONTEXT, rules });
+
+    expect(result.zeroedAreas).toEqual([]);
+    expect(result.isApproved).toBe(true);
+    expect(
+      scoreExam({ questionIds: IDS, answers: { c1: 'A', l1: 'A', p1: 'A' } }, BY_ID, { ...CONTEXT, rules }).isApproved
+    ).toBe(false);
+  });
 });
