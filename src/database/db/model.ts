@@ -61,9 +61,42 @@ export interface iUser {
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
   deleted_at: Timestamp | null;
+  last_simulado_id: string | null;
 }
 
 export type tUserSelectable = Selectable<iUser>;
+
+/**
+ * Simulado (concurso) e o acesso de cada usuário
+ */
+export interface iSimuladoRules {
+  /** Percentual mínimo de acerto na objetiva. */
+  minPercent: number;
+  /** Zerar uma área de conhecimento reprova. */
+  noZeroArea: boolean;
+}
+
+export interface iSimulado {
+  id: string;
+  name: string;
+  short_name: string;
+  description: Generated<string>;
+  icon: string | null;
+  is_active: Generated<boolean>;
+  position: Generated<number>;
+  rules: Generated<JsonColumn<iSimuladoRules>>;
+  created_at: Generated<Timestamp>;
+  updated_at: Generated<Timestamp>;
+}
+
+export interface iUserSimulado {
+  user_uuid: string;
+  simulado_id: string;
+  status: Generated<eUserStatus>;
+  approved_at: Timestamp | null;
+  created_at: Generated<Timestamp>;
+  updated_at: Generated<Timestamp>;
+}
 
 /**
  * Refresh token
@@ -91,6 +124,7 @@ export interface iArea {
   position: Generated<number>;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
+  simulado_id: string;
 }
 
 export interface iSubject {
@@ -105,6 +139,7 @@ export interface iSubject {
   study_links: Generated<JsonColumn<{ titulo: string; url: string }[]>>;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
+  simulado_id: string;
 }
 
 export interface iTopic {
@@ -146,7 +181,7 @@ export interface iQuestion {
  * Edital
  */
 export interface iContest {
-  id: Generated<number>;
+  simulado_id: string;
   title: string;
   notice_code: string;
   organ: string;
@@ -187,6 +222,7 @@ export interface iScheduleGroup {
   position: Generated<number>;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
+  simulado_id: string;
 }
 
 export interface iScheduleEvent {
@@ -211,13 +247,14 @@ export interface iTafTest {
   position: Generated<number>;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
+  simulado_id: string;
 }
 
 /**
  * Redação
  */
 export interface iEssayGuide {
-  id: Generated<number>;
+  simulado_id: string;
   guidelines: Generated<JsonColumn<string[]>>;
   criteria: Generated<JsonColumn<{ id: string; titulo: string; descricao: string }[]>>;
   tips: Generated<JsonColumn<string[]>>;
@@ -236,6 +273,7 @@ export interface iEssayTheme {
   is_active: Generated<boolean>;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
+  simulado_id: string;
 }
 
 /**
@@ -285,6 +323,7 @@ export interface iExam {
   by_area: JsonColumn<(iScoreRow & { areaId: string })[]> | null;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
+  simulado_id: string;
 }
 
 export type tExamSelectable = Selectable<iExam>;
@@ -297,6 +336,7 @@ export interface DB {
   exam: iExam;
   question: iQuestion;
   refresh_token: iRefreshToken;
+  simulado: iSimulado;
   schedule_event: iScheduleEvent;
   schedule_group: iScheduleGroup;
   study_topic: iStudyTopic;
@@ -304,4 +344,5 @@ export interface DB {
   taf_test: iTafTest;
   topic: iTopic;
   user: iUser;
+  user_simulado: iUserSimulado;
 }

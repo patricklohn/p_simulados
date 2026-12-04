@@ -3,13 +3,31 @@ import type { Kysely } from 'kysely';
 import { getDb } from './kysely';
 import type { DB } from './model';
 
-type tSeedModule = { default: (db: Kysely<DB>) => Promise<void> };
+/** Opções `--chave=valor` da linha de comando (ex.: `--simulado=pmsc`). */
+export type tSeedOptions = Record<string, string>;
 
-/** `pnpm migrate:seed <nome>`: roda seeds de `src/database/seeds` (ex.: `pnpm migrate:seed 01_content`). */
+type tSeedModule = { default: (db: Kysely<DB>, options: tSeedOptions) => Promise<void> };
+
+/**
+ * `pnpm migrate:seed <nome> [--opcao=valor]`: roda seeds de `src/database/seeds`.
+ *
+ * @example
+ * pnpm migrate:seed 01_content                 # todos os simulados de seeds/data
+ * pnpm migrate:seed 01_content --simulado=pmsc # só um
+ */
 async function runSeed() {
-  const seedNames = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const seedNames = args.filter((arg) => !arg.startsWith('--'));
+  const options: tSeedOptions = Object.fromEntries(
+    args
+      .filter((arg) => arg.startsWith('--'))
+      .map((arg) => {
+        const [key, ...value] = arg.slice(2).split('=');
+        return [key, value.join('=')];
+      })
+  );
   if (seedNames.length === 0) {
-    console.error('❌ Informe ao menos um seed. Ex: pnpm migrate:seed 01_content');
+    console.error('❌ Informe ao menos um seed. Ex: pnpm migrate:seed 01_content --simulado=pmsc');
     process.exit(1);
   }
 
@@ -29,7 +47,7 @@ async function runSeed() {
         process.exit(1);
       }
       console.info(`🌱 Rodando seed: ${seedName}`);
-      await seedModule.default(db);
+      await seedModule.default(db, options);
       console.info(`✅ Seed "${seedName}" concluído`);
     }
   } finally {

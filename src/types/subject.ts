@@ -1,17 +1,8 @@
-/** Matérias da prova objetiva (ids usados nos JSON de `src/data`). */
-export type tSubjectId =
-  | 'direito-constitucional'
-  | 'direito-penal'
-  | 'direito-processual-penal'
-  | 'direito-penal-militar'
-  | 'legislacao-especial'
-  | 'legislacao-transito'
-  | 'legislacao-institucional'
-  | 'lingua-portuguesa'
-  | 'informatica';
+/** Id de uma matéria (ex.: `informatica`). Cada simulado tem as suas; em simulados novos, use um prefixo (`pf-informatica`). */
+export type tSubjectId = string;
 
-/** Áreas de conhecimento da Tabela 8.1. Zerar uma área reprova. */
-export type tAreaId = 'direito' | 'legislacao' | 'comuns';
+/** Id de uma área de conhecimento (ex.: `direito`). Pode reprovar quem zerar a área (regra do simulado). */
+export type tAreaId = string;
 
 /** Tópico do conteúdo programático, com o material de estudo. */
 export interface iTopic {

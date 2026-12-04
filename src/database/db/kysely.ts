@@ -5,15 +5,15 @@ import { createPool } from './pool';
 type tTransactionTrx = Kysely<DB>;
 
 declare global {
-  var pmscDb: Kysely<DB> | undefined;
+  var appDb: Kysely<DB> | undefined;
 }
 
 /**
  * Instância do Kysely, criada no primeiro uso e reaproveitada entre requisições (e entre recargas do `next dev`).
  */
 export function getDb(): Kysely<DB> {
-  globalThis.pmscDb ??= new Kysely<DB>({ dialect: new PostgresDialect({ pool: createPool() }) });
-  return globalThis.pmscDb;
+  globalThis.appDb ??= new Kysely<DB>({ dialect: new PostgresDialect({ pool: createPool() }) });
+  return globalThis.appDb;
 }
 
 export type { tTransactionTrx };

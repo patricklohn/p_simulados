@@ -1,13 +1,46 @@
-import { loadContentFiles } from './content-files';
+import { listSimuladoFolders, loadContentFiles } from './content-files';
 
 const KEYS = ['A', 'B', 'C', 'D', 'E'];
-const { notice, schedule, subjects, questions, essay } = loadContentFiles();
-const SUBJECT_IDS = notice.provaObjetiva.distribuicao.map((item) => item.materia);
+const SIMULADO_IDS = listSimuladoFolders();
 
-/** Confere os arquivos do seed inicial: um erro aqui quebraria a carga do banco. */
-describe('conteúdo do seed (seeds/data)', () => {
-  it('a distribuição do edital soma 60 questões', () => {
-    expect(notice.provaObjetiva.distribuicao.reduce((sum, item) => sum + item.questoes, 0)).toBe(60);
+it('existe ao menos um simulado em seeds/data', () => {
+  expect(SIMULADO_IDS.length).toBeGreaterThan(0);
+});
+
+it('ids de conteúdo não se repetem entre simulados (são globais no banco)', () => {
+  const seen = new Map<string, string>();
+  for (const simuladoId of SIMULADO_IDS) {
+    const { notice, subjects, questions } = loadContentFiles(simuladoId);
+    const ids = [
+      ...notice.provaObjetiva.areas.map((area) => `area:${area.id}`),
+      ...subjects.map((subject) => `subject:${subject.id}`),
+      ...subjects.flatMap((subject) => subject.topicos.map((topic) => `topic:${topic.id}`)),
+      ...questions.map((question) => `question:${question.id}`),
+    ];
+    for (const id of ids) {
+      expect(seen.get(id), `${id} em ${simuladoId}`).toBeUndefined();
+      seen.set(id, simuladoId);
+    }
+  }
+});
+
+/** Confere os arquivos do seed de cada simulado: um erro aqui quebraria a carga do banco. */
+describe.each(SIMULADO_IDS)('conteúdo do seed (seeds/data/%s)', (simuladoId) => {
+  const { simulado, notice, schedule, subjects, questions, essay } = loadContentFiles(simuladoId);
+  const SUBJECT_IDS = notice.provaObjetiva.distribuicao.map((item) => item.materia);
+
+  it('id da pasta é um slug válido e o simulado tem nome e regras', () => {
+    expect(simuladoId).toMatch(/^[a-z0-9][a-z0-9-]*$/);
+    expect(simulado.nome).toBeTruthy();
+    expect(simulado.nomeCurto.length).toBeLessThanOrEqual(30);
+    expect(simulado.regras.minPercent).toBeGreaterThanOrEqual(0);
+    expect(simulado.regras.minPercent).toBeLessThanOrEqual(100);
+  });
+
+  it('a distribuição do edital soma o total de questões da prova', () => {
+    expect(notice.provaObjetiva.distribuicao.reduce((sum, item) => sum + item.questoes, 0)).toBe(
+      notice.provaObjetiva.totalQuestoes
+    );
   });
 
   it('cronograma tem datas válidas e o fim nunca antes do início', () => {
@@ -51,7 +84,8 @@ describe('conteúdo do seed (seeds/data)', () => {
     }
   });
 
-  it('redação tem temas com proposta e textos motivadores', () => {
+  it('redação (se houver) tem temas com proposta e textos motivadores', () => {
+    if (!essay) return;
     expect(essay.temas.length).toBeGreaterThan(0);
     for (const theme of essay.temas) {
       expect(theme.proposta).toBeTruthy();

@@ -1,0 +1,7 @@
+{
+  "nome": "Soldado PMSC 2026",
+  "nomeCurto": "PMSC",
+  "descricao": "Concurso Soldado da Polícia Militar de Santa Catarina (Instituto AOCP).",
+  "posicao": 0,
+  "regras": { "minPercent": 50, "noZeroArea": true }
+}

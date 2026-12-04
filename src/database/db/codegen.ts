@@ -25,6 +25,8 @@ const REQUIRED_TABLES = [
   'essay_theme',
   'study_topic',
   'exam',
+  'simulado',
+  'user_simulado',
 ];
 const TABLES = REQUIRED_TABLES.join('|');
 const INTERFACE_PREFIX = 'i';
