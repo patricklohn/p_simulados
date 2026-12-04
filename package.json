@@ -1,8 +1,8 @@
 {
-  "name": "pmsc_simulado",
+  "name": "p_simulados",
   "private": true,
   "version": "1.0.0",
-  "description": "Estudo para o concurso Soldado PMSC 2026: calendário do edital, grade de estudos e simulados (Next.js + Supabase)",
+  "description": "Estudo para concursos: vários simulados, calendário do edital, grade de estudos e provas (Next.js + Supabase)",
   "type": "module",
   "scripts": {
     "dev": "next dev",

@@ -1,9 +1,11 @@
-import type { iAuthSession, iMe } from '@/types/auth';
+import type { iAuthSession, iMeDetails } from '@/types/auth';
 import type { iContent } from '@/types/content';
 import type { iCreateExamInput, iExamOverview, iExamReview, iExamSession } from '@/types/exam';
 import type { tAlternativeKey } from '@/types/question';
+import { type iSimuladoInfo, type iUserSimulado, SIMULADO_HEADER } from '@/types/simulado';
 import { createHttpClient } from './http-client';
 import { sessionStore } from './session-store';
+import { simuladoStore } from './simulado-store';
 
 /** A API é o próprio app (`src/app/api`). */
 const baseUrl = () => `${window.location.origin}/api`;
@@ -41,6 +43,10 @@ export function api() {
   client ??= createHttpClient({
     baseUrl: baseUrl(),
     getAccessToken: () => sessionStore.getAccessToken(),
+    getHeaders: (): Record<string, string> => {
+      const simuladoId = simuladoStore.get();
+      return simuladoId ? { [SIMULADO_HEADER]: simuladoId } : {};
+    },
     refreshSession,
     onSessionExpired: () => sessionStore.setAccessToken(null),
     credentials: 'same-origin',
@@ -52,6 +58,8 @@ export interface iRegisterInput {
   name: string;
   email: string;
   password: string;
+  /** Simulados escolhidos no cadastro (ficam aguardando liberação). */
+  simuladoIds: string[];
 }
 
 export interface iLoginInput {
@@ -74,10 +82,22 @@ export const authApi = {
       .catch(() => undefined);
     sessionStore.setAccessToken(null);
   },
-  me: () => api().get<iMe>('/auth/eu'),
+  me: () => api().get<iMeDetails>('/auth/eu'),
+  /** Guarda o simulado escolhido (o app abre nele da próxima vez, em qualquer aparelho). */
+  setCurrentSimulado: (simuladoId: string) =>
+    api().request<unknown>('PUT', '/auth/simulado-atual', { body: { simuladoId } }),
 };
 
-/** Conteúdo de estudo (lido do banco). */
+/** Catálogo de simulados. */
+export const catalogApi = {
+  /** Simulados disponíveis (público, para o cadastro). */
+  list: () => api().get<iSimuladoInfo[]>('/catalogo', { isAuthenticated: false }),
+  /** Pede acesso a mais um simulado; devolve os simulados do usuário atualizados. */
+  request: (simuladoId: string) =>
+    api().post<{ simulados: iUserSimulado[] }>(`/catalogo/${encodeURIComponent(simuladoId)}/solicitar`),
+};
+
+/** Conteúdo de estudo do simulado escolhido (lido do banco). */
 export const contentApi = {
   load: () => api().get<iContent>('/conteudo'),
 };

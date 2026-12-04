@@ -3,12 +3,12 @@ import type { ReactNode } from 'react';
 import { ClientRoot } from '@shell/client-root';
 
 export const metadata: Metadata = {
-  title: { default: 'PMSC Simulado', template: '%s · PMSC Simulado' },
-  description: 'Estudo para o concurso Soldado PMSC 2026: calendário do edital, grade de estudos e simulados',
-  applicationName: 'PMSC Simulado',
+  title: { default: 'P Simulados', template: '%s · P Simulados' },
+  description: 'Estudo para concursos: calendário do edital, grade de estudos e simulados',
+  applicationName: 'P Simulados',
   manifest: '/manifest.webmanifest',
   icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
-  appleWebApp: { capable: true, title: 'PMSC Simulado', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'P Simulados', statusBarStyle: 'default' },
   formatDetection: { telephone: false },
   // O Next só gera "mobile-web-app-capable"; o Safari do iPhone ainda usa a versão "apple-".
   other: { 'apple-mobile-web-app-capable': 'yes' },

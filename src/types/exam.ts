@@ -45,7 +45,7 @@ export interface iExamResult {
   percent: number;
   bySubject: iSubjectScore[];
   byArea: iAreaScore[];
-  /** Regra do item 8.4: ≥ 50% e nenhuma área zerada. */
+  /** Regra do simulado (`simulado.rules`): acerto mínimo e, se exigir, nenhuma área zerada. */
   isApproved: boolean;
   zeroedAreas: tAreaId[];
 }

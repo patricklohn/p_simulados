@@ -1,8 +1,8 @@
 /*
- * Service worker do PMSC Simulado: permite instalar o site como app e abre as telas já visitadas sem internet.
+ * Service worker do P Simulados: permite instalar o site como app e abre as telas já visitadas sem internet.
  * API e autenticação sempre vão direto para a rede (nunca ficam em cache).
  */
-const CACHE = 'pmsc-simulado-v1';
+const CACHE = 'p-simulados-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
 

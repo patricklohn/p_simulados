@@ -15,7 +15,7 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Entrar"
-      subtitle="Simulados, grade de estudos e calendário do concurso Soldado PMSC 2026."
+      subtitle="Simulados, grade de estudos e calendário dos seus concursos."
       footer={
         <>
           Ainda não tem cadastro? <Link href={ROUTES.register}>Criar cadastro</Link>

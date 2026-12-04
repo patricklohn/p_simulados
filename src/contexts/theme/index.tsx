@@ -3,12 +3,13 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { ThemeProvider } from 'styled-components';
 import { useMediaQuery } from '@hooks/use-media-query';
+import { readRawStorage, STORAGE_PREFIX } from '@services/storage';
 import { GlobalStyle } from '@styles/global-style';
 import { THEMES, type tColorMode } from '@styles/theme';
 import { eThemePreference } from '@/types/theme';
 
 /** Chave do localStorage usada só para a primeira pintura, da primeira pintura. */
-export const THEME_STORAGE_KEY = 'pmsc-simulado:theme';
+export const THEME_STORAGE_KEY = `${STORAGE_PREFIX}theme`;
 
 interface iThemeModeContext {
   /** O que o usuário escolheu. */
@@ -22,7 +23,7 @@ const ThemeModeContext = createContext<iThemeModeContext | null>(null);
 
 const readStoredPreference = (): eThemePreference => {
   try {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    const stored = readRawStorage(THEME_STORAGE_KEY);
     return Object.values(eThemePreference).includes(stored as eThemePreference)
       ? (stored as eThemePreference)
       : eThemePreference.system;

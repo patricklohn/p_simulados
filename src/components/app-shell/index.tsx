@@ -4,12 +4,13 @@ import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { LuLogOut } from 'react-icons/lu';
 import { Brand } from '@components/brand';
-import { IconButton } from '@components/button';
 import {
   BottomNav,
   BottomNavLink,
   Content,
   Main,
+  MobileActions,
+  MobileBrand,
   MobileTopBar,
   Shell,
   Sidebar,
@@ -30,11 +31,14 @@ export interface iNavItem {
 
 interface iAppShellProps {
   items: iNavItem[];
+  /** Canto superior esquerdo (ex.: seletor de simulado). Padrão: a logo do app. */
+  brand?: ReactNode;
   userName?: string;
   /** Conteúdo extra no rodapé do menu lateral (ex.: seletor de tema). */
   sidebarFooter?: ReactNode;
-  /** Ações do topo no celular (ex.: seletor de tema). */
+  /** Ações do topo no celular, à direita (ex.: menu da conta com tema e sair). */
   mobileActions?: ReactNode;
+  /** Botão "Sair" do menu lateral. */
   onLogout?: () => void;
   children: ReactNode;
 }
@@ -43,7 +47,15 @@ interface iAppShellProps {
  * Moldura das telas. No celular: barra no topo e navegação **embaixo** (alcance do polegar).
  * A partir de 1024px: menu lateral fixo.
  */
-export function AppShell({ items, userName, sidebarFooter, mobileActions, onLogout, children }: iAppShellProps) {
+export function AppShell({
+  items,
+  brand = <Brand />,
+  userName,
+  sidebarFooter,
+  mobileActions,
+  onLogout,
+  children,
+}: iAppShellProps) {
   const pathname = usePathname();
   const bottomItems = items.filter((item) => item.isInBottomNav).slice(0, 5);
   // Início só fica ativo na raiz; os demais também nas sub-rotas (/estudo/direito-penal)
@@ -53,7 +65,7 @@ export function AppShell({ items, userName, sidebarFooter, mobileActions, onLogo
   return (
     <Shell>
       <Sidebar aria-label="Menu principal">
-        <Brand />
+        {brand}
         <SidebarNav>
           {items.map((item) => (
             <SidebarLink key={item.to} href={item.to} aria-current={current(item.to)}>
@@ -75,15 +87,8 @@ export function AppShell({ items, userName, sidebarFooter, mobileActions, onLogo
       </Sidebar>
 
       <MobileTopBar>
-        <Brand />
-        <div>
-          {mobileActions}
-          {onLogout && (
-            <IconButton aria-label="Sair" onClick={onLogout}>
-              <LuLogOut />
-            </IconButton>
-          )}
-        </div>
+        <MobileBrand>{brand}</MobileBrand>
+        {mobileActions && <MobileActions>{mobileActions}</MobileActions>}
       </MobileTopBar>
 
       <Main>

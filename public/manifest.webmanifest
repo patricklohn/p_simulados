@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "PMSC Simulado",
-  "short_name": "PMSC Simulado",
-  "description": "Calendário do edital, grade de estudos e simulados para Soldado PMSC 2026",
+  "name": "P Simulados",
+  "short_name": "P Simulados",
+  "description": "Calendário do edital, grade de estudos e simulados para concursos",
   "lang": "pt-BR",
   "start_url": "/",
   "scope": "/",

@@ -31,7 +31,7 @@ type tReviewFilter = 'todas' | 'erradas' | 'branco' | 'certas';
 export function ExamResultPage() {
   const router = useRouter();
   const examId = useSearchParams().get('id');
-  const { areaNames, subjectName } = useContent();
+  const { areaNames, subjectName, simulado } = useContent();
   const [filter, setFilter] = useState<tReviewFilter>('erradas');
   // Com ?id= abre um simulado do histórico; sem, o último entregue
   const query = useQuery({
@@ -113,7 +113,9 @@ export function ExamResultPage() {
             {result.isApproved ? 'Aprovado na objetiva' : 'Reprovado na objetiva'}
           </StatusBadge>
           <p>
-            Pelo item 8.4 do edital: no mínimo 50% dos pontos e nenhuma área zerada.
+            {`Regra do edital: no mínimo ${simulado.rules.minPercent}% dos pontos${
+              simulado.rules.noZeroArea ? ' e nenhuma área zerada' : ''
+            }.`}
             {result.zeroedAreas.length > 0 &&
               ` Área zerada: ${result.zeroedAreas.map((areaId) => areaNames[areaId]).join(', ')}.`}
           </p>

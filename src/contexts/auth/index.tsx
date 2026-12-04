@@ -4,17 +4,24 @@ import { useQueryClient } from '@tanstack/react-query';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { authApi, refreshSession, type iLoginInput, type iRegisterInput } from '@services/api';
 import { sessionStore } from '@services/session-store';
-import type { iMe } from '@/types/auth';
+import { simuladoStore } from '@services/simulado-store';
+import type { iMeDetails } from '@/types/auth';
+import type { iUserSimulado } from '@/types/simulado';
 
 export type tAuthStatus = 'loading' | 'authenticated' | 'anonymous';
 
 interface iAuthContext {
   status: tAuthStatus;
-  me: iMe | null;
+  /** Usuário com os simulados que pediu (e o status de cada um). */
+  me: iMeDetails | null;
   login: (input: iLoginInput) => Promise<void>;
   /** Cria o cadastro (fica aguardando liberação; não entra). */
   register: (input: iRegisterInput) => Promise<void>;
   logout: () => Promise<void>;
+  /** Atualiza a lista de simulados do usuário (ex.: depois de pedir acesso a um novo). */
+  setSimulados: (simulados: iUserSimulado[]) => void;
+  /** Busca de novo o `/auth/eu` (ex.: conferir se um simulado foi liberado). */
+  reloadMe: () => Promise<void>;
 }
 
 const AuthContext = createContext<iAuthContext | null>(null);
@@ -25,7 +32,7 @@ const AuthContext = createContext<iAuthContext | null>(null);
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<tAuthStatus>('loading');
-  const [me, setMe] = useState<iMe | null>(null);
+  const [me, setMe] = useState<iMeDetails | null>(null);
   const queryClient = useQueryClient();
 
   const loadMe = useCallback(async () => {
@@ -65,10 +72,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     await authApi.logout();
+    simuladoStore.set(null);
     queryClient.clear();
   }, [queryClient]);
 
-  const value = useMemo(() => ({ status, me, login, register, logout }), [status, me, login, register, logout]);
+  const setSimulados = useCallback((simulados: iUserSimulado[]) => {
+    setMe((current) => (current ? { ...current, simulados } : current));
+  }, []);
+
+  const value = useMemo(
+    () => ({ status, me, login, register, logout, setSimulados, reloadMe: loadMe }),
+    [status, me, login, register, logout, setSimulados, loadMe]
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

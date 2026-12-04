@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { ToastProvider } from '@components/toast';
 import { AuthProvider } from '@contexts/auth';
 import { ContentTestProvider } from '@contexts/content';
+import { SimuladoProvider } from '@contexts/simulado';
 import { StudyProgressProvider } from '@contexts/study-progress';
 import { ThemeModeProvider } from '@contexts/theme';
 import type { iContent } from '@/types/content';
@@ -45,9 +46,11 @@ export function renderWithProviders(
         <ThemeModeProvider>
           <ToastProvider>
             <AuthProvider>
-              <ContentTestProvider content={content}>
-                <StudyProgressProvider>{children}</StudyProgressProvider>
-              </ContentTestProvider>
+              <SimuladoProvider>
+                <ContentTestProvider content={content}>
+                  <StudyProgressProvider>{children}</StudyProgressProvider>
+                </ContentTestProvider>
+              </SimuladoProvider>
             </AuthProvider>
           </ToastProvider>
         </ThemeModeProvider>

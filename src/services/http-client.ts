@@ -18,6 +18,8 @@ export interface iHttpClientOptions {
   baseUrl: string;
   /** Token atual (em memória). */
   getAccessToken: () => string | null;
+  /** Headers extras em toda request (ex.: o simulado escolhido). */
+  getHeaders?: () => Record<string, string>;
   /**
    * Renova a sessão quando a API responde 401. Devolve `true` se conseguiu (novo token já salvo).
    * Sem esta função, o 401 vira erro direto.
@@ -86,7 +88,7 @@ export function createHttpClient(options: iHttpClientOptions): iHttpClient {
 
   const send = async (method: tHttpMethod, path: string, requestOptions: iRequestOptions) => {
     const isAuthenticated = requestOptions.isAuthenticated ?? true;
-    const headers: Record<string, string> = { accept: 'application/json' };
+    const headers: Record<string, string> = { ...options.getHeaders?.(), accept: 'application/json' };
     const token = isAuthenticated ? options.getAccessToken() : null;
 
     if (token) {

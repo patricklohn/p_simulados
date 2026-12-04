@@ -27,9 +27,6 @@ import { formatDuration } from '@utils/format-duration';
 import { examResultRoute } from '@shell/routes';
 import { Entry, EntryList, EntryMain, EntryScore, Grid } from './styles';
 
-/** Nota mínima da objetiva (item 8.4): linha de corte do gráfico. */
-const PASSING_PERCENT = 50;
-
 const MODE_LABEL = { completo: 'Prova completa', materia: 'Por matéria', rapido: 'Rápido' } as const;
 
 /** Soma os acertos por matéria de todos os simulados. */
@@ -51,7 +48,7 @@ export function ExamHistoryPage() {
   const router = useRouter();
   const { showToast } = useToast();
   const queryClient = useQueryClient();
-  const { subjectName } = useContent();
+  const { subjectName, simulado } = useContent();
   const { data, isPending } = useExamOverview();
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [isClearing, setIsClearing] = useState(false);
@@ -98,7 +95,7 @@ export function ExamHistoryPage() {
         <Card>
           <Section title="Evolução">
             <HistoryChart
-              passingPercent={PASSING_PERCENT}
+              passingPercent={simulado.rules.minPercent}
               points={chronological.map((entry, index) => ({
                 id: entry.id,
                 label: `#${index + 1} ${MODE_LABEL[entry.mode]}`,

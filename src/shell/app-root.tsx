@@ -5,10 +5,12 @@ import { useEffect, type ReactNode } from 'react';
 import { Spinner } from '@components/spinner';
 import { useAuth } from '@contexts/auth';
 import { ContentProvider } from '@contexts/content';
+import { SimuladoProvider, useSimulado } from '@contexts/simulado';
 import { StudyProgressProvider } from '@contexts/study-progress';
 import { MainLayout } from './main-layout';
 import { Providers } from './providers';
 import { PUBLIC_ROUTES, ROUTES } from './routes';
+import { SimuladoWaiting } from './simulado-waiting';
 import { FullScreen } from './styles';
 
 function SessionLoading() {
@@ -16,6 +18,21 @@ function SessionLoading() {
     <FullScreen>
       <Spinner size={32} label="Abrindo sua sessão" />
     </FullScreen>
+  );
+}
+
+/**
+ * Conteúdo e progresso do simulado em uso. Trocar de simulado monta tudo de novo (`key`). Sem simulado liberado,
+ * mostra a tela de espera.
+ */
+function SimuladoContent({ children }: { children: ReactNode }) {
+  const { current, isReady } = useSimulado();
+  if (!current) return <SimuladoWaiting />;
+  if (!isReady) return <Spinner size={32} label="Abrindo o simulado" />;
+  return (
+    <ContentProvider key={current.id}>
+      <StudyProgressProvider>{children}</StudyProgressProvider>
+    </ContentProvider>
   );
 }
 
@@ -39,11 +56,11 @@ function Gate({ children }: { children: ReactNode }) {
   if (status === 'anonymous') return <SessionLoading />;
 
   return (
-    <MainLayout>
-      <ContentProvider>
-        <StudyProgressProvider>{children}</StudyProgressProvider>
-      </ContentProvider>
-    </MainLayout>
+    <SimuladoProvider>
+      <MainLayout>
+        <SimuladoContent>{children}</SimuladoContent>
+      </MainLayout>
+    </SimuladoProvider>
   );
 }
 

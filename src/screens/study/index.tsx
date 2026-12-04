@@ -18,7 +18,7 @@ import { PlanTable, SubjectGrid, SubjectLink, SubjectMeta, SubjectName, Weight }
 /** Grade de estudos: matérias por área, progresso e um plano semanal sugerido. */
 export function StudyPage() {
   const { countDone } = useStudyProgress();
-  const { notice: NOTICE, subjects: SUBJECTS, questionsOfSubject } = useContent();
+  const { notice: NOTICE, subjects: SUBJECTS, questionsOfSubject, hasEssay } = useContent();
   const today = toIsoDate(useNow());
   const weeksLeft = Math.max(1, Math.ceil(daysBetween(today, NOTICE.dataProva) / 7));
   const allTopicIds = SUBJECTS.flatMap((subject) => subject.topicos.map((topic) => topic.id));
@@ -83,24 +83,26 @@ export function StudyPage() {
         );
       })}
 
-      <Section title={`Redação · ${NOTICE.redacao.pontos} pontos`}>
-        <SubjectGrid>
-          <SubjectLink href={ROUTES.essay}>
-            <SubjectName>
-              <span>
-                <LuPenLine aria-hidden /> Redação: Ordem Pública
-              </span>
-              <LuChevronRight aria-hidden />
-            </SubjectName>
-            <SubjectMeta>
-              <span>
-                {NOTICE.redacao.tipo} · mínimo de {NOTICE.redacao.minimo} pontos
-              </span>
-              <span>Temas para treinar, critérios de correção e checklist</span>
-            </SubjectMeta>
-          </SubjectLink>
-        </SubjectGrid>
-      </Section>
+      {hasEssay && (
+        <Section title={`Redação · ${NOTICE.redacao.pontos} pontos`}>
+          <SubjectGrid>
+            <SubjectLink href={ROUTES.essay}>
+              <SubjectName>
+                <span>
+                  <LuPenLine aria-hidden /> Redação
+                </span>
+                <LuChevronRight aria-hidden />
+              </SubjectName>
+              <SubjectMeta>
+                <span>
+                  {NOTICE.redacao.tipo} · mínimo de {NOTICE.redacao.minimo} pontos
+                </span>
+                <span>Temas para treinar, critérios de correção e checklist</span>
+              </SubjectMeta>
+            </SubjectLink>
+          </SubjectGrid>
+        </Section>
+      )}
 
       <Section title={`Plano sugerido para ${weeksLeft} ${weeksLeft === 1 ? 'semana' : 'semanas'}`}>
         <Card>

@@ -91,6 +91,12 @@ export const SidebarFooter = styled.div`
   gap: ${({ theme }) => theme.space[3]};
 `;
 
+/** Altura da barra do topo no celular (sem a área do notch). Telas com barra grudada embaixo dela usam `TOPBAR_OFFSET`. */
+export const MOBILE_TOPBAR_HEIGHT = '61px';
+
+/** Distância do topo da tela até o fim da barra do celular, já com o notch (`safe-area-inset-top`). */
+export const TOPBAR_OFFSET = `calc(${MOBILE_TOPBAR_HEIGHT} + env(safe-area-inset-top))`;
+
 export const MobileTopBar = styled.header`
   position: sticky;
   top: 0;
@@ -98,20 +104,31 @@ export const MobileTopBar = styled.header`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: calc(${({ theme }) => theme.space[2]} + env(safe-area-inset-top)) ${({ theme }) => theme.space[4]}
-    ${({ theme }) => theme.space[2]};
+  gap: ${({ theme }) => theme.space[2]};
+  box-sizing: border-box;
+  height: ${TOPBAR_OFFSET};
+  padding: env(safe-area-inset-top) ${({ theme }) => theme.space[3]} 0 ${({ theme }) => theme.space[4]};
   background: ${({ theme }) => theme.colors.surface};
   border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-
-  > div {
-    display: flex;
-    align-items: center;
-    gap: ${({ theme }) => theme.space[1]};
-  }
 
   ${media.lg} {
     display: none;
   }
+`;
+
+/** Lado esquerdo: encolhe (com reticências) para nunca empurrar as ações para fora da tela. */
+export const MobileBrand = styled.div`
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+`;
+
+export const MobileActions = styled.div`
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: ${({ theme }) => theme.space[1]};
 `;
 
 export const Main = styled.main`

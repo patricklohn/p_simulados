@@ -42,26 +42,29 @@ import {
   Stats,
 } from './styles';
 
-const SHORTCUTS = [
-  {
-    to: ROUTES.calendar,
-    title: 'Calendário',
-    description: 'Todas as datas do edital, as fases do concurso e as tabelas do TAF.',
-    icon: <LuCalendarDays />,
-  },
-  {
-    to: ROUTES.study,
-    title: 'Estudo',
-    description: 'Grade completa das matérias com resumos, pegadinhas e o que mais cai.',
-    icon: <LuBookOpen />,
-  },
-  {
-    to: ROUTES.exams,
-    title: 'Simulado',
-    description: 'Prova no formato AOCP: 60 questões, cronômetro e nota no final.',
-    icon: <LuClipboardCheck />,
-  },
-] as const;
+/** Atalhos da tela inicial; os textos usam os dados do edital do simulado em uso. */
+function buildShortcuts({ banca, totalQuestoes, hasTaf }: { banca: string; totalQuestoes: number; hasTaf: boolean }) {
+  return [
+    {
+      to: ROUTES.calendar,
+      title: 'Calendário',
+      description: `Todas as datas do edital e as fases do concurso${hasTaf ? ', com as tabelas do TAF' : ''}.`,
+      icon: <LuCalendarDays />,
+    },
+    {
+      to: ROUTES.study,
+      title: 'Estudo',
+      description: 'Grade completa das matérias com resumos, pegadinhas e o que mais cai.',
+      icon: <LuBookOpen />,
+    },
+    {
+      to: ROUTES.exams,
+      title: 'Simulado',
+      description: `Prova no formato ${banca}: ${totalQuestoes} questões, cronômetro e nota no final.`,
+      icon: <LuClipboardCheck />,
+    },
+  ];
+}
 
 /** Tela inicial: contagem regressiva, próximas datas, atalhos e resumo do progresso. */
 export function HomePage() {
@@ -118,7 +121,11 @@ export function HomePage() {
       </Hero>
 
       <ShortcutGrid>
-        {SHORTCUTS.map((shortcut) => (
+        {buildShortcuts({
+          banca: NOTICE.banca,
+          totalQuestoes: NOTICE.provaObjetiva.totalQuestoes,
+          hasTaf: NOTICE.taf.testes.length > 0,
+        }).map((shortcut) => (
           <ShortcutCard key={shortcut.to} href={shortcut.to}>
             <ShortcutIcon aria-hidden>{shortcut.icon}</ShortcutIcon>
             <ShortcutTitle>

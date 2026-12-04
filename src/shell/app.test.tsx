@@ -19,7 +19,15 @@ import type { iExam, iExamReview, iExamSession } from '@/types/exam';
 import { MainLayout } from './main-layout';
 import { ROUTES } from './routes';
 
-const ME = { uuid: 'u1', name: 'Ana Souza', email: 'ana@exemplo.com.br', role: 'student' };
+const PMSC = { id: 'pmsc', name: 'Soldado PMSC 2026', shortName: 'PMSC', description: '', icon: null };
+const ME = {
+  uuid: 'u1',
+  name: 'Ana Souza',
+  email: 'ana@exemplo.com.br',
+  role: 'student',
+  simulados: [{ ...PMSC, status: 'active' }],
+  lastSimuladoId: 'pmsc',
+};
 const SESSION = { access_token: 'token', token_type: 'Bearer', expires_in: '60m', refresh_token: 'r', role: 'student' };
 const [Q1, Q2] = TEST_QUESTIONS;
 const EXAM: iExam = {
@@ -67,6 +75,7 @@ function mockLoggedApi(extra: Parameters<typeof mockApi>[0] = {}) {
   return mockApi({
     'POST /api/auth/renovar': () => ({ body: SESSION }),
     'GET /api/auth/eu': () => ({ body: ME }),
+    'GET /api/catalogo': () => ({ body: [PMSC] }),
     'GET /api/progresso': () => ({ body: { doneTopics: [] } }),
     'GET /api/simulados': () => ({ body: { current: null, history: [] } }),
     ...extra,
@@ -92,14 +101,54 @@ describe('app', () => {
     expect(screen.getByRole('link', { name: /Simulado Prova no formato/ })).toHaveAttribute('href', ROUTES.exams);
   });
 
-  it('menu marca a seção atual e tem o sair', async () => {
+  it('menu marca a seção atual, mostra o simulado atual e tem o sair no menu da conta', async () => {
     mockLoggedApi();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderWithProviders(<MainLayout>conteúdo</MainLayout>, { route: '/estudo/direito-penal' });
 
     const bottom = screen.getByRole('navigation', { name: 'Navegação' });
     expect(within(bottom).getByRole('link', { name: 'Estudo' })).toHaveAttribute('aria-current', 'page');
     expect(within(bottom).getByRole('link', { name: 'Início' })).not.toHaveAttribute('aria-current');
-    expect(screen.getAllByRole('button', { name: 'Sair' }).length).toBeGreaterThan(0);
+
+    expect((await screen.findAllByText('PMSC')).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole('button', { name: 'Menu da conta' }));
+    expect(screen.getByRole('dialog', { name: 'Sua conta' })).toBeInTheDocument();
+    expect(within(screen.getByRole('dialog')).getByRole('button', { name: 'Sair' })).toBeInTheDocument();
+  });
+
+  it('seletor lista os simulados e permite pedir acesso a outro', async () => {
+    const PF = { id: 'pf', name: 'Agente PF', shortName: 'PF', description: '', icon: null };
+    const api = mockLoggedApi({
+      'GET /api/catalogo': () => ({ body: [PMSC, PF] }),
+      'POST /api/catalogo/pf/solicitar': () => ({
+        status: 201,
+        body: { simulados: [...ME.simulados, { ...PF, status: 'pending' }] },
+      }),
+    });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    renderWithProviders(<MainLayout>conteúdo</MainLayout>);
+
+    await screen.findAllByText('PMSC');
+    await user.click(screen.getAllByRole('button', { name: 'Trocar de simulado', hidden: true })[0]);
+    const dialog = screen.getByRole('dialog', { name: 'Seus simulados' });
+    await user.click(await within(dialog).findByRole('button', { name: 'Solicitar acesso a Agente PF' }));
+
+    expect(await within(dialog).findByText('Pendente')).toBeInTheDocument();
+    expect(api).toHaveBeenCalledWith(
+      expect.stringContaining('/api/catalogo/pf/solicitar'),
+      expect.objectContaining({ method: 'POST' })
+    );
+  });
+
+  it('as chamadas à API levam o simulado atual no header', async () => {
+    const api = mockLoggedApi();
+    renderWithProviders(<HomePage />);
+    await screen.findByRole('heading', { name: 'Olá, Ana' });
+
+    await waitFor(() => {
+      const call = api.mock.calls.find(([url]) => String(url).endsWith('/api/simulados'));
+      expect((call?.[1]?.headers as Record<string, string>)['x-simulado-id']).toBe('pmsc');
+    });
   });
 
   it('calendário marca as inscrições como em andamento', async () => {
