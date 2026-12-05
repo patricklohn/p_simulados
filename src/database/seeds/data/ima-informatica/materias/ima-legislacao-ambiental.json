@@ -1,0 +1,115 @@
+{
+  "id": "ima-legislacao-ambiental",
+  "nome": "Legislação Ambiental Aplicada",
+  "area": "ima-especificos",
+  "questoesNaProva": 6,
+  "conteudoEdital": "Legislação ambiental federal: Constituição Federal de 1988, Título VIII, Capítulo VI – Do Meio Ambiente. Lei Complementar nº 140/2011: cooperação entre União, Estados, DF e Municípios nas competências administrativas comuns de proteção do meio ambiente. Lei nº 6.938/1981: Política Nacional do Meio Ambiente, seus fins e mecanismos, Sistema Nacional do Meio Ambiente (SISNAMA) e instrumentos da Política Nacional do Meio Ambiente. Legislação ambiental estadual: Lei nº 14.675/2009 – Código Estadual do Meio Ambiente de Santa Catarina, Título I (Disposições Gerais) e Título II (Política Estadual do Meio Ambiente). Lei nº 17.354/2017: criação do IMA, natureza jurídica, finalidade, competências, estrutura e atribuições.",
+  "visaoGeral": "São 6 questões e elas contam em Conhecimentos Específicos, junto com as 36 de TI. Para o cargo de Analista de Informática (grupo ANA) o conteúdo é enxuto: o art. 225 da Constituição, a LC nº 140/2011 (quem licencia e quem fiscaliza), a Lei nº 6.938/1981 (PNMA, SISNAMA e instrumentos) e duas leis estaduais (Títulos I e II do Código Ambiental de SC e a lei de criação do IMA). As questões federais costumam ser letra de lei. As leis estaduais não têm material pronto aqui com o mesmo detalhe: leia o texto integral dos Títulos I e II da Lei nº 14.675/2009 e da Lei nº 17.354/2017 no site da ALESC.",
+  "dicas": [
+    "Art. 225, §4º: patrimônio nacional são Floresta Amazônica, Mata Atlântica, Serra do Mar, Pantanal Mato-Grossense e Zona Costeira. Cerrado e Caatinga NÃO estão na lista.",
+    "LC nº 140: atuação supletiva substitui o ente omisso; subsidiária auxilia quando solicitada.",
+    "LC nº 140: um único ente licencia; prevalece o auto de infração do órgão licenciador; prazo vencido não gera licença tácita.",
+    "SISNAMA: Conselho de Governo (superior), CONAMA (consultivo e deliberativo), MMA (central), IBAMA e ICMBio (executores), órgãos estaduais como o IMA (seccionais) e municipais (locais).",
+    "Responsabilidade civil ambiental é objetiva (independe de culpa): art. 14, §1º, da Lei nº 6.938/1981."
+  ],
+  "fontesEstudo": [
+    { "titulo": "Constituição Federal – art. 225 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" },
+    { "titulo": "Lei Complementar nº 140/2011 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm" },
+    { "titulo": "Lei nº 6.938/1981 – Política Nacional do Meio Ambiente (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm" },
+    { "titulo": "Legislação estadual de SC – portal da ALESC (Leis nº 14.675/2009 e nº 17.354/2017)", "url": "https://leis.alesc.sc.gov.br" },
+    { "titulo": "Instituto do Meio Ambiente de Santa Catarina (IMA)", "url": "https://www.ima.sc.gov.br" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-la-t01",
+      "titulo": "Constituição Federal – art. 225",
+      "maisCobrado": true,
+      "resumo": "Caput: todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à sadia qualidade de vida, impondo-se ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações.\n\n§1º – incumbe ao Poder Público, entre outros: preservar os processos ecológicos essenciais; preservar a diversidade e a integridade do patrimônio genético; definir espaços territoriais especialmente protegidos, cuja alteração e supressão só são permitidas por lei; exigir, na forma da lei, estudo prévio de impacto ambiental (EIA), com publicidade, para obra ou atividade potencialmente causadora de significativa degradação; promover a educação ambiental em todos os níveis de ensino; proteger a fauna e a flora, vedadas as práticas que submetam animais a crueldade. §2º – quem explora recursos minerais deve recuperar o ambiente degradado. §3º – condutas lesivas sujeitam pessoas físicas ou jurídicas a sanções penais e administrativas, independentemente da obrigação de reparar os danos (tríplice responsabilidade). §4º – são patrimônio nacional a Floresta Amazônica brasileira, a Mata Atlântica, a Serra do Mar, o Pantanal Mato-Grossense e a Zona Costeira. §6º – usinas nucleares têm localização definida em lei federal.",
+      "pontosChave": [
+        "Meio ambiente: bem de uso comum do povo; dever do Poder Público E da coletividade.",
+        "EIA é prévio, exigido para significativa degradação, e tem publicidade.",
+        "Espaços protegidos: alteração e supressão só por lei.",
+        "Tríplice responsabilidade: penal, administrativa e civil, independentes entre si.",
+        "Patrimônio nacional: Amazônia, Mata Atlântica, Serra do Mar, Pantanal e Zona Costeira."
+      ],
+      "pegadinhas": [
+        "Incluir Cerrado ou Caatinga como patrimônio nacional.",
+        "Dizer que o dever de proteção é só do Poder Público.",
+        "Afirmar que pessoa jurídica não responde penalmente por dano ambiental."
+      ],
+      "referencias": ["CF/1988, art. 225"]
+    },
+    {
+      "id": "ima-la-t02",
+      "titulo": "LC nº 140/2011 – cooperação e competências",
+      "maisCobrado": true,
+      "resumo": "A LC nº 140/2011 regulamenta o art. 23 da CF (competência comum) na proteção do meio ambiente. Definições: atuação supletiva é a ação do ente que se substitui ao ente originariamente detentor das atribuições; atuação subsidiária é a ação do ente que visa auxiliar o ente originário, quando solicitado. Instrumentos de cooperação incluem consórcios públicos, convênios e acordos de cooperação técnica, Comissão Tripartite Nacional, Comissões Tripartites Estaduais, fundos e delegação de atribuições.\n\nRegras-chave: os empreendimentos são licenciados ou autorizados por um único ente federativo, e os demais podem se manifestar de forma não vinculante (art. 13). O decurso dos prazos de licenciamento sem a emissão da licença não implica emissão tácita, mas instaura a competência supletiva (art. 14, §3º). Se não houver órgão ambiental capacitado ou conselho de meio ambiente no Estado, a União atua supletivamente; no Município, o Estado (art. 15). Compete ao órgão licenciador lavrar o auto de infração; qualquer ente que souber de degradação iminente deve agir para evitá-la e comunicar o competente; a fiscalização é comum, mas prevalece o auto de infração do órgão que detém a atribuição de licenciamento (art. 17). O Município licencia atividades de impacto ambiental local, conforme tipologia definida pelos Conselhos Estaduais de Meio Ambiente (art. 9º, XIV).",
+      "pontosChave": [
+        "Supletiva = substituição; subsidiária = auxílio, quando solicitado.",
+        "Licenciamento por um único ente; manifestação dos demais não vincula.",
+        "Sem licença tácita: o atraso instaura a competência supletiva.",
+        "Fiscalização é comum, mas prevalece o auto do órgão licenciador.",
+        "Impacto local: Município, segundo tipologia do Conselho Estadual."
+      ],
+      "pegadinhas": [
+        "Inverter os conceitos de atuação supletiva e subsidiária.",
+        "Dizer que o vencimento do prazo gera licença tácita.",
+        "Afirmar que só o órgão licenciador pode fiscalizar."
+      ],
+      "referencias": ["LC nº 140/2011, arts. 2º, 4º, 7º a 9º, 13 a 15 e 17"]
+    },
+    {
+      "id": "ima-la-t03",
+      "titulo": "Lei nº 6.938/1981 – PNMA: objetivos, conceitos e responsabilidade",
+      "maisCobrado": true,
+      "resumo": "A Política Nacional do Meio Ambiente tem por objetivo a preservação, melhoria e recuperação da qualidade ambiental propícia à vida, visando assegurar condições ao desenvolvimento socioeconômico, aos interesses da segurança nacional e à proteção da dignidade da vida humana (art. 2º).\n\nConceitos (art. 3º): meio ambiente é o conjunto de condições, leis, influências e interações de ordem física, química e biológica que permite, abriga e rege a vida em todas as suas formas; degradação é a alteração adversa das características do meio ambiente; poluidor é a pessoa física ou jurídica, de direito público ou privado, responsável direta ou indiretamente por atividade causadora de degradação. Entre os objetivos está impor ao poluidor e ao predador a obrigação de recuperar e/ou indenizar os danos e ao usuário a contribuição pela utilização de recursos ambientais com fins econômicos (poluidor-pagador e usuário-pagador). O poluidor é obrigado, independentemente da existência de culpa, a indenizar ou reparar os danos (responsabilidade objetiva, art. 14, §1º), e o Ministério Público tem legitimidade para a ação de responsabilidade civil e criminal.",
+      "pontosChave": [
+        "Poluidor pode ser pessoa de direito público.",
+        "Responsabilidade civil ambiental: objetiva (sem culpa).",
+        "Poluidor-pagador: recuperar e/ou indenizar; usuário-pagador: contribuir pelo uso econômico.",
+        "Meio ambiente: interações físicas, químicas e biológicas que regem a vida em todas as formas."
+      ],
+      "pegadinhas": [
+        "Exigir prova de culpa para a reparação do dano ambiental.",
+        "Dizer que o Estado não pode ser poluidor."
+      ],
+      "referencias": ["Lei nº 6.938/1981, arts. 2º a 4º e 14"]
+    },
+    {
+      "id": "ima-la-t04",
+      "titulo": "SISNAMA e instrumentos da PNMA",
+      "maisCobrado": true,
+      "resumo": "O SISNAMA (art. 6º) é formado por: órgão superior – Conselho de Governo (assessora o Presidente); órgão consultivo e deliberativo – CONAMA (propõe diretrizes e delibera sobre normas e padrões); órgão central – Ministério do Meio Ambiente (a lei fala em Secretaria do Meio Ambiente da Presidência); órgãos executores – IBAMA e ICMBio; órgãos seccionais – órgãos ou entidades estaduais responsáveis por programas, controle e fiscalização (em SC, o IMA); órgãos locais – órgãos ou entidades municipais.\n\nInstrumentos (art. 9º): padrões de qualidade ambiental; zoneamento ambiental; avaliação de impactos ambientais; licenciamento e revisão de atividades efetiva ou potencialmente poluidoras; incentivos à tecnologia limpa; espaços territoriais especialmente protegidos; Sistema Nacional de Informações sobre o Meio Ambiente (SINIMA); Cadastro Técnico Federal de Atividades e Instrumentos de Defesa Ambiental; penalidades disciplinares ou compensatórias; Relatório de Qualidade do Meio Ambiente; garantia da prestação de informações; Cadastro Técnico Federal de atividades potencialmente poluidoras; instrumentos econômicos (concessão florestal, servidão ambiental, seguro ambiental).",
+      "pontosChave": [
+        "CONAMA: consultivo e deliberativo.",
+        "IBAMA e ICMBio: executores.",
+        "Estaduais (como o IMA): seccionais; municipais: locais.",
+        "Zoneamento, AIA, licenciamento e SINIMA são instrumentos da PNMA.",
+        "Outorga de recursos hídricos é instrumento da Lei nº 9.433/1997, não da PNMA."
+      ],
+      "pegadinhas": [
+        "Chamar o IBAMA de órgão central ou o CONAMA de executor.",
+        "Classificar órgão estadual como órgão local.",
+        "Incluir instrumentos do Estatuto da Cidade (plano diretor, EIV) na lista da PNMA."
+      ],
+      "referencias": ["Lei nº 6.938/1981, arts. 6º, 8º e 9º"]
+    },
+    {
+      "id": "ima-la-t05",
+      "titulo": "Legislação estadual: Código Ambiental de SC e Lei de criação do IMA",
+      "maisCobrado": false,
+      "resumo": "A Lei nº 14.675/2009 institui o Código Estadual do Meio Ambiente de Santa Catarina. Para o cargo, o edital cobra só o Título I (Disposições Gerais: objeto, princípios e conceitos) e o Título II (Política Estadual do Meio Ambiente: objetivos, diretrizes, instrumentos e órgãos que executam a política no Estado). A Lei nº 17.354/2017 criou o Instituto do Meio Ambiente do Estado de Santa Catarina (IMA), que sucedeu a antiga Fundação do Meio Ambiente (FATMA) e é o órgão executor da política ambiental estadual, responsável pelo licenciamento, pela fiscalização e pela gestão de unidades de conservação estaduais. No SISNAMA, o IMA é órgão seccional.\n\nComo as questões estaduais costumam cobrar a letra da lei (natureza jurídica, finalidade e competências do IMA; princípios e instrumentos da política estadual), leia o texto integral dessas duas leis no portal da ALESC.",
+      "pontosChave": [
+        "Lei nº 14.675/2009: Código Estadual do Meio Ambiente de SC (cobrados os Títulos I e II).",
+        "Lei nº 17.354/2017: cria o IMA, que sucede a FATMA.",
+        "O IMA licencia, fiscaliza e gere unidades de conservação estaduais.",
+        "No SISNAMA, órgãos estaduais como o IMA são seccionais."
+      ],
+      "pegadinhas": [
+        "Classificar o IMA como órgão local ou executor federal do SISNAMA.",
+        "Confundir o IMA com a Polícia Militar Ambiental, que também atua na fiscalização em SC."
+      ],
+      "referencias": ["Lei Estadual nº 14.675/2009, Títulos I e II", "Lei Estadual nº 17.354/2017"]
+    }
+  ]
+}

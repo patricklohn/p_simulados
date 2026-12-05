@@ -45,9 +45,11 @@ export interface iExamResult {
   percent: number;
   bySubject: iSubjectScore[];
   byArea: iAreaScore[];
-  /** Regra do simulado (`simulado.rules`): acerto mínimo e, se exigir, nenhuma área zerada. */
+  /** Regra do simulado (`simulado.rules`): acerto mínimo, mínimo por área e, se exigir, nenhuma área zerada. */
   isApproved: boolean;
   zeroedAreas: tAreaId[];
+  /** Áreas abaixo do mínimo por área (`rules.minAreaPercent`). Ausente em provas antigas. */
+  areasBelowMin?: tAreaId[];
 }
 
 /** Questão durante a prova: sem gabarito, comentário nem fonte. */

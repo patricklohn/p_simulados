@@ -32,7 +32,7 @@ export function StudyPage() {
     <>
       <PageHeader
         title="Grade de estudos"
-        subtitle="Conteúdo programático do Anexo II com resumos, pontos-chave e pegadinhas"
+        subtitle="Conteúdo programático do edital com resumos, pontos-chave e pegadinhas"
       />
 
       <Card style={{ marginBottom: 24 }}>
@@ -83,7 +83,7 @@ export function StudyPage() {
         );
       })}
 
-      {hasEssay && (
+      {hasEssay && NOTICE.redacao && (
         <Section title={`Redação · ${NOTICE.redacao.pontos} pontos`}>
           <SubjectGrid>
             <SubjectLink href={ROUTES.essay}>

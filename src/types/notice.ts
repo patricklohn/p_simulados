@@ -78,7 +78,9 @@ export interface iNotice {
     areas: iArea[];
     distribuicao: { materia: tSubjectId; questoes: number }[];
   };
-  redacao: { pontos: number; minimo: number; tipo: string; formula: string; corrigidaAte: string };
+  /** `null` quando o concurso não tem redação. */
+  redacao: { pontos: number; minimo: number; tipo: string; formula: string; corrigidaAte: string } | null;
   notaFinal: { formula: string; descricao: string };
+  /** Sem TAF: `testes` vazio (a aba some). */
   taf: { local: string; observacoes: string[]; testes: iTafTest[] };
 }

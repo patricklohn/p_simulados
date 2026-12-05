@@ -1,0 +1,114 @@
+{
+  "id": "ima-redes",
+  "nome": "Redes de Computadores",
+  "area": "ima-especificos",
+  "questoesNaProva": 5,
+  "conteudoEdital": "Redes de computadores: modelo TCP/IP, sub-redes, roteamento, DNS, DHCP, NAT, FTP/SFTP, SSH, NTP, HTTP/1.1, HTTP/2, HTTP/3, HTTPS e TLS/SSL; VLANs, firewalls, WAF, proxies, VPNs (IPsec e OpenVPN), monitoramento e diagnóstico com Wireshark, tcpdump e ICMP.",
+  "visaoGeral": "Estimativa de 5 questões de Conhecimentos Específicos. O edital lista protocolos um a um, então espere perguntas diretas sobre função e porta de cada serviço, cálculo de sub-redes (máscara, endereço de rede, broadcast e número de hosts), diferenças entre as versões do HTTP (HTTP/3 roda sobre QUIC/UDP) e entre os dispositivos de segurança (firewall, WAF, proxy, VPN). Ferramentas de diagnóstico (ping, traceroute, tcpdump e Wireshark) também aparecem.",
+  "dicas": [
+    "Hosts por sub-rede: 2^(bits de host) − 2. Um /26 tem 64 endereços e 62 hosts úteis.",
+    "Portas: FTP 20/21, SSH e SFTP 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, NTP 123 (UDP), HTTPS 443, RDP 3389.",
+    "Faixas privadas (RFC 1918): 10.0.0.0/8, 172.16.0.0/12 (172.16 a 172.31) e 192.168.0.0/16.",
+    "DHCP: DORA (Discover, Offer, Request, Acknowledge).",
+    "HTTP/2: binário e multiplexado sobre TCP; HTTP/3: sobre QUIC (UDP), com TLS 1.3 embutido."
+  ],
+  "fontesEstudo": [
+    { "titulo": "MDN – Visão geral do HTTP (português)", "url": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Overview" },
+    { "titulo": "Documentação do Wireshark", "url": "https://www.wireshark.org/docs/" },
+    { "titulo": "RFC 1918 – Endereços para redes privadas", "url": "https://www.rfc-editor.org/rfc/rfc1918" },
+    { "titulo": "Cartilha de Segurança para Internet – CERT.br", "url": "https://cartilha.cert.br/" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-red-t01",
+      "titulo": "Modelos TCP/IP e OSI; TCP e UDP",
+      "maisCobrado": true,
+      "resumo": "O modelo OSI tem 7 camadas: física, enlace, rede, transporte, sessão, apresentação e aplicação. O TCP/IP, usado na prática, tem 4 (acesso à rede, internet, transporte e aplicação) ou 5 camadas, conforme o autor. Na camada de rede está o IP (endereçamento e roteamento) e o ICMP; na de transporte, TCP e UDP; na de enlace, Ethernet, endereços MAC, switches e VLANs.\n\nTCP é orientado a conexão (estabelecida pelo three-way handshake SYN, SYN-ACK, ACK), confiável (confirmações, retransmissão, ordenação), com controle de fluxo (janela deslizante) e de congestionamento. UDP é sem conexão, sem garantia de entrega e com menor sobrecarga, usado em DNS (consultas comuns), DHCP, NTP, VoIP, streaming e no QUIC.",
+      "pontosChave": [
+        "Roteador opera na camada de rede; switch, na de enlace; hub, na física.",
+        "Three-way handshake: SYN → SYN-ACK → ACK.",
+        "TCP: confiável e ordenado; UDP: rápido e sem garantia.",
+        "Encapsulamento: dados → segmento → pacote → quadro → bits."
+      ],
+      "pegadinhas": [
+        "Dizer que UDP garante a entrega.",
+        "Colocar o IP na camada de transporte."
+      ],
+      "referencias": ["Kurose e Ross – Redes de Computadores e a Internet", "Tanenbaum – Redes de Computadores"]
+    },
+    {
+      "id": "ima-red-t02",
+      "titulo": "Endereçamento IPv4, sub-redes, roteamento e NAT",
+      "maisCobrado": true,
+      "resumo": "Um endereço IPv4 tem 32 bits. A máscara (ou prefixo CIDR) separa a parte de rede da parte de host. Em um /n, há 32 − n bits de host, 2^(32−n) endereços e 2^(32−n) − 2 hosts úteis (descontam-se o endereço de rede, com todos os bits de host em 0, e o de broadcast, com todos em 1). Exemplos: /24 = 255.255.255.0 (254 hosts); /25 = .128 (126); /26 = .192 (62); /27 = .224 (30); /28 = .240 (14); /30 = .252 (2).\n\nFaixas privadas (RFC 1918): 10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16. O NAT traduz endereços privados para um ou poucos endereços públicos (PAT/NAT overload usa portas para multiplexar), economizando IPv4. Roteamento estático é configurado manualmente; dinâmico usa protocolos como OSPF (estado de enlace, interior), RIP (vetor de distância, métrica em saltos) e BGP (entre sistemas autônomos, base da internet). O IPv6 tem 128 bits, escrito em hexadecimal.",
+      "pontosChave": [
+        "Hosts úteis = 2^(bits de host) − 2.",
+        "Broadcast: todos os bits de host em 1.",
+        "172.16.0.0 a 172.31.255.255 é privado; 172.32.x.x é público.",
+        "NAT permite que muitos hosts privados compartilhem um IP público.",
+        "BGP: roteamento entre sistemas autônomos; OSPF: dentro de um AS."
+      ],
+      "pegadinhas": [
+        "Esquecer de descontar rede e broadcast.",
+        "Achar que toda a faixa 172.x.x.x é privada."
+      ],
+      "referencias": ["RFC 1918", "RFC 4632 (CIDR)"]
+    },
+    {
+      "id": "ima-red-t03",
+      "titulo": "Protocolos de aplicação: DNS, DHCP, FTP, SSH, NTP, HTTP e TLS",
+      "maisCobrado": true,
+      "resumo": "DNS traduz nomes em endereços (porta 53, UDP nas consultas e TCP em respostas grandes e transferências de zona). Registros: A (IPv4), AAAA (IPv6), CNAME (apelido), MX (servidor de e-mail), NS (servidor de nomes), PTR (resolução reversa), TXT (texto, como SPF). DHCP atribui configuração de rede automaticamente pelo processo DORA (portas 67 e 68/UDP). FTP usa a porta 21 para controle e 20 para dados (modo ativo) e trafega sem criptografia; SFTP é transferência de arquivos sobre SSH (porta 22); FTPS é FTP com TLS. SSH oferece acesso remoto seguro, autenticação por senha ou chave pública e túneis. NTP sincroniza relógios (123/UDP), essencial para logs e certificados.\n\nHTTP/1.1: texto, conexões persistentes; HTTP/2: binário, multiplexação de várias requisições numa conexão TCP e compressão de cabeçalhos (HPACK); HTTP/3: sobre QUIC (UDP), elimina o bloqueio de cabeça de fila do TCP e integra TLS 1.3. HTTPS é HTTP sobre TLS (porta 443). No handshake TLS, a criptografia assimétrica e o certificado digital autenticam o servidor e estabelecem uma chave de sessão simétrica, usada para cifrar os dados. SSL é o nome antigo e está obsoleto.",
+      "pontosChave": [
+        "AAAA = IPv6; MX = e-mail; PTR = reverso; CNAME = apelido.",
+        "SFTP roda sobre SSH (22); FTPS é FTP + TLS.",
+        "HTTP/3 = QUIC sobre UDP.",
+        "TLS: assimétrica no handshake, simétrica nos dados.",
+        "Códigos HTTP: 2xx sucesso, 3xx redirecionamento, 4xx erro do cliente, 5xx erro do servidor."
+      ],
+      "pegadinhas": [
+        "Dizer que SFTP é FTP com SSL.",
+        "Afirmar que o HTTP/3 roda sobre TCP.",
+        "Dizer que o TLS cifra todos os dados com criptografia assimétrica."
+      ],
+      "referencias": ["RFC 9110 (semântica do HTTP)", "RFC 9114 (HTTP/3)", "RFC 8446 (TLS 1.3)"]
+    },
+    {
+      "id": "ima-red-t04",
+      "titulo": "VLANs, firewalls, WAF, proxies e VPNs",
+      "maisCobrado": true,
+      "resumo": "VLANs segmentam logicamente uma rede de camada 2, criando domínios de broadcast separados no mesmo switch; o padrão IEEE 802.1Q insere uma etiqueta (tag) nos quadros que trafegam em enlaces tronco. A comunicação entre VLANs exige roteamento (roteador ou switch de camada 3).\n\nFirewall filtra o tráfego conforme regras: filtro de pacotes (endereços, portas e protocolo), stateful (acompanha o estado das conexões) e NGFW (inspeção de aplicação, IPS integrado, identificação de usuários). WAF (Web Application Firewall) protege aplicações web na camada 7 contra ataques como SQL injection e XSS. Proxy intermedeia requisições: o proxy direto (forward) atende clientes internos (cache, filtro de conteúdo); o proxy reverso fica na frente dos servidores (balanceamento, terminação TLS, cache). VPN cria um túnel cifrado sobre a internet: o IPsec atua na camada de rede, com AH (integridade e autenticação, sem confidencialidade) e ESP (confidencialidade, além de integridade), nos modos transporte e túnel; o OpenVPN usa SSL/TLS e trabalha sobre UDP ou TCP.",
+      "pontosChave": [
+        "VLAN: domínio de broadcast separado; 802.1Q marca os quadros.",
+        "Firewall stateful acompanha conexões; WAF protege a aplicação web (camada 7).",
+        "Proxy reverso: na frente dos servidores; forward: na frente dos clientes.",
+        "IPsec: AH sem cifragem; ESP com cifragem.",
+        "OpenVPN: baseado em TLS, roda em UDP ou TCP."
+      ],
+      "pegadinhas": [
+        "Dizer que o AH garante confidencialidade.",
+        "Achar que hosts de VLANs diferentes se comunicam sem roteamento.",
+        "Trocar proxy reverso por forward."
+      ],
+      "referencias": ["IEEE 802.1Q", "RFC 4301 (arquitetura IPsec)"]
+    },
+    {
+      "id": "ima-red-t05",
+      "titulo": "Monitoramento e diagnóstico: ICMP, tcpdump e Wireshark",
+      "maisCobrado": false,
+      "resumo": "O ICMP transporta mensagens de controle e erro da camada de rede. O ping usa Echo Request e Echo Reply para testar alcance e latência. O traceroute (tracert no Windows) descobre o caminho até o destino enviando pacotes com TTL crescente: cada roteador que zera o TTL devolve um ICMP Time Exceeded, revelando os saltos.\n\nO tcpdump captura pacotes pela linha de comando (ex.: tcpdump -i eth0 port 53 captura o tráfego DNS da interface eth0; -w grava em arquivo .pcap). O Wireshark é um analisador gráfico de protocolos que lê capturas, decodifica camadas e usa filtros de exibição (ex.: http, tcp.port == 443, ip.addr == 10.0.0.5). Outros comandos úteis: netstat/ss (conexões e portas abertas), nslookup e dig (consultas DNS), ip/ifconfig e ipconfig (configuração de interfaces).",
+      "pontosChave": [
+        "ping: Echo Request/Reply.",
+        "traceroute: TTL crescente e ICMP Time Exceeded.",
+        "tcpdump -i <interface> <filtro>; -w grava pcap.",
+        "Wireshark: filtros de exibição como tcp.port == 443.",
+        "dig/nslookup: consultas DNS; ss/netstat: portas e conexões."
+      ],
+      "pegadinhas": [
+        "Dizer que o ping usa TCP.",
+        "Confundir filtro de captura (sintaxe BPF, do tcpdump) com filtro de exibição do Wireshark."
+      ],
+      "referencias": ["RFC 792 (ICMP)", "Documentação do Wireshark e do tcpdump"]
+    }
+  ]
+}

@@ -21,6 +21,7 @@ import { useContent } from '@contexts/content';
 import { EXAM_QUERY_KEYS } from '@hooks/use-exams';
 import { examApi, isReview } from '@services/api';
 import type { iExamReview } from '@/types/exam';
+import { describeRules } from '@utils/describe-rules';
 import { formatDateTime } from '@utils/format-date';
 import { formatDuration } from '@utils/format-duration';
 import { Breakdown, ReviewList, Score, ScoreCard, ScoreDetails, ScoreValue } from './styles';
@@ -113,11 +114,11 @@ export function ExamResultPage() {
             {result.isApproved ? 'Aprovado na objetiva' : 'Reprovado na objetiva'}
           </StatusBadge>
           <p>
-            {`Regra do edital: no mínimo ${simulado.rules.minPercent}% dos pontos${
-              simulado.rules.noZeroArea ? ' e nenhuma área zerada' : ''
-            }.`}
+            {`Regra do edital: ${describeRules(simulado.rules)}.`}
             {result.zeroedAreas.length > 0 &&
               ` Área zerada: ${result.zeroedAreas.map((areaId) => areaNames[areaId]).join(', ')}.`}
+            {(result.areasBelowMin ?? []).length > 0 &&
+              ` Abaixo do mínimo: ${(result.areasBelowMin ?? []).map((areaId) => areaNames[areaId]).join(', ')}.`}
           </p>
           {exam.mode !== 'completo' && (
             <small>Este simulado não tem todas as matérias: a regra serve só como referência.</small>

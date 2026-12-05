@@ -6,6 +6,17 @@ import type { iQuestion } from '@/types/question';
 import type { iSimuladoSeed } from '@/types/simulado';
 import type { iSubject } from '@/types/subject';
 
+/** No arquivo, `redacao` e `taf` são opcionais (concurso sem redação ou sem TAF). */
+type tNoticeFile = Omit<iNotice, 'redacao' | 'taf'> & Partial<Pick<iNotice, 'redacao' | 'taf'>>;
+
+function normalizeNotice(notice: tNoticeFile): iNotice {
+  return {
+    ...notice,
+    redacao: notice.redacao ?? null,
+    taf: notice.taf ?? { local: '', observacoes: [], testes: [] },
+  };
+}
+
 const DATA_DIR = path.join(import.meta.dirname, 'data');
 
 /** Cada pasta em `seeds/data` é um simulado (o nome da pasta é o id, ex.: `pmsc`). */
@@ -39,7 +50,7 @@ export function loadContentFiles(simuladoId: string) {
 
   return {
     simulado: readJson<iSimuladoSeed>('simulado.json'),
-    notice: readJson<iNotice>('edital.json'),
+    notice: normalizeNotice(readJson<tNoticeFile>('edital.json')),
     schedule: readJson<iSchedule>('cronograma.json'),
     essay: existsSync(path.join(dir, 'redacao.json')) ? readJson<iEssayData>('redacao.json') : null,
     subjects: readFolder<iSubject>('materias'),

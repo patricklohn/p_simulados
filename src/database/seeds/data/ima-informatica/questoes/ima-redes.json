@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ima-red-001",
+    "materia": "ima-redes",
+    "topico": "ima-red-t01",
+    "enunciado": "Sobre os protocolos TCP e UDP da camada de transporte, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "O UDP é orientado a conexão e garante a entrega ordenada dos segmentos.",
+      "B": "Ambos operam na camada de rede do modelo TCP/IP.",
+      "C": "O TCP não possui mecanismos de controle de fluxo nem de congestionamento.",
+      "D": "O UDP é inadequado para consultas DNS, que usam exclusivamente o TCP.",
+      "E": "O TCP estabelece a conexão por meio do three-way handshake (SYN, SYN-ACK, ACK) e oferece entrega confiável e ordenada."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o TCP é orientado a conexão, confiável (confirmações e retransmissões), ordenado e tem controle de fluxo (janela) e de congestionamento. O UDP é sem conexão e sem garantias, com menor sobrecarga, e é usado nas consultas DNS comuns. Ambos estão na camada de transporte.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-002",
+    "materia": "ima-redes",
+    "topico": "ima-red-t02",
+    "enunciado": "Um administrador precisa configurar a rede 192.168.10.0/26. A máscara de sub-rede correspondente e o número de endereços utilizáveis por hosts são, respectivamente:",
+    "alternativas": {
+      "A": "255.255.255.0 e 254",
+      "B": "255.255.255.128 e 126",
+      "C": "255.255.255.192 e 62",
+      "D": "255.255.255.224 e 30",
+      "E": "255.255.255.192 e 64"
+    },
+    "correta": "C",
+    "comentario": "Correta a C: /26 deixa 6 bits para hosts. A máscara tem 26 bits em 1: 255.255.255.192. São 2⁶ = 64 endereços, dos quais 62 utilizáveis (descontam-se o endereço de rede e o de broadcast). E erra por não descontar esses dois endereços.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-003",
+    "materia": "ima-redes",
+    "topico": "ima-red-t02",
+    "enunciado": "Um computador tem o endereço 172.16.5.130 com prefixo /25. O endereço de rede e o endereço de broadcast da sub-rede desse computador são, respectivamente:",
+    "alternativas": {
+      "A": "172.16.5.0 e 172.16.5.127",
+      "B": "172.16.5.128 e 172.16.5.255",
+      "C": "172.16.0.0 e 172.16.255.255",
+      "D": "172.16.5.128 e 172.16.5.254",
+      "E": "172.16.5.130 e 172.16.5.255"
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o /25 divide o último octeto em blocos de 128 (0–127 e 128–255). O endereço 130 está no bloco 128–255: rede 172.16.5.128 e broadcast 172.16.5.255, com hosts de .129 a .254.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-red-004",
+    "materia": "ima-redes",
+    "topico": "ima-red-t02",
+    "enunciado": "Assinale a alternativa que apresenta um endereço IPv4 privado, segundo a RFC 1918.",
+    "alternativas": {
+      "A": "172.32.0.10",
+      "B": "192.169.1.1",
+      "C": "11.0.0.1",
+      "D": "172.20.1.1",
+      "E": "8.8.8.8"
+    },
+    "correta": "D",
+    "comentario": "Correta a D: as faixas privadas são 10.0.0.0/8, 172.16.0.0/12 (de 172.16.0.0 a 172.31.255.255) e 192.168.0.0/16. 172.20.1.1 está na segunda faixa. 172.32.0.10 está fora do /12, 192.169.1.1 não pertence a 192.168.0.0/16, e 11.0.0.1 e 8.8.8.8 são públicos.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-005",
+    "materia": "ima-redes",
+    "topico": "ima-red-t02",
+    "enunciado": "Na rede de um órgão, dezenas de estações com endereços privados acessam a internet usando um único endereço IP público do roteador de borda. O mecanismo que torna isso possível, diferenciando as conexões pelas portas de origem, é o:",
+    "alternativas": {
+      "A": "DHCP.",
+      "B": "VLAN trunking.",
+      "C": "DNS reverso.",
+      "D": "ARP.",
+      "E": "PAT (NAT com sobrecarga)."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o PAT (Port Address Translation), ou NAT overload, traduz vários endereços privados para um único IP público, distinguindo as sessões pelo número de porta. O DHCP distribui configurações de rede; o ARP resolve endereços IP em endereços MAC na rede local.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-006",
+    "materia": "ima-redes",
+    "topico": "ima-red-t03",
+    "enunciado": "No DNS, o tipo de registro que associa um nome de domínio a um endereço IPv6 é:",
+    "alternativas": {
+      "A": "A",
+      "B": "PTR",
+      "C": "MX",
+      "D": "AAAA",
+      "E": "CNAME"
+    },
+    "correta": "D",
+    "comentario": "Correta a D: AAAA associa nome a endereço IPv6. A associa a IPv4; MX indica os servidores de e-mail do domínio; PTR faz a resolução reversa (IP para nome); CNAME cria um apelido para outro nome.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-007",
+    "materia": "ima-redes",
+    "topico": "ima-red-t03",
+    "enunciado": "Ao ser ligada na rede, uma estação obtém automaticamente seu endereço IP por meio do DHCP. A sequência correta de mensagens trocadas entre o cliente e o servidor é:",
+    "alternativas": {
+      "A": "Request, Offer, Discover, Acknowledge.",
+      "B": "Discover, Request, Offer, Acknowledge.",
+      "C": "Discover, Offer, Request, Acknowledge.",
+      "D": "Offer, Discover, Acknowledge, Request.",
+      "E": "SYN, SYN-ACK, ACK, FIN."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: o processo é conhecido como DORA. O cliente envia DHCPDISCOVER (broadcast), o servidor responde com DHCPOFFER, o cliente solicita a oferta com DHCPREQUEST e o servidor confirma com DHCPACK. E descreve mensagens do TCP.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-008",
+    "materia": "ima-redes",
+    "topico": "ima-red-t03",
+    "enunciado": "Assinale a alternativa que associa corretamente o protocolo à sua porta padrão.",
+    "alternativas": {
+      "A": "SSH – 23; NTP – 123; HTTPS – 8080.",
+      "B": "SSH – 22; NTP – 161; HTTPS – 443.",
+      "C": "FTP (controle) – 20; DNS – 25; HTTP – 80.",
+      "D": "SFTP – 21; DNS – 53; SMTP – 110.",
+      "E": "SFTP – 22; NTP – 123; HTTPS – 443."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o SFTP é executado sobre o SSH, na porta 22; o NTP usa a porta 123/UDP; o HTTPS, a 443. Outras portas: Telnet 23, FTP 21 (controle) e 20 (dados), SMTP 25, DNS 53, POP3 110, SNMP 161.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-009",
+    "materia": "ima-redes",
+    "topico": "ima-red-t03",
+    "enunciado": "Sobre as versões do protocolo HTTP, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "O HTTP/2 é um protocolo textual que exige uma nova conexão TCP para cada requisição.",
+      "B": "O HTTP/3 dispensa qualquer criptografia, ao contrário do HTTPS.",
+      "C": "O HTTP/1.1 introduziu a multiplexação binária de várias requisições na mesma conexão.",
+      "D": "O HTTP/3 utiliza o protocolo QUIC, executado sobre UDP, reduzindo o bloqueio de cabeça de fila (head-of-line blocking) do TCP.",
+      "E": "O HTTP/2 funciona exclusivamente sobre UDP."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o HTTP/3 roda sobre QUIC (UDP), que trata cada fluxo de forma independente e incorpora o TLS 1.3. O HTTP/2 é binário, multiplexa várias requisições sobre uma única conexão TCP e comprime cabeçalhos (HPACK). O HTTP/1.1 é textual e trouxe as conexões persistentes.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-red-010",
+    "materia": "ima-redes",
+    "topico": "ima-red-t03",
+    "enunciado": "No estabelecimento de uma conexão HTTPS com TLS, é correto afirmar que:",
+    "alternativas": {
+      "A": "todos os dados da sessão são cifrados com a chave privada do servidor, por meio de criptografia assimétrica.",
+      "B": "o cliente envia sua senha em texto claro para que o servidor gere o certificado.",
+      "C": "o certificado digital do servidor é usado para autenticá-lo, e a criptografia assimétrica permite estabelecer uma chave de sessão simétrica, usada para cifrar os dados.",
+      "D": "o TLS dispensa certificados quando o site usa a porta 443.",
+      "E": "o SSL 3.0 é a versão mais recente e segura do protocolo."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: no handshake, o servidor apresenta seu certificado (assinado por uma autoridade certificadora) e as partes usam criptografia assimétrica/troca de chaves (como ECDHE) para combinar uma chave simétrica de sessão, mais eficiente para cifrar os dados. O SSL está obsoleto; a versão atual é o TLS 1.3.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-red-011",
+    "materia": "ima-redes",
+    "topico": "ima-red-t04",
+    "enunciado": "Um administrador deseja separar, no mesmo switch, o tráfego dos computadores da fiscalização e o da área administrativa, criando domínios de broadcast distintos. O recurso adequado e o padrão usado para identificar os quadros nos enlaces tronco são, respectivamente:",
+    "alternativas": {
+      "A": "VPN e IPsec.",
+      "B": "VLAN e IEEE 802.11.",
+      "C": "NAT e RFC 1918.",
+      "D": "Proxy reverso e HTTP/2.",
+      "E": "VLAN e IEEE 802.1Q."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: VLANs segmentam logicamente a rede de camada 2, cada uma com seu domínio de broadcast; nos enlaces tronco, o padrão IEEE 802.1Q insere uma etiqueta com o identificador da VLAN. A comunicação entre VLANs exige roteamento. O IEEE 802.11 é o padrão de redes sem fio.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-012",
+    "materia": "ima-redes",
+    "topico": "ima-red-t04",
+    "enunciado": "Para proteger o portal de serviços on-line do órgão contra ataques como SQL injection e cross-site scripting (XSS), inspecionando o conteúdo das requisições HTTP, o dispositivo mais indicado é:",
+    "alternativas": {
+      "A": "um firewall de filtro de pacotes, que analisa apenas endereços IP e portas.",
+      "B": "um Web Application Firewall (WAF).",
+      "C": "um servidor DHCP.",
+      "D": "um switch de camada 2.",
+      "E": "um servidor NTP."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o WAF atua na camada de aplicação (7), analisando o conteúdo das requisições e respostas HTTP para bloquear ataques típicos de aplicações web, como os do OWASP Top 10. Um filtro de pacotes avalia apenas cabeçalhos de rede e transporte (endereços, portas e protocolo).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-013",
+    "materia": "ima-redes",
+    "topico": "ima-red-t04",
+    "enunciado": "No IPsec, o protocolo que fornece confidencialidade (cifragem) dos dados, além de integridade e autenticação, é o:",
+    "alternativas": {
+      "A": "AH (Authentication Header).",
+      "B": "ESP (Encapsulating Security Payload).",
+      "C": "IKE em modo transporte, sem cifragem.",
+      "D": "GRE.",
+      "E": "ICMP."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o ESP cifra a carga útil e pode também garantir integridade e autenticação. O AH oferece integridade e autenticação de origem, mas não confidencialidade. O IKE negocia as associações de segurança e as chaves. O GRE é um protocolo de tunelamento sem criptografia.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-red-014",
+    "materia": "ima-redes",
+    "topico": "ima-red-t05",
+    "enunciado": "O comando traceroute (tracert, no Windows) descobre os roteadores no caminho até um destino. Para isso, ele:",
+    "alternativas": {
+      "A": "envia pacotes com valores de TTL crescentes e recebe, de cada roteador que descarta o pacote, uma mensagem ICMP Time Exceeded.",
+      "B": "consulta o servidor DNS, que devolve a lista de roteadores do caminho.",
+      "C": "abre uma conexão TCP com cada roteador da rota, na porta 22.",
+      "D": "envia uma única mensagem ICMP Echo Request e lê a rota no cabeçalho da resposta.",
+      "E": "usa o protocolo DHCP para obter a tabela de roteamento do gateway."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: o primeiro pacote sai com TTL 1, o segundo com TTL 2, e assim por diante. Cada roteador decrementa o TTL e, quando ele chega a zero, descarta o pacote e devolve um ICMP Time Exceeded, revelando seu endereço. O ping, por sua vez, usa ICMP Echo Request e Echo Reply.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-red-015",
+    "materia": "ima-redes",
+    "topico": "ima-red-t05",
+    "enunciado": "Para investigar lentidão na resolução de nomes, o administrador de um servidor Linux deseja capturar, pela linha de comando, somente o tráfego DNS que passa pela interface eth0. O comando adequado é:",
+    "alternativas": {
+      "A": "tcpdump -i eth0 port 53",
+      "B": "ping -i eth0 dns",
+      "C": "tcpdump -i eth0 port 443",
+      "D": "netstat -i eth0 --dns",
+      "E": "traceroute -p 53 eth0"
+    },
+    "correta": "A",
+    "comentario": "Correta a A: o tcpdump captura pacotes na interface indicada por -i, e o filtro “port 53” seleciona o tráfego DNS (UDP e TCP). Com -w arquivo.pcap, a captura pode ser gravada e depois analisada no Wireshark. A porta 443 é a do HTTPS.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  }
+]

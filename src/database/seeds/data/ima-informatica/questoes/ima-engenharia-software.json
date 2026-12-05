@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ima-es-001",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t01",
+    "enunciado": "No levantamento de requisitos do novo sistema de licenciamento ambiental, foram registrados os itens abaixo. Assinale aquele que corresponde a um requisito NÃO funcional.",
+    "alternativas": {
+      "A": "O sistema deve permitir que o empreendedor anexe estudos ambientais ao processo.",
+      "B": "O sistema deve emitir a licença em PDF após a aprovação do analista.",
+      "C": "O sistema deve responder às consultas de processos em até 2 segundos para 95% das requisições.",
+      "D": "O sistema deve notificar o empreendedor quando houver pendência no processo.",
+      "E": "O sistema deve permitir a busca de processos por CNPJ."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: o tempo de resposta é uma qualidade do sistema (desempenho), portanto um requisito não funcional. As demais alternativas descrevem funcionalidades – o que o sistema deve fazer –, ou seja, requisitos funcionais.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-002",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t01",
+    "enunciado": "Assinale a alternativa que apresenta uma história de usuário escrita no formato recomendado, acompanhada de um critério de aceitação no estilo BDD (Gherkin).",
+    "alternativas": {
+      "A": "“Criar tabela LICENCA com as colunas id, tipo e validade.” Critério: “usar PostgreSQL”.",
+      "B": "“Implementar o padrão Singleton na classe de conexão.” Critério: “código revisado”.",
+      "C": "“O sistema deve ser bom e rápido.” Critério: “o cliente gostar”.",
+      "D": "“Como sistema, quero um servidor maior.” Critério: “comprar até dezembro”.",
+      "E": "“Como fiscal, quero registrar a vistoria pelo celular, para lançar os dados ainda em campo.” Critério: “Dado que estou sem conexão, quando salvo a vistoria, então ela fica pendente e é enviada ao reconectar.”"
+    },
+    "correta": "E",
+    "comentario": "Correta a E: segue o modelo “Como <papel>, quero <objetivo>, para <benefício>” e traz critério de aceitação testável no formato Dado/Quando/Então. A e B são tarefas técnicas; C é vaga e não testável; D não expressa valor para um usuário real.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-003",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t02",
+    "enunciado": "Para representar a troca de mensagens entre o navegador, a API de autenticação e o banco de dados durante o login, em ordem cronológica, o diagrama da UML mais adequado é o diagrama de:",
+    "alternativas": {
+      "A": "classes.",
+      "B": "implantação.",
+      "C": "sequência.",
+      "D": "pacotes.",
+      "E": "componentes."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: o diagrama de sequência é um diagrama comportamental de interação que mostra os participantes (linhas de vida) e as mensagens trocadas entre eles ao longo do tempo. Classes, implantação, pacotes e componentes são diagramas estruturais.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-004",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t02",
+    "enunciado": "No processo modelado em BPMN 2.0, após a análise técnica, o pedido segue para “Emitir licença” OU para “Solicitar complementação”, nunca para os dois. O elemento que representa essa decisão é o:",
+    "alternativas": {
+      "A": "gateway paralelo (AND).",
+      "B": "objeto de dados.",
+      "C": "evento de fim.",
+      "D": "fluxo de mensagem.",
+      "E": "gateway exclusivo (XOR)."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o gateway exclusivo (losango, opcionalmente com um “X”) direciona o fluxo para exatamente um dos caminhos, conforme a condição. O gateway paralelo (losango com “+”) dispara todos os caminhos simultaneamente; o inclusivo (com “O”) permite um ou mais.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-005",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t03",
+    "enunciado": "Segundo os princípios SOLID, o princípio que estabelece que as entidades de software devem estar abertas para extensão, mas fechadas para modificação, é o princípio:",
+    "alternativas": {
+      "A": "da responsabilidade única.",
+      "B": "da segregação de interfaces.",
+      "C": "da substituição de Liskov.",
+      "D": "aberto/fechado.",
+      "E": "da inversão de dependência."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o princípio aberto/fechado (Open/Closed) propõe acrescentar comportamento por extensão (novas classes, polimorfismo) sem alterar o código já testado. Responsabilidade única: uma classe deve ter um só motivo para mudar. Liskov: subtipos devem substituir seus tipos base. Segregação: interfaces específicas. Inversão: depender de abstrações.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-006",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t03",
+    "enunciado": "O sistema do IMA precisa usar uma biblioteca legada de georreferenciamento cuja interface é incompatível com a interface esperada pelo restante da aplicação. O padrão de projeto GoF indicado para fazer essa compatibilização, sem alterar a biblioteca, é o:",
+    "alternativas": {
+      "A": "Singleton.",
+      "B": "Observer.",
+      "C": "Adapter.",
+      "D": "Builder.",
+      "E": "Template Method."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: o Adapter (estrutural) converte a interface de uma classe em outra que o cliente espera, permitindo que classes com interfaces incompatíveis trabalhem juntas. Singleton e Builder são criacionais; Observer e Template Method, comportamentais.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-007",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t03",
+    "enunciado": "Quando o status de um processo muda, vários componentes precisam ser avisados automaticamente (envio de e-mail, atualização do painel e registro em auditoria), sem que o objeto do processo conheça os detalhes de cada um. O padrão GoF mais adequado é o:",
+    "alternativas": {
+      "A": "Observer.",
+      "B": "Facade.",
+      "C": "Prototype.",
+      "D": "Composite.",
+      "E": "Abstract Factory."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: o Observer define uma dependência um-para-muitos – quando o sujeito muda de estado, todos os observadores registrados são notificados, mantendo baixo acoplamento. Facade simplifica o acesso a um subsistema; Prototype e Abstract Factory são criacionais; Composite trata hierarquias parte-todo.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-008",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t04",
+    "enunciado": "Sobre a arquitetura hexagonal (portas e adaptadores), assinale a alternativa correta.",
+    "alternativas": {
+      "A": "O domínio da aplicação depende diretamente do framework web e do driver do banco de dados.",
+      "B": "Ela é sinônimo de arquitetura de microsserviços.",
+      "C": "Ela exige que todas as regras de negócio fiquem nas procedures do banco de dados.",
+      "D": "O núcleo de domínio fica isolado no centro e define portas (interfaces); adaptadores implementam essas portas para banco, interface web, filas e outros serviços externos.",
+      "E": "Ela impede a criação de testes unitários do domínio."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: na arquitetura hexagonal, as dependências apontam para o domínio: ele não conhece detalhes de infraestrutura, apenas portas (interfaces), e os adaptadores conectam essas portas a tecnologias concretas. Isso facilita testar o domínio isoladamente e trocar tecnologias. Pode ser usada em monólitos ou em microsserviços.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-es-009",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t04",
+    "enunciado": "No Domain-Driven Design (DDD), a fronteira explícita dentro da qual um modelo de domínio e sua linguagem são consistentes e válidos é chamada de:",
+    "alternativas": {
+      "A": "objeto de valor.",
+      "B": "contexto delimitado (bounded context).",
+      "C": "repositório.",
+      "D": "controlador.",
+      "E": "camada de apresentação."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o bounded context delimita onde um modelo e sua linguagem ubíqua se aplicam (por exemplo, “processo” pode significar coisas diferentes em Licenciamento e em Fiscalização). Objeto de valor é um objeto sem identidade, definido por seus atributos; repositório abstrai a persistência de agregados.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-es-010",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t05",
+    "enunciado": "Em uma API RESTful, assinale a alternativa correta sobre os métodos HTTP.",
+    "alternativas": {
+      "A": "O método POST é idempotente: repetir a mesma requisição sempre produz o mesmo estado no servidor.",
+      "B": "O código 201 indica que o recurso não foi encontrado.",
+      "C": "O método GET deve ser usado para excluir recursos.",
+      "D": "O servidor REST deve guardar o estado da sessão do cliente entre as requisições.",
+      "E": "Os métodos GET, PUT e DELETE são idempotentes, enquanto o POST, em geral, não é."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: repetir um GET, PUT ou DELETE leva o servidor ao mesmo estado; repetir um POST normalmente cria novos recursos. REST é sem estado (stateless): cada requisição carrega tudo o que é necessário. 201 significa Created; recurso não encontrado é 404.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-011",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t05",
+    "enunciado": "Para a comunicação de alto desempenho entre microsserviços internos, uma equipe escolheu um framework de chamada remota de procedimentos que usa HTTP/2, contratos definidos em arquivos .proto e serialização binária com Protocol Buffers. Trata-se do:",
+    "alternativas": {
+      "A": "GraphQL.",
+      "B": "SOAP.",
+      "C": "gRPC.",
+      "D": "WebDAV.",
+      "E": "FTP."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: o gRPC usa HTTP/2 (multiplexação e streaming bidirecional) e Protocol Buffers (formato binário compacto, com contrato em .proto). O GraphQL usa um esquema tipado em que o cliente especifica os campos desejados, geralmente com JSON sobre HTTP; o SOAP usa XML.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-012",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t05",
+    "enunciado": "Em uma arquitetura orientada a eventos, o serviço de licenciamento publica o evento “LicencaEmitida” em um broker de mensagens, e os serviços de notificação e de faturamento o consomem de forma assíncrona. A principal vantagem dessa abordagem é:",
+    "alternativas": {
+      "A": "garantir consistência forte e imediata entre todos os serviços.",
+      "B": "o desacoplamento entre produtor e consumidores, que podem evoluir, escalar e falhar de forma independente.",
+      "C": "eliminar a necessidade de monitoramento.",
+      "D": "exigir que o produtor conheça e chame diretamente cada consumidor.",
+      "E": "impedir que novos consumidores sejam adicionados."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: com mensageria (por exemplo, Apache Kafka ou RabbitMQ), o produtor não precisa conhecer os consumidores, e novos consumidores podem ser adicionados sem alterar o produtor; falhas temporárias de um consumidor não derrubam o fluxo. Em contrapartida, a consistência costuma ser eventual, e a observabilidade fica mais importante.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-013",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t06",
+    "enunciado": "No Desenvolvimento Guiado por Testes (TDD), a sequência correta do ciclo de trabalho é:",
+    "alternativas": {
+      "A": "escrever o código completo, escrever os testes e publicar.",
+      "B": "executar testes de estresse e depois escrever os testes unitários.",
+      "C": "refatorar, escrever o código e, por fim, escrever os testes de aceitação.",
+      "D": "escrever todos os testes do sistema antes de qualquer linha de código e não alterá-los mais.",
+      "E": "escrever um teste que falha, escrever o código mínimo para fazê-lo passar e refatorar."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o ciclo do TDD é “vermelho, verde, refatorar”: escreve-se um teste pequeno que falha, implementa-se o mínimo para que passe e, então, melhora-se o código mantendo os testes verdes. O ciclo se repete em passos curtos.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-014",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t06",
+    "enunciado": "Antes do lançamento do portal de licenciamento, a equipe aumentou progressivamente o número de usuários simultâneos muito além do volume previsto, até o sistema falhar, para descobrir seu ponto de ruptura e verificar como ele se recupera. Esse é um teste de:",
+    "alternativas": {
+      "A": "unidade.",
+      "B": "usabilidade.",
+      "C": "regressão.",
+      "D": "estresse.",
+      "E": "aceitação."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o teste de estresse leva o sistema além de seus limites para identificar o ponto de ruptura e o comportamento na falha e na recuperação. O teste de carga avalia o comportamento sob o volume esperado. Regressão verifica se mudanças quebraram funcionalidades existentes.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-es-015",
+    "materia": "ima-engenharia-software",
+    "topico": "ima-es-t07",
+    "enunciado": "Sobre as estratégias de ramificação Gitflow e Trunk-Based Development, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "No Gitflow, as correções urgentes de produção (hotfix) são criadas a partir do ramo develop.",
+      "B": "O Trunk-Based Development exige um ramo de release para cada funcionalidade.",
+      "C": "O Gitflow não utiliza ramos de longa duração.",
+      "D": "No Trunk-Based Development, os desenvolvedores integram suas alterações no tronco principal com frequência, usando ramos de vida curta e, quando necessário, feature flags.",
+      "E": "No Gitflow, o ramo main recebe diretamente todos os commits de novas funcionalidades."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o trunk-based favorece integração contínua, com ramos curtos (ou commits diretos no tronco) e feature flags para esconder funcionalidades incompletas. No Gitflow há ramos de longa duração (main e develop); features partem de develop; hotfixes partem de main e são mesclados em main e develop.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  }
+]

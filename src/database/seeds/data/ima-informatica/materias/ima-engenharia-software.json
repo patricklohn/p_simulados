@@ -1,0 +1,151 @@
+{
+  "id": "ima-engenharia-software",
+  "nome": "Engenharia de Software e Arquitetura",
+  "area": "ima-especificos",
+  "questoesNaProva": 5,
+  "conteudoEdital": "Engenharia de software: ciclos de vida, métodos tradicionais e ágeis, elicitação, especificação e validação de requisitos, histórias de usuário e critérios de aceitação; modelagem BPMN 2.0 e UML 2.x; orientação a objetos, padrões de projeto (GoF), princípios SOLID, arquiteturas em camadas, MVC, hexagonal e microsserviços, DDD; APIs RESTful, GraphQL, gRPC, mensageria e arquitetura orientada a eventos; testes unitários, de integração, funcionais, de carga e estresse, TDD e BDD; versionamento Git, Gitflow e Trunk-Based Development.",
+  "visaoGeral": "Estimativa de 5 questões. O edital vai de requisitos a versionamento: espere conceitos de requisitos funcionais e não funcionais, histórias de usuário (INVEST) e critérios de aceitação em Gherkin, diagramas UML e elementos do BPMN, padrões GoF e SOLID, estilos de arquitetura (hexagonal, microsserviços, DDD), características de REST, GraphQL e gRPC, tipos de teste e estratégias de branch (Gitflow × trunk-based).",
+  "dicas": [
+    "História de usuário: “Como <papel>, quero <objetivo>, para <benefício>”; boa história é INVEST (independente, negociável, valiosa, estimável, pequena, testável).",
+    "SOLID: responsabilidade única, aberto/fechado, substituição de Liskov, segregação de interfaces e inversão de dependência.",
+    "GoF: criacionais (Singleton, Factory Method, Abstract Factory, Builder, Prototype), estruturais (Adapter, Facade, Decorator, Composite, Proxy...) e comportamentais (Observer, Strategy, Command, State...).",
+    "REST: sem estado; GET, PUT e DELETE são idempotentes; POST não é.",
+    "TDD: vermelho (teste falha), verde (código mínimo passa), refatorar."
+  ],
+  "fontesEstudo": [
+    { "titulo": "Especificação UML 2.5 – OMG", "url": "https://www.omg.org/spec/UML/" },
+    { "titulo": "Especificação BPMN 2.0 – OMG", "url": "https://www.omg.org/spec/BPMN/2.0/" },
+    { "titulo": "Refactoring Guru – Padrões de projeto (português)", "url": "https://refactoring.guru/pt-br/design-patterns" },
+    { "titulo": "Pro Git (livro oficial, português)", "url": "https://git-scm.com/book/pt-br/v2" },
+    { "titulo": "Documentação do GraphQL", "url": "https://graphql.org/learn/" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-es-t01",
+      "titulo": "Ciclos de vida e requisitos",
+      "maisCobrado": true,
+      "resumo": "Modelos de processo: cascata (fases sequenciais, adequado a requisitos estáveis), incremental (entregas parciais), iterativo, espiral (orientado a riscos), RUP (iterativo, em fases: concepção, elaboração, construção e transição) e métodos ágeis (entregas curtas e frequentes, colaboração com o cliente e adaptação a mudanças).\n\nEngenharia de requisitos: elicitação (entrevistas, workshops, observação, questionários, prototipação), análise e negociação, especificação, validação (revisões, protótipos, casos de teste) e gestão de mudanças. Requisitos funcionais descrevem o que o sistema faz (emitir licença, cadastrar empreendimento); não funcionais, as qualidades e restrições (desempenho, segurança, disponibilidade, usabilidade, acessibilidade). Histórias de usuário seguem o modelo “Como <papel>, quero <objetivo>, para <benefício>” e são acompanhadas de critérios de aceitação, muitas vezes escritos em Gherkin (Dado / Quando / Então).",
+      "pontosChave": [
+        "Funcional: o que o sistema faz; não funcional: como (qualidade, restrição).",
+        "Validação: “estamos construindo o produto certo?”; verificação: “estamos construindo certo?”.",
+        "INVEST: independente, negociável, valiosa, estimável, pequena (small), testável.",
+        "Critério de aceitação torna a história testável.",
+        "Cascata é sequencial; espiral é guiado por riscos."
+      ],
+      "pegadinhas": [
+        "Classificar “responder em até 2 segundos” como requisito funcional.",
+        "Trocar validação por verificação."
+      ],
+      "referencias": ["Sommerville – Engenharia de Software", "Pressman – Engenharia de Software"]
+    },
+    {
+      "id": "ima-es-t02",
+      "titulo": "Modelagem: UML 2.x e BPMN 2.0",
+      "maisCobrado": false,
+      "resumo": "A UML 2.x tem diagramas estruturais (classes, objetos, componentes, implantação, pacotes, estrutura composta) e comportamentais (casos de uso, atividades, máquina de estados e os de interação: sequência, comunicação, visão geral de interação e tempo). O diagrama de sequência mostra a troca de mensagens entre objetos ao longo do tempo; o de casos de uso, as funcionalidades do ponto de vista dos atores (com relações include e extend); o de classes, atributos, operações e relacionamentos (associação, agregação, composição, herança e dependência).\n\nO BPMN 2.0 modela processos de negócio. Elementos: eventos (círculos – início, intermediário e fim), atividades (retângulos arredondados – tarefas e subprocessos), gateways (losangos – exclusivo/XOR, que escolhe um caminho; paralelo/AND, que segue todos; inclusivo/OR, que segue um ou mais), fluxos de sequência e de mensagem, piscinas (pools, participantes) e raias (lanes, papéis dentro do participante).",
+      "pontosChave": [
+        "Sequência: mensagens no tempo; classes: estrutura estática.",
+        "Composição: a parte não existe sem o todo; agregação: a parte existe sozinha.",
+        "BPMN: gateway exclusivo (X) escolhe um caminho; paralelo (+) segue todos.",
+        "Fluxo de mensagem liga pools diferentes; fluxo de sequência fica dentro da pool."
+      ],
+      "pegadinhas": [
+        "Dizer que o diagrama de sequência é estrutural.",
+        "Confundir agregação com composição.",
+        "Usar fluxo de sequência entre pools diferentes."
+      ],
+      "referencias": ["OMG UML 2.5.1", "OMG BPMN 2.0.2"]
+    },
+    {
+      "id": "ima-es-t03",
+      "titulo": "Orientação a objetos, SOLID e padrões GoF",
+      "maisCobrado": true,
+      "resumo": "Pilares da orientação a objetos: abstração, encapsulamento (esconder detalhes internos e expor uma interface), herança e polimorfismo (o mesmo método com comportamentos diferentes, por sobrescrita ou sobrecarga). Princípios SOLID: S – responsabilidade única (uma classe, um motivo para mudar); O – aberto/fechado (aberto para extensão, fechado para modificação); L – substituição de Liskov (subtipos devem poder substituir seus tipos base sem quebrar o comportamento); I – segregação de interfaces (interfaces pequenas e específicas); D – inversão de dependência (depender de abstrações, não de implementações concretas).\n\nPadrões GoF (23): criacionais (Singleton – uma única instância com acesso global; Factory Method; Abstract Factory; Builder; Prototype), estruturais (Adapter – compatibiliza interfaces incompatíveis; Facade – interface simplificada para um subsistema; Decorator – acrescenta responsabilidades dinamicamente; Composite; Proxy; Bridge; Flyweight) e comportamentais (Observer – notifica dependentes quando o estado muda; Strategy – algoritmos intercambiáveis; Command; State; Template Method; Iterator; Chain of Responsibility; Mediator; Memento; Visitor; Interpreter).",
+      "pontosChave": [
+        "Encapsulamento protege o estado interno.",
+        "Aberto/fechado: estender sem modificar código existente.",
+        "Adapter: interfaces incompatíveis; Facade: simplifica subsistema.",
+        "Observer: publicação e assinatura de mudanças de estado.",
+        "Strategy: troca de algoritmo em tempo de execução."
+      ],
+      "pegadinhas": [
+        "Classificar Singleton como estrutural ou Observer como criacional.",
+        "Confundir Adapter com Facade."
+      ],
+      "referencias": ["Gamma et al. – Padrões de Projeto", "Robert C. Martin – Arquitetura Limpa"]
+    },
+    {
+      "id": "ima-es-t04",
+      "titulo": "Arquiteturas: camadas, MVC, hexagonal, microsserviços e DDD",
+      "maisCobrado": true,
+      "resumo": "Arquitetura em camadas separa apresentação, negócio e dados, e cada camada usa a de baixo. MVC separa Model (dados e regras), View (apresentação) e Controller (recebe a entrada e coordena). A arquitetura hexagonal (portas e adaptadores) coloca o domínio no centro, isolado de detalhes externos: portas são interfaces definidas pelo domínio, e adaptadores as implementam para banco, web, filas etc., o que facilita testes e troca de tecnologia.\n\nMicrosserviços dividem o sistema em serviços pequenos, autônomos e implantáveis de forma independente, cada um com seu próprio banco de dados, organizados por capacidade de negócio; trazem escala e autonomia, mas também complexidade operacional (observabilidade, consistência eventual, rede). O DDD (Domain-Driven Design) foca o domínio do negócio: linguagem ubíqua (vocabulário comum entre técnicos e especialistas), contextos delimitados (bounded contexts, fronteiras em que um modelo é válido), entidades (com identidade), objetos de valor (sem identidade, imutáveis), agregados (com raiz de agregado), repositórios e eventos de domínio.",
+      "pontosChave": [
+        "Hexagonal: domínio no centro; portas e adaptadores.",
+        "Microsserviços: implantação independente e banco por serviço.",
+        "DDD: linguagem ubíqua e contextos delimitados.",
+        "Objeto de valor: definido pelos atributos, sem identidade.",
+        "MVC: Model, View e Controller."
+      ],
+      "pegadinhas": [
+        "Dizer que microsserviços devem compartilhar um único banco de dados.",
+        "Afirmar que na arquitetura hexagonal o domínio depende do banco."
+      ],
+      "referencias": ["Eric Evans – Domain-Driven Design", "Alistair Cockburn – Hexagonal Architecture"]
+    },
+    {
+      "id": "ima-es-t05",
+      "titulo": "APIs REST, GraphQL, gRPC e arquitetura orientada a eventos",
+      "maisCobrado": true,
+      "resumo": "REST é um estilo arquitetural sobre HTTP com recursos identificados por URIs, interface uniforme, comunicação sem estado (stateless – cada requisição traz tudo o que é necessário), cache e sistema em camadas. Métodos: GET (ler), POST (criar, não idempotente), PUT (substituir, idempotente), PATCH (alterar parcialmente), DELETE (remover, idempotente). Códigos: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized (não autenticado), 403 Forbidden (sem permissão), 404 Not Found, 409 Conflict, 500 Internal Server Error.\n\nGraphQL expõe um esquema tipado e, em geral, um único endpoint; o cliente especifica exatamente os campos de que precisa (evitando over-fetching e under-fetching), com queries, mutations e subscriptions. gRPC é um framework de chamada remota de procedimentos que usa HTTP/2 e Protocol Buffers (formato binário e contrato .proto), com streaming bidirecional e alto desempenho, comum entre microsserviços. Na arquitetura orientada a eventos, produtores publicam eventos e consumidores reagem de forma assíncrona por meio de mensageria (filas, como RabbitMQ, ou logs distribuídos, como Apache Kafka), o que desacopla os serviços e aumenta a resiliência, ao custo de consistência eventual.",
+      "pontosChave": [
+        "REST é stateless; PUT e DELETE são idempotentes; POST não.",
+        "401: não autenticado; 403: autenticado sem permissão.",
+        "GraphQL: o cliente escolhe os campos; esquema tipado.",
+        "gRPC: HTTP/2 + Protocol Buffers.",
+        "Eventos: comunicação assíncrona e desacoplada (Kafka, RabbitMQ)."
+      ],
+      "pegadinhas": [
+        "Dizer que POST é idempotente.",
+        "Afirmar que gRPC usa JSON sobre HTTP/1.1 por padrão.",
+        "Trocar 401 por 403."
+      ],
+      "referencias": ["Roy Fielding – tese sobre REST (2000)", "Documentação do gRPC e do GraphQL"]
+    },
+    {
+      "id": "ima-es-t06",
+      "titulo": "Testes, TDD e BDD",
+      "maisCobrado": true,
+      "resumo": "Níveis de teste: unitário (menor unidade isolada, como uma função ou classe, com dependências substituídas por dublês – mocks e stubs), de integração (interação entre componentes, como aplicação e banco), de sistema/funcional (requisitos do ponto de vista do usuário) e de aceitação (validação pelo cliente). A pirâmide de testes recomenda muitos testes unitários, menos de integração e poucos de ponta a ponta. Testes não funcionais: carga (comportamento sob a carga esperada), estresse (além do limite, para achar o ponto de ruptura e ver como o sistema se recupera), desempenho e segurança. Teste de regressão verifica se mudanças não quebraram o que funcionava.\n\nTDD (Test-Driven Development) escreve o teste antes do código, em ciclos curtos: vermelho (o teste falha), verde (o código mínimo o faz passar) e refatorar (melhorar o código mantendo os testes verdes). BDD (Behavior-Driven Development) estende o TDD com foco no comportamento, descrito em linguagem de negócio com Gherkin (Funcionalidade, Cenário, Dado, Quando, Então), e com ferramentas como Cucumber e Behave.",
+      "pontosChave": [
+        "Unitário: isolado, rápido; integração: componentes juntos.",
+        "Carga: volume esperado; estresse: além do limite.",
+        "TDD: vermelho → verde → refatorar.",
+        "BDD: Dado / Quando / Então (Gherkin).",
+        "Pirâmide: base de unitários, topo de ponta a ponta."
+      ],
+      "pegadinhas": [
+        "Trocar teste de carga por estresse.",
+        "Dizer que no TDD o teste é escrito depois do código."
+      ],
+      "referencias": ["Kent Beck – TDD: Desenvolvimento Guiado por Testes"]
+    },
+    {
+      "id": "ima-es-t07",
+      "titulo": "Git, Gitflow e Trunk-Based Development",
+      "maisCobrado": false,
+      "resumo": "Git é um sistema de controle de versão distribuído: cada clone tem o histórico completo. Comandos: git clone, git status, git add (área de preparação, staging), git commit (grava localmente), git push (envia ao remoto), git pull (fetch + merge), git fetch (baixa sem integrar), git branch, git checkout/git switch, git merge (integra ramos, podendo criar commit de merge), git rebase (reaplica commits sobre outra base, deixando o histórico linear), git stash (guarda alterações temporariamente), git revert (cria commit que desfaz outro) e git reset (move o ponteiro do ramo).\n\nGitflow usa ramos de longa duração: main (produção) e develop (integração), com ramos de apoio feature (novas funcionalidades, a partir de develop), release (preparação de versão) e hotfix (correções urgentes a partir de main). Trunk-Based Development integra no tronco principal com muita frequência (pelo menos diariamente), usando ramos curtos ou nenhum, apoiado em integração contínua e feature flags para esconder funcionalidades incompletas – favorece CI/CD e reduz conflitos de merge.",
+      "pontosChave": [
+        "commit grava local; push envia ao remoto.",
+        "fetch baixa; pull baixa e integra.",
+        "revert desfaz criando novo commit (seguro em histórico compartilhado).",
+        "Gitflow: main, develop, feature, release, hotfix.",
+        "Trunk-based: ramos curtos, integração frequente e feature flags."
+      ],
+      "pegadinhas": [
+        "Dizer que git commit envia ao servidor remoto.",
+        "Afirmar que hotfix sai de develop no Gitflow."
+      ],
+      "referencias": ["Pro Git", "Vincent Driessen – A successful Git branching model"]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "ima-lp-001",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t07",
+    "enunciado": "Assinale a alternativa em que o acento indicativo de crase está empregado corretamente.",
+    "alternativas": {
+      "A": "O relatório de auditoria foi entregue à todos os gestores.",
+      "B": "Os fiscais chegaram à Florianópolis no início da manhã.",
+      "C": "O parecer referiu-se à uma norma estadual revogada.",
+      "D": "O analista começou à trabalhar na migração do sistema.",
+      "E": "A vistoria na estação de tratamento começou às 14 horas."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: na indicação de horas determinadas há crase (preposição “a” + artigo “as”). A: não há crase antes de pronome indefinido (todos). B: Florianópolis não admite artigo (volto de Florianópolis, logo vou a Florianópolis). D: não há crase antes de verbo. C: não há crase antes de artigo indefinido (uma).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-lp-002",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t06",
+    "enunciado": "Assinale a alternativa que está de acordo com a norma-padrão quanto à concordância.",
+    "alternativas": {
+      "A": "Fazem dois anos que o sistema de licenciamento foi implantado.",
+      "B": "Houveram muitas falhas na migração dos dados ambientais.",
+      "C": "É necessário a autorização do gestor para acessar o servidor.",
+      "D": "Segue anexo as planilhas solicitadas pela diretoria.",
+      "E": "Devem existir alternativas mais seguras para o armazenamento dos laudos."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: “existir” é verbo pessoal e concorda com o sujeito “alternativas”; na locução, o auxiliar vai ao plural (devem existir). A: “fazer” indicando tempo decorrido é impessoal (faz dois anos). B: “haver” no sentido de existir é impessoal (houve falhas). D: o correto é “Seguem anexas as planilhas”. C: com o artigo, o adjetivo concorda (é necessária a autorização).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-lp-003",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t06",
+    "enunciado": "Assinale a alternativa em que a regência verbal está de acordo com a norma-padrão.",
+    "alternativas": {
+      "A": "Os servidores assistiram o treinamento sobre proteção de dados.",
+      "B": "A equipe prefere mais o Linux do que o Windows nos servidores.",
+      "C": "O candidato aspirava ao cargo de Analista de Informática.",
+      "D": "O técnico esqueceu do prazo de renovação do certificado digital.",
+      "E": "Os usuários nem sempre obedecem as normas de segurança."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: “aspirar”, no sentido de desejar, é transitivo indireto e pede a preposição “a”. A: “assistir” no sentido de ver é transitivo indireto (assistiram ao treinamento). B: “preferir” pede a preposição “a” e não admite “mais” nem “do que” (prefere o Linux ao Windows). D: sem pronome, “esquecer” é transitivo direto (esqueceu o prazo) ou, pronominal, “esqueceu-se do prazo”. E: “obedecer” pede a preposição “a” (obedecem às normas).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-lp-004",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t07",
+    "enunciado": "Assinale a alternativa em que a colocação do pronome átono está de acordo com a norma-padrão.",
+    "alternativas": {
+      "A": "Me informaram que o servidor de arquivos ficou fora do ar.",
+      "B": "Não encontrou-se nenhum registro do acesso indevido.",
+      "C": "Quem avisou-te da manutenção programada?",
+      "D": "Os técnicos que o configuraram já deixaram o setor.",
+      "E": "Jamais esqueceria-me da senha do administrador."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o pronome relativo “que” é palavra atrativa e exige próclise (que o configuraram). A: a norma-padrão não admite iniciar a frase com pronome oblíquo átono (Informaram-me). B: a negação atrai o pronome (Não se encontrou). C: o pronome interrogativo atrai o pronome (Quem te avisou?). E: o advérbio “jamais” exige próclise, e o futuro do pretérito não admite ênclise (Jamais me esqueceria).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-lp-005",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t03",
+    "enunciado": "Assinale a alternativa em que a forma “porque”, “por que”, “porquê” ou “por quê” está empregada corretamente.",
+    "alternativas": {
+      "A": "A equipe ainda não sabe porque o servidor reiniciou durante a noite.",
+      "B": "A rotina falhou, por que o nobreak estava descarregado.",
+      "C": "O relatório deve explicar o por que da falha no backup.",
+      "D": "Por quê o certificado digital expirou antes do prazo?",
+      "E": "O sistema de protocolo ficou indisponível por quê?"
+    },
+    "correta": "E",
+    "comentario": "Correta a E: no fim da frase usa-se “por quê”, separado e com acento. A: na pergunta indireta usa-se “por que” separado (não sabe por que). C: precedido de artigo, é substantivo: “o porquê”. D: no início de pergunta direta usa-se “por que” sem acento. B: para explicação ou causa usa-se “porque” junto.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-lp-006",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t02",
+    "enunciado": "No período “O sistema de licenciamento é antigo; contudo, ainda atende às necessidades do setor.”, o conectivo “contudo” poderia ser substituído, sem alteração do sentido original, por:",
+    "alternativas": {
+      "A": "portanto.",
+      "B": "porquanto.",
+      "C": "no entanto.",
+      "D": "conforme.",
+      "E": "por conseguinte."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: “contudo” é conjunção adversativa, assim como “no entanto”. A e E: “portanto” e “por conseguinte” são conclusivos. B: “porquanto” é explicativo/causal. D: “conforme” expressa conformidade.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-lp-007",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t02",
+    "enunciado": "Em “Embora o orçamento fosse limitado, a equipe concluiu a migração para a nuvem.”, a oração destacada pelo conectivo “Embora” estabelece com a oração principal uma relação de:",
+    "alternativas": {
+      "A": "causa.",
+      "B": "condição.",
+      "C": "concessão.",
+      "D": "finalidade.",
+      "E": "consequência."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: a oração concessiva apresenta um obstáculo (orçamento limitado) que não impede a realização do fato principal (a migração foi concluída). “Embora” é a conjunção concessiva típica e exige o verbo no subjuntivo (fosse).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-lp-008",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t08",
+    "enunciado": "Assinale a alternativa em que a expressão destacada entre aspas está empregada em sentido conotativo (figurado).",
+    "alternativas": {
+      "A": "O “servidor de arquivos” foi instalado no rack da sala técnica.",
+      "B": "A “temperatura” da sala de equipamentos subiu durante a tarde.",
+      "C": "A notícia do corte orçamentário “caiu como uma bomba” na equipe.",
+      "D": "O técnico substituiu o “cabo de rede” danificado.",
+      "E": "A “chuva forte” derrubou árvores perto da sede do instituto."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: “cair como uma bomba” é expressão figurada (comparação) para indicar impacto negativo e repentino. Nas demais, as palavras estão em sentido literal (denotativo).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-lp-009",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t05",
+    "enunciado": "Na oração “Os relatórios de fiscalização foram entregues pelos analistas.”, o termo “pelos analistas” exerce a função sintática de:",
+    "alternativas": {
+      "A": "objeto indireto.",
+      "B": "complemento nominal.",
+      "C": "adjunto adverbial de modo.",
+      "D": "agente da passiva.",
+      "E": "sujeito."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: a oração está na voz passiva analítica (foram entregues), e “pelos analistas” indica quem praticou a ação, introduzido pela preposição “por” combinada com o artigo. Na voz ativa, ele seria o sujeito: “Os analistas entregaram os relatórios”. O sujeito da passiva é “Os relatórios de fiscalização”.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-lp-010",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t04",
+    "enunciado": "No período “O sistema que implantamos no instituto é seguro.”, a palavra “que” classifica-se como:",
+    "alternativas": {
+      "A": "conjunção integrante.",
+      "B": "pronome relativo.",
+      "C": "conjunção causal.",
+      "D": "partícula expletiva.",
+      "E": "pronome interrogativo."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o “que” retoma o substantivo “sistema” e pode ser substituído por “o qual” (o sistema o qual implantamos), introduzindo oração subordinada adjetiva restritiva. A conjunção integrante não retoma termo e introduz oração substantiva (ex.: “Sei que o sistema é seguro”).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-lp-011",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t07",
+    "enunciado": "Assinale a alternativa em que o emprego da vírgula está de acordo com a norma-padrão.",
+    "alternativas": {
+      "A": "Os analistas do setor de tecnologia, entregaram o relatório ontem.",
+      "B": "Florianópolis, 14 de fevereiro de 2027.",
+      "C": "O gestor pediu, que todos participassem da reunião.",
+      "D": "O sistema que foi atualizado na semana passada, apresentou falhas.",
+      "E": "A equipe precisa de, mais servidores para o projeto."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: a vírgula separa o nome do lugar da data. A e D: não se separa o sujeito (mesmo longo) do verbo por vírgula. C: não se separa o verbo do seu complemento (oração objetiva direta). E: não se separa a preposição do termo que ela introduz.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-lp-012",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t01",
+    "enunciado": "Leia o trecho: “A transformação digital no setor público não se resume à compra de equipamentos. Sem a capacitação das equipes e a revisão dos processos, a tecnologia apenas automatiza a ineficiência.” De acordo com o trecho, é correto afirmar que:",
+    "alternativas": {
+      "A": "a compra de equipamentos é dispensável para a transformação digital.",
+      "B": "a tecnologia sempre torna os processos públicos mais ineficientes.",
+      "C": "a capacitação das equipes é mais importante do que a tecnologia.",
+      "D": "a adoção de tecnologia exige, além de equipamentos, mudanças nas pessoas e nos processos.",
+      "E": "o setor público já superou a ineficiência por meio da automação."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o trecho afirma que a transformação “não se resume” à compra de equipamentos e que, sem capacitação e revisão de processos, a tecnologia só automatiza a ineficiência. A: o texto não diz que equipamentos são dispensáveis, só insuficientes. B: generaliza (sempre) o que o texto condiciona. C: o texto não compara a importância das duas coisas. E: contraria o trecho.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-lp-013",
+    "materia": "ima-lingua-portuguesa",
+    "topico": "ima-lp-t03",
+    "enunciado": "Assinale a alternativa em que todas as palavras estão grafadas de acordo com o Acordo Ortográfico vigente.",
+    "alternativas": {
+      "A": "idéia, heróico, vôo",
+      "B": "ideia, heroico, voo",
+      "C": "ideia, herói, vôo",
+      "D": "assembléia, jóia, enjôo",
+      "E": "ideia, jóia, creem"
+    },
+    "correta": "B",
+    "comentario": "Correta a B: as paroxítonas com ditongo aberto “ei” e “oi” perderam o acento (ideia, heroico, joia, assembleia), assim como o hiato “oo” (voo, enjoo). C: “herói” mantém o acento (oxítona), mas “vôo” está errado. E: “jóia” perdeu o acento.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  }
+]

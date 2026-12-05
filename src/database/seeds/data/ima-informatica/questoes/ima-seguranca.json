@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ima-seg-001",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t01",
+    "enunciado": "Um servidor assinou digitalmente um parecer técnico no sistema eletrônico do órgão. Posteriormente, tentou negar que fosse o autor do documento, sem sucesso. O princípio de segurança que impede o autor de negar a autoria de uma ação é:",
+    "alternativas": {
+      "A": "disponibilidade.",
+      "B": "confidencialidade.",
+      "C": "anonimato.",
+      "D": "elasticidade.",
+      "E": "não repúdio (irretratabilidade)."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o não repúdio garante que o autor não possa negar a autoria. A assinatura digital, feita com a chave privada do signatário (que só ele detém), assegura autenticidade, integridade e não repúdio. Confidencialidade é o sigilo; disponibilidade é o acesso quando necessário.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-002",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t02",
+    "enunciado": "Assinale a alternativa que classifica corretamente os algoritmos AES, RSA e ECC.",
+    "alternativas": {
+      "A": "Os três são algoritmos de criptografia simétrica.",
+      "B": "Os três são funções de hash criptográficas.",
+      "C": "AES e RSA são funções de hash; ECC é simétrico.",
+      "D": "AES é assimétrico; RSA é simétrico; ECC é função de hash.",
+      "E": "AES é simétrico; RSA e ECC são assimétricos."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o AES é cifra simétrica de bloco (mesma chave para cifrar e decifrar). RSA e ECC (criptografia de curvas elípticas) são assimétricos, baseados em par de chaves pública e privada; o ECC oferece segurança equivalente com chaves menores. Funções de hash são, por exemplo, SHA-256 e SHA-3.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-003",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t02",
+    "enunciado": "Ao desenvolver o módulo de autenticação de um sistema, a equipe precisa definir como armazenar as senhas dos usuários no banco de dados. A prática mais adequada é:",
+    "alternativas": {
+      "A": "armazenar as senhas cifradas com AES, usando uma chave gravada no código-fonte.",
+      "B": "armazenar as senhas em texto claro, protegidas apenas pelo controle de acesso ao banco.",
+      "C": "armazenar o hash MD5 das senhas, por ser rápido de calcular.",
+      "D": "armazenar o resultado de uma função de derivação lenta com salt, como o bcrypt, com fator de custo adequado.",
+      "E": "armazenar as senhas codificadas em Base64."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: funções como bcrypt, scrypt e Argon2 são propositalmente lentas e usam salt aleatório por senha, dificultando ataques de força bruta e de tabelas pré-computadas (rainbow tables); o fator de custo pode aumentar com o tempo. A: cifragem é reversível e a chave pode vazar. C: MD5 é rápido e inseguro. E: Base64 é codificação, não protege nada.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-004",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t02",
+    "enunciado": "No processo de assinatura digital de um documento, é correto afirmar que:",
+    "alternativas": {
+      "A": "o signatário cifra o hash do documento com sua chave privada, e qualquer pessoa pode verificar a assinatura com a chave pública do signatário.",
+      "B": "o signatário cifra o documento com a chave pública do destinatário, garantindo a autoria.",
+      "C": "a assinatura digital garante a confidencialidade do conteúdo, mas não a integridade.",
+      "D": "o destinatário precisa conhecer a chave privada do signatário para verificar a assinatura.",
+      "E": "a assinatura digital usa exclusivamente criptografia simétrica."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: o signatário calcula o hash do documento e o cifra com sua chave privada; quem verifica decifra com a chave pública e compara com o hash recalculado. Isso garante autenticidade, integridade e não repúdio, mas não confidencialidade (o documento não fica sigiloso). Cifrar com a chave pública do destinatário (B) garante sigilo, não autoria.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-seg-005",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t02",
+    "enunciado": "Sobre a Infraestrutura de Chaves Públicas Brasileira (ICP-Brasil), assinale a alternativa correta.",
+    "alternativas": {
+      "A": "A Autoridade Certificadora Raiz da ICP-Brasil é o Instituto Nacional de Tecnologia da Informação (ITI).",
+      "B": "O certificado do tipo A1 é armazenado obrigatoriamente em token ou cartão inteligente.",
+      "C": "Os documentos assinados com certificado ICP-Brasil não têm validade jurídica.",
+      "D": "Qualquer empresa pode emitir certificados ICP-Brasil sem credenciamento.",
+      "E": "O certificado digital contém a chave privada do titular, para que terceiros verifiquem suas assinaturas."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: a ICP-Brasil foi instituída pela MP nº 2.200-2/2001, e o ITI é sua AC Raiz. B: o A1 é armazenado em arquivo (software); o A3 é que fica em token ou cartão. C: documentos assinados com certificado ICP-Brasil têm presunção de veracidade. D: as ACs precisam ser credenciadas. E: o certificado contém a chave pública; a privada fica só com o titular.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-seg-006",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t03",
+    "enunciado": "Um portal permite que o cidadão entre usando sua conta de um provedor de identidade externo, recebendo um ID Token no formato JWT com dados da sua identidade. O protocolo que adiciona essa camada de autenticação sobre o OAuth 2.0 é o:",
+    "alternativas": {
+      "A": "LDAP.",
+      "B": "RADIUS.",
+      "C": "Kerberos.",
+      "D": "OpenID Connect.",
+      "E": "SNMP."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o OAuth 2.0 é um framework de autorização delegada (emite tokens de acesso para que aplicações acessem recursos em nome do usuário), não de autenticação. O OpenID Connect acrescenta a autenticação, com o ID Token (JWT), e é base de soluções de SSO modernas, como o login gov.br.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-007",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t03",
+    "enunciado": "No sistema de licenciamento, a regra é: “analistas só podem editar processos da sua regional, em horário de expediente e a partir da rede corporativa”. Esse controle, que avalia atributos do usuário, do recurso e do contexto, é característico do modelo:",
+    "alternativas": {
+      "A": "DAC (Discretionary Access Control).",
+      "B": "RBAC (Role-Based Access Control), exclusivamente.",
+      "C": "ABAC (Attribute-Based Access Control).",
+      "D": "MAC (Mandatory Access Control) baseado em rótulos militares.",
+      "E": "Controle de acesso por lista de IPs."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: o ABAC decide com base em atributos do sujeito (cargo, regional), do recurso (regional do processo) e do ambiente (horário, rede), permitindo políticas granulares. O RBAC atribui permissões a papéis (ex.: “analista”), sem considerar o contexto. No DAC, o dono do recurso decide; no MAC, rótulos de classificação definidos centralmente.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-seg-008",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t03",
+    "enunciado": "Assinale a alternativa que representa autenticação multifator (MFA).",
+    "alternativas": {
+      "A": "Senha e resposta a uma pergunta secreta.",
+      "B": "Senha e PIN de quatro dígitos.",
+      "C": "Senha e código gerado por aplicativo autenticador no celular do usuário.",
+      "D": "Duas senhas diferentes digitadas em sequência.",
+      "E": "Usuário e senha com no mínimo 12 caracteres."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: a MFA exige fatores de categorias diferentes – algo que você sabe (senha), algo que você tem (celular com o aplicativo autenticador, token) e algo que você é (biometria). Senha, pergunta secreta e PIN são todos do mesmo fator (conhecimento).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-009",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t04",
+    "enunciado": "Para evitar ataques de SQL injection em uma aplicação que consulta o banco de dados a partir de dados digitados pelo usuário, a medida mais eficaz é:",
+    "alternativas": {
+      "A": "validar os campos apenas com JavaScript no navegador.",
+      "B": "ocultar as mensagens de erro do banco, mantendo a concatenação de strings.",
+      "C": "concatenar os dados na consulta, removendo apenas os espaços em branco.",
+      "D": "usar consultas parametrizadas (prepared statements), separando o comando SQL dos dados.",
+      "E": "usar HTTPS em todas as páginas."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: com consultas parametrizadas, o banco trata a entrada sempre como dado, nunca como parte do comando SQL. A validação no navegador pode ser contornada; esconder erros dificulta, mas não impede o ataque; o HTTPS protege o transporte, não a lógica da consulta. Outras defesas complementares: ORMs bem usados, validação no servidor e menor privilégio da conta do banco.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-010",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t04",
+    "enunciado": "Na edição de 2021 do OWASP Top 10, a categoria de risco que ocupa a primeira posição (A01) é:",
+    "alternativas": {
+      "A": "Injeção.",
+      "B": "Configuração Incorreta de Segurança.",
+      "C": "Falhas Criptográficas.",
+      "D": "Falsificação de Requisição do Lado do Servidor (SSRF).",
+      "E": "Quebra de Controle de Acesso (Broken Access Control)."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: em 2021, a Quebra de Controle de Acesso subiu para A01. Falhas Criptográficas ficaram em A02, Injeção (que passou a incluir XSS) em A03, Configuração Incorreta de Segurança em A05 e SSRF em A10.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-seg-011",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t04",
+    "enunciado": "Em uma esteira DevSecOps, a ferramenta que analisa o código-fonte da aplicação em busca de vulnerabilidades, sem executá-la, e a que verifica bibliotecas de terceiros com vulnerabilidades conhecidas são, respectivamente:",
+    "alternativas": {
+      "A": "DAST e SAST.",
+      "B": "IDS e IPS.",
+      "C": "SCA e DAST.",
+      "D": "SIEM e EDR.",
+      "E": "SAST e SCA."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: SAST (Static Application Security Testing) analisa o código sem executá-lo; SCA (Software Composition Analysis) identifica dependências com CVEs conhecidas e problemas de licença. DAST (Dynamic Application Security Testing) testa a aplicação em execução, de fora para dentro, simulando ataques.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-012",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t05",
+    "enunciado": "Os arquivos do servidor de um órgão foram cifrados por um código malicioso, e uma mensagem passou a exigir pagamento em criptomoeda para fornecer a chave de recuperação. Esse tipo de ataque e a principal medida para recuperar os dados sem pagar o resgate são, respectivamente:",
+    "alternativas": {
+      "A": "spyware e antivírus atualizado.",
+      "B": "ransomware e backups atualizados, testados e mantidos isolados (offline ou imutáveis).",
+      "C": "phishing e troca de senhas.",
+      "D": "DDoS e aumento da banda de internet.",
+      "E": "worm e desfragmentação do disco."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o ransomware cifra os dados e cobra resgate. Como ele também tenta cifrar cópias acessíveis pela rede, o backup precisa estar isolado (offline, imutável ou fora do alcance do ambiente comprometido) e ter a restauração testada. Prevenção inclui atualizações, menor privilégio, MFA, EDR e conscientização contra phishing, um vetor comum de entrada.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-013",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t06",
+    "enunciado": "Sobre sistemas de detecção e prevenção de intrusão, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "O IDS é instalado em linha (inline) e bloqueia automaticamente todo tráfego suspeito.",
+      "B": "O IPS atua em linha com o tráfego e pode bloquear pacotes maliciosos, enquanto o IDS monitora e gera alertas.",
+      "C": "IDS e IPS só detectam ataques por anomalia, nunca por assinatura.",
+      "D": "O IPS substitui a necessidade de backups.",
+      "E": "O IDS é um tipo de antivírus instalado nas estações."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o IDS é passivo (analisa uma cópia do tráfego ou os eventos do host e alerta); o IPS fica no caminho do tráfego e pode descartar pacotes ou encerrar conexões. Ambos podem detectar por assinatura (padrões conhecidos) e/ou por anomalia (desvio do comportamento normal).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-014",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t06",
+    "enunciado": "A solução que coleta, normaliza e correlaciona eventos e logs de firewalls, servidores, aplicações e estações, gerando alertas e apoiando a investigação de incidentes de forma centralizada, é o:",
+    "alternativas": {
+      "A": "SIEM.",
+      "B": "WAF.",
+      "C": "DLP.",
+      "D": "VPN.",
+      "E": "NAT."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: o SIEM (Security Information and Event Management) centraliza e correlaciona eventos de várias fontes. O WAF protege aplicações web; o DLP previne vazamento de dados; o EDR (não listado) monitora e responde a ameaças nos endpoints.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-015",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t07",
+    "enunciado": "A política de backup de um órgão segue a regra 3-2-1. Isso significa manter:",
+    "alternativas": {
+      "A": "3 backups por dia, durante 2 semanas, com 1 restauração mensal.",
+      "B": "3 cópias dos dados, em 2 tipos de mídia diferentes, sendo 1 cópia fora do local (offsite).",
+      "C": "3 servidores, 2 links de internet e 1 nobreak.",
+      "D": "3 backups completos, 2 incrementais e 1 diferencial por semana.",
+      "E": "3 administradores, 2 senhas e 1 cofre."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: a regra 3-2-1 prevê três cópias (a original e duas de backup), em duas mídias ou tecnologias diferentes, com uma delas fora do local principal. Variações recentes acrescentam uma cópia offline ou imutável e a verificação de erros na restauração (3-2-1-1-0).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-seg-016",
+    "materia": "ima-seguranca",
+    "topico": "ima-seg-t07",
+    "enunciado": "Sobre os tipos de backup e os objetivos de recuperação, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "O backup diferencial copia apenas os dados alterados desde o último backup de qualquer tipo.",
+      "B": "O backup incremental copia os dados alterados desde o último backup completo, e sua restauração exige apenas o completo e o último incremental.",
+      "C": "O RPO indica a quantidade máxima de dados que se aceita perder, medida em tempo, e o RTO indica o tempo máximo para restabelecer o serviço.",
+      "D": "O RTO define a frequência com que os backups devem ser realizados.",
+      "E": "Na arquitetura Zero Trust, dispositivos na rede interna são confiáveis por padrão."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: RPO (Recovery Point Objective) é o ponto no tempo até onde se aceita perder dados e orienta a frequência dos backups; RTO (Recovery Time Objective) é o tempo máximo de indisponibilidade. A e B trocam as definições: o incremental copia o que mudou desde o último backup de qualquer tipo; o diferencial, desde o último completo. E: Zero Trust não confia por padrão em nada.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  }
+]

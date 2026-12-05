@@ -1,0 +1,116 @@
+{
+  "id": "ima-devops-dados-ia",
+  "nome": "DevOps, Engenharia de Dados e IA Aplicada",
+  "area": "ima-especificos",
+  "questoesNaProva": 3,
+  "conteudoEdital": "DevOps: princípios CAMS, integração e entrega contínuas (CI/CD), pipelines GitLab CI/CD e GitHub Actions, automação de builds, testes e implantações; infraestrutura como código (Terraform e Ansible); ambientes de desenvolvimento, homologação e produção, estratégias Blue-Green e Canary; observabilidade, logs, métricas, traces, Prometheus, Grafana, ELK e LGTM Stack. Engenharia de dados: BI, Analytics, Modern Data Stack, Data Warehouse, modelagem dimensional Star Schema e Snowflake, Data Lakes, Data Lakehouses, Delta Lake e Parquet; ETL, ELT, Apache Airflow, processamento batch e streaming, Apache Spark e Kafka; governança, linhagem e visualização de dados (Qlik Sense). Inteligência Artificial aplicada: IA generativa, modelos de linguagem (LLMs), engenharia de prompts, técnicas zero-shot, few-shot, chain-of-thought e role-playing; estruturação de respostas em JSON, Markdown e tabelas; alucinações, prompt injection, jailbreaking, privacidade, governança e LGPD.",
+  "visaoGeral": "Estimativa de 3 questões, cobrindo três temas modernos do edital. Em DevOps: CAMS, diferença entre entrega e implantação contínuas, Terraform × Ansible, Blue-Green × Canary e os pilares da observabilidade. Em dados: modelagem dimensional (estrela × floco de neve), ETL × ELT, data lake × data warehouse × lakehouse, Parquet e Delta Lake, Airflow, Spark e Kafka. Em IA: técnicas de prompt (zero-shot, few-shot, chain-of-thought, role-playing) e riscos (alucinação, prompt injection, jailbreak, privacidade).",
+  "dicas": [
+    "CAMS: Cultura, Automação, Medição (Measurement) e Compartilhamento (Sharing).",
+    "Entrega contínua: sempre pronto para produção, com aprovação manual; implantação contínua: vai para produção automaticamente.",
+    "Terraform: provisiona infraestrutura de forma declarativa, com arquivo de estado; Ansible: configura servidores, sem agente, via SSH, com playbooks YAML.",
+    "Blue-Green: dois ambientes completos e troca do tráfego de uma vez; Canary: libera para uma pequena parcela de usuários e amplia aos poucos.",
+    "Few-shot: dar exemplos no prompt; chain-of-thought: pedir raciocínio passo a passo; prompt injection: instruções maliciosas escondidas na entrada."
+  ],
+  "fontesEstudo": [
+    { "titulo": "Documentação do GitHub Actions", "url": "https://docs.github.com/pt/actions" },
+    { "titulo": "Documentação do Terraform", "url": "https://developer.hashicorp.com/terraform/docs" },
+    { "titulo": "Documentação do Prometheus", "url": "https://prometheus.io/docs/introduction/overview/" },
+    { "titulo": "Documentação do Apache Airflow", "url": "https://airflow.apache.org/docs/" },
+    { "titulo": "OWASP Top 10 para aplicações com LLM", "url": "https://genai.owasp.org/llm-top-10/" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-dvo-t01",
+      "titulo": "DevOps, CAMS e CI/CD",
+      "maisCobrado": true,
+      "resumo": "DevOps é uma cultura e um conjunto de práticas que aproximam desenvolvimento e operações para entregar software com mais frequência e confiabilidade. O acrônimo CAMS resume seus pilares: Cultura (colaboração e responsabilidade compartilhada), Automação, Medição (métricas de desempenho, como as métricas DORA: frequência de implantação, tempo de entrega de mudanças, taxa de falha de mudanças e tempo de recuperação) e Compartilhamento (de conhecimento e ferramentas).\n\nIntegração contínua (CI): os desenvolvedores integram o código no repositório com frequência, e cada integração dispara build e testes automatizados. Entrega contínua (continuous delivery): o software está sempre em condição de ser implantado em produção, e a implantação depende de uma aprovação manual. Implantação contínua (continuous deployment): toda alteração aprovada no pipeline vai automaticamente para produção. Pipelines são definidos como código: no GitLab, no arquivo .gitlab-ci.yml (com stages e jobs executados por runners); no GitHub Actions, em arquivos YAML na pasta .github/workflows (com eventos – on –, jobs, steps e actions reutilizáveis). Ambientes típicos: desenvolvimento, homologação (testes e validação pelo usuário) e produção.",
+      "pontosChave": [
+        "CAMS: Cultura, Automação, Medição, Compartilhamento.",
+        "CI: integração frequente com build e testes automáticos.",
+        "Entrega contínua: aprovação manual para produção; implantação contínua: automática.",
+        "GitHub Actions: .github/workflows/*.yml; GitLab: .gitlab-ci.yml.",
+        "Métricas DORA medem o desempenho da entrega."
+      ],
+      "pegadinhas": [
+        "Trocar entrega contínua por implantação contínua.",
+        "Dizer que DevOps é apenas um cargo ou uma ferramenta."
+      ],
+      "referencias": ["The DevOps Handbook", "Documentação do GitHub Actions e do GitLab CI/CD"]
+    },
+    {
+      "id": "ima-dvo-t02",
+      "titulo": "Infraestrutura como código e estratégias de implantação",
+      "maisCobrado": true,
+      "resumo": "Infraestrutura como código (IaC) descreve servidores, redes e serviços em arquivos versionados, garantindo reprodutibilidade e revisão. O Terraform (HashiCorp) é declarativo: descreve-se o estado desejado em HCL, e ele calcula as mudanças (terraform plan) e as aplica (terraform apply) por meio de providers de várias nuvens, mantendo um arquivo de estado (state). O Ansible é voltado à gestão de configuração e automação: não usa agentes (conecta-se por SSH ou WinRM), e as tarefas são descritas em playbooks YAML, de forma idempotente.\n\nEstratégias de implantação: Blue-Green mantém dois ambientes de produção idênticos; a nova versão é instalada no ocioso e o tráfego é trocado de uma vez, com rollback rápido voltando ao anterior. Canary libera a nova versão para uma pequena porcentagem de usuários, monitora métricas e amplia gradualmente. Rolling update substitui as instâncias aos poucos. Feature flags permitem ativar funcionalidades sem nova implantação.",
+      "pontosChave": [
+        "Terraform: declarativo, plan/apply, state, multinuvem.",
+        "Ansible: sem agente, SSH, playbooks YAML, idempotente.",
+        "Blue-Green: troca total do tráfego e rollback rápido.",
+        "Canary: liberação gradual para parte dos usuários.",
+        "IaC versionada permite revisão e reprodutibilidade."
+      ],
+      "pegadinhas": [
+        "Dizer que o Ansible exige agente instalado nos servidores.",
+        "Trocar Blue-Green por Canary."
+      ],
+      "referencias": ["Documentação do Terraform e do Ansible"]
+    },
+    {
+      "id": "ima-dvo-t03",
+      "titulo": "Observabilidade",
+      "maisCobrado": false,
+      "resumo": "Observabilidade é a capacidade de entender o estado interno de um sistema a partir dos dados que ele emite. Seus três pilares são logs (registros de eventos com data e contexto), métricas (valores numéricos agregados ao longo do tempo, como uso de CPU, latência e taxa de erros) e traces (rastreamento de uma requisição através de vários serviços, essencial em microsserviços). O OpenTelemetry é o padrão aberto para coletar esses dados.\n\nFerramentas: Prometheus coleta métricas por pull (raspando endpoints /metrics), armazena séries temporais e permite consultas em PromQL e alertas (Alertmanager); Grafana cria painéis e alertas sobre diversas fontes. A stack ELK reúne Elasticsearch (busca e armazenamento), Logstash (coleta e transformação) e Kibana (visualização), muito usada para logs. A stack LGTM, da Grafana Labs, reúne Loki (logs), Grafana (visualização), Tempo (traces) e Mimir (métricas de longo prazo).",
+      "pontosChave": [
+        "Três pilares: logs, métricas e traces.",
+        "Prometheus: métricas por pull, PromQL.",
+        "Grafana: dashboards.",
+        "ELK: Elasticsearch, Logstash, Kibana.",
+        "LGTM: Loki, Grafana, Tempo, Mimir."
+      ],
+      "pegadinhas": [
+        "Dizer que o Prometheus é ferramenta de logs.",
+        "Trocar os componentes das stacks ELK e LGTM."
+      ],
+      "referencias": ["Documentação do Prometheus, Grafana e OpenTelemetry"]
+    },
+    {
+      "id": "ima-dvo-t04",
+      "titulo": "Engenharia de dados e BI",
+      "maisCobrado": true,
+      "resumo": "BI (Business Intelligence) transforma dados em informação para decisão, com relatórios e painéis (como Qlik Sense, Power BI). O Data Warehouse é um repositório integrado, orientado a assuntos, não volátil e histórico, otimizado para análise. Modelagem dimensional: o esquema estrela (star schema) tem uma tabela fato central (métricas numéricas, como valor e quantidade, e chaves estrangeiras) ligada a tabelas dimensão desnormalizadas (tempo, local, produto); o floco de neve (snowflake) normaliza as dimensões em subtabelas, economizando espaço com mais junções.\n\nData lake armazena grandes volumes de dados brutos em qualquer formato (estruturados, semiestruturados e não estruturados), com esquema na leitura (schema-on-read). Lakehouse combina o baixo custo do data lake com recursos de data warehouse (transações ACID, esquema, governança), usando formatos como o Delta Lake, que acrescenta log de transações e versionamento sobre arquivos Parquet (formato colunar, comprimido, eficiente para consultas analíticas). ETL extrai, transforma e depois carrega (transformação antes do destino); ELT extrai, carrega os dados brutos e transforma dentro do destino, aproveitando o poder do warehouse na nuvem (padrão da Modern Data Stack). Apache Airflow orquestra pipelines como DAGs (grafos acíclicos dirigidos) em Python; Apache Spark faz processamento distribuído em memória, em lote e em streaming; Apache Kafka é uma plataforma distribuída de streaming de eventos, baseada em logs particionados (tópicos), com produtores e consumidores. Governança define responsáveis, qualidade e políticas; linhagem mostra a origem e as transformações de cada dado.",
+      "pontosChave": [
+        "Estrela: fato central + dimensões desnormalizadas; floco de neve: dimensões normalizadas.",
+        "ETL transforma antes de carregar; ELT carrega e transforma no destino.",
+        "Data lake: dados brutos, schema-on-read; lakehouse: lake + recursos de warehouse.",
+        "Parquet: colunar; Delta Lake: ACID sobre Parquet.",
+        "Airflow orquestra (DAG); Spark processa; Kafka transmite eventos."
+      ],
+      "pegadinhas": [
+        "Dizer que no esquema estrela as dimensões são normalizadas.",
+        "Afirmar que o Airflow processa os dados por si só (ele orquestra tarefas).",
+        "Classificar Parquet como formato orientado a linhas."
+      ],
+      "referencias": ["Ralph Kimball – The Data Warehouse Toolkit", "Documentação do Apache Airflow, Spark e Kafka"]
+    },
+    {
+      "id": "ima-dvo-t05",
+      "titulo": "IA generativa, engenharia de prompts e riscos",
+      "maisCobrado": true,
+      "resumo": "IA generativa cria conteúdo novo (texto, imagem, código). Os modelos de linguagem de grande escala (LLMs) são redes neurais treinadas em enormes volumes de texto para prever o próximo token; respondem a instruções em linguagem natural, mas não “sabem” se o que dizem é verdadeiro. Engenharia de prompts: zero-shot (pede-se a tarefa sem exemplos); few-shot (incluem-se alguns exemplos de entrada e saída para orientar o formato e o estilo); chain-of-thought (pede-se que o modelo raciocine passo a passo antes da resposta, melhorando problemas de várias etapas); role-playing (atribui-se um papel, como “você é um analista ambiental”). Boas práticas: dar contexto, ser específico, delimitar os dados de entrada e indicar o formato de saída (JSON com campos definidos, Markdown, tabelas), o que facilita o processamento automático.\n\nRiscos: alucinação (resposta falsa com aparência plausível – exige verificação e uso de fontes, por exemplo com RAG, que busca documentos para embasar a resposta); prompt injection (instruções maliciosas inseridas na entrada ou em documentos processados, para desviar o comportamento do sistema); jailbreaking (tentativa de contornar as salvaguardas do modelo); vazamento de dados e privacidade (dados pessoais ou sigilosos enviados a ferramentas externas, o que exige base legal, necessidade e segurança, nos termos da LGPD); vieses. Governança de IA envolve políticas de uso, supervisão humana, registro e avaliação de riscos.",
+      "pontosChave": [
+        "Zero-shot: sem exemplos; few-shot: com exemplos.",
+        "Chain-of-thought: raciocínio passo a passo.",
+        "Pedir saída em JSON com campos definidos facilita a integração.",
+        "Alucinação: resposta inventada e plausível; RAG ajuda a embasar.",
+        "Prompt injection: instrução maliciosa embutida na entrada."
+      ],
+      "pegadinhas": [
+        "Dizer que few-shot significa treinar o modelo de novo.",
+        "Confundir prompt injection com jailbreak (o primeiro explora a entrada processada pelo sistema; o segundo tenta burlar as regras do modelo).",
+        "Afirmar que um LLM só responde com fatos verificados."
+      ],
+      "referencias": ["OWASP Top 10 para aplicações com LLM", "Lei nº 13.709/2018 (LGPD)"]
+    }
+  ]
+}

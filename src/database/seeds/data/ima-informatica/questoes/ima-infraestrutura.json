@@ -1,0 +1,240 @@
+[
+  {
+    "id": "ima-inf-001",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t01",
+    "enunciado": "Sobre processos e threads em sistemas operacionais, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "Cada thread possui um espaço de endereçamento próprio, isolado das demais threads do mesmo processo.",
+      "B": "Threads de processos diferentes compartilham automaticamente as mesmas variáveis globais.",
+      "C": "Um processo pode conter apenas uma thread.",
+      "D": "A criação de uma thread é sempre mais custosa que a criação de um processo.",
+      "E": "As threads de um mesmo processo compartilham o espaço de endereçamento e os recursos do processo, o que torna a troca de contexto entre elas mais leve."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: threads de um mesmo processo compartilham código, dados e arquivos abertos, tendo próprios apenas a pilha, os registradores e o contador de programa. Por isso a criação e a troca de contexto são mais leves que as de processos. Processos diferentes têm espaços de endereçamento isolados.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-002",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t01",
+    "enunciado": "Para que ocorra um impasse (deadlock) entre processos, devem estar presentes simultaneamente as seguintes condições:",
+    "alternativas": {
+      "A": "exclusão mútua, posse e espera, não preempção e espera circular.",
+      "B": "preempção, compartilhamento de recursos, prioridade e espera circular.",
+      "C": "exclusão mútua, preempção, starvation e paginação.",
+      "D": "concorrência, paralelismo, interrupção e escalonamento.",
+      "E": "espera circular, apenas, sendo as demais condições irrelevantes."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: são as quatro condições de Coffman. Se qualquer uma for eliminada (por exemplo, permitindo preempção de recursos ou impondo uma ordem de alocação que impeça a espera circular), o deadlock não ocorre.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-003",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t01",
+    "enunciado": "Em um sistema com memória virtual paginada, a falta de página (page fault) ocorre quando:",
+    "alternativas": {
+      "A": "o processo tenta acessar uma página que não está carregada na memória principal.",
+      "B": "a memória cache do processador é limpa pelo sistema operacional.",
+      "C": "o disco rígido apresenta setores defeituosos.",
+      "D": "duas threads acessam a mesma página simultaneamente.",
+      "E": "o processo ultrapassa o quantum de tempo definido pelo escalonador."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: a page fault é uma interrupção gerada quando a página referenciada não está em um quadro da RAM; o sistema operacional a busca na área de troca (swap) e atualiza a tabela de páginas. Quando as faltas de página são excessivas, o sistema passa mais tempo paginando do que executando (thrashing).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-004",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t02",
+    "enunciado": "Em um servidor Linux, o administrador executou o comando “chmod 754 relatorio.sh”. As permissões resultantes para dono, grupo e outros são, respectivamente:",
+    "alternativas": {
+      "A": "rwx, r-x, r--",
+      "B": "rwx, rw-, r--",
+      "C": "rw-, r-x, r--",
+      "D": "rwx, r--, r-x",
+      "E": "r-x, rwx, r--"
+    },
+    "correta": "A",
+    "comentario": "Correta a A: na notação octal, r = 4, w = 2 e x = 1. 7 = 4 + 2 + 1 (rwx) para o dono; 5 = 4 + 1 (r-x) para o grupo; 4 (r--) para os outros.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-005",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t02",
+    "enunciado": "No Linux, o comando que exibe o espaço total, usado e disponível em cada sistema de arquivos montado é:",
+    "alternativas": {
+      "A": "du",
+      "B": "top",
+      "C": "free",
+      "D": "df",
+      "E": "lsblk -p"
+    },
+    "correta": "D",
+    "comentario": "Correta a D: df (disk free) mostra o uso por sistema de arquivos (com -h, em unidades legíveis). du (disk usage) mostra o espaço ocupado por arquivos e diretórios; free mostra o uso de memória RAM e swap; top lista processos e consumo de CPU e memória; lsblk lista dispositivos de bloco.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-006",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t01",
+    "enunciado": "Um servidor Windows precisa armazenar arquivos de imagens de satélite com mais de 10 GB cada, controlar permissões por usuário e grupo e manter registro (journaling) das alterações do sistema de arquivos. O sistema de arquivos mais adequado é:",
+    "alternativas": {
+      "A": "FAT16",
+      "B": "FAT32",
+      "C": "ISO 9660",
+      "D": "NTFS",
+      "E": "exFAT"
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o NTFS suporta arquivos muito grandes, permissões granulares (ACLs), journaling, criptografia (EFS) e cotas. O FAT32 limita cada arquivo a 4 GB e não tem permissões; o exFAT suporta arquivos grandes, mas não tem ACLs nem journaling; o ISO 9660 é o sistema de arquivos de mídias ópticas.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-007",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t04",
+    "enunciado": "O IMA contratou um serviço de correio eletrônico corporativo acessado pelo navegador, no qual o fornecedor administra toda a infraestrutura, o sistema operacional e a própria aplicação, cabendo ao órgão apenas configurar usuários e utilizar o serviço. Segundo a classificação do NIST, trata-se do modelo:",
+    "alternativas": {
+      "A": "IaaS.",
+      "B": "PaaS.",
+      "C": "on-premises.",
+      "D": "nuvem privada.",
+      "E": "SaaS."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: no SaaS (Software como Serviço), o consumidor usa aplicações do provedor e não gerencia a infraestrutura nem a plataforma, apenas configurações limitadas da aplicação. No PaaS, o cliente implanta suas próprias aplicações; no IaaS, recebe máquinas virtuais, redes e armazenamento e gerencia o sistema operacional. “Nuvem privada” é um modelo de implantação, não de serviço.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-008",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t04",
+    "enunciado": "Um órgão mantém o sistema de licenciamento em seu datacenter próprio, mas usa recursos de um provedor público para absorver picos de acesso e armazenar backups, com integração que permite mover cargas de trabalho entre os dois ambientes. Esse modelo de implantação é chamado de nuvem:",
+    "alternativas": {
+      "A": "comunitária.",
+      "B": "privada.",
+      "C": "pública.",
+      "D": "híbrida.",
+      "E": "distribuída."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: a nuvem híbrida combina duas ou mais infraestruturas distintas (por exemplo, privada e pública), unidas por tecnologia que permite a portabilidade de dados e aplicações – como o “cloud bursting” para absorver picos. Multicloud, por sua vez, é o uso de serviços de mais de um provedor de nuvem pública.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-009",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t04",
+    "enunciado": "Assinale a alternativa que relaciona corretamente serviços equivalentes de AWS, Azure e Google Cloud.",
+    "alternativas": {
+      "A": "Amazon EC2, Azure Blob Storage e Google Cloud Functions oferecem máquinas virtuais.",
+      "B": "AWS Lambda, Azure Virtual Machines e Google Compute Engine oferecem bancos de dados relacionais gerenciados.",
+      "C": "Amazon S3, Azure Blob Storage e Google Cloud Storage oferecem armazenamento de objetos.",
+      "D": "Amazon RDS, Azure Functions e Google Kubernetes Engine oferecem armazenamento de objetos.",
+      "E": "Amazon EKS, Azure SQL Database e Google Cloud Storage oferecem Kubernetes gerenciado."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: S3, Blob Storage e Cloud Storage são serviços de armazenamento de objetos. Outras equivalências: máquinas virtuais – EC2, Azure Virtual Machines, Compute Engine; funções serverless – Lambda, Azure Functions, Cloud Functions; bancos relacionais gerenciados – RDS, Azure SQL Database, Cloud SQL; Kubernetes gerenciado – EKS, AKS, GKE.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-inf-010",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t05",
+    "enunciado": "Sobre hipervisores, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "O Microsoft Hyper-V e o KVM são exemplos de hipervisores do tipo 1 (bare metal), que executam diretamente sobre o hardware.",
+      "B": "O KVM é um hipervisor do tipo 2 que só funciona sobre o Windows.",
+      "C": "Hipervisores do tipo 2 têm, em geral, desempenho superior aos do tipo 1, por dispensarem o hardware.",
+      "D": "O Oracle VirtualBox é um hipervisor do tipo 1 usado em datacenters.",
+      "E": "Máquinas virtuais compartilham o kernel do sistema operacional hospedeiro, como os contêineres."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: Hyper-V e KVM (módulo do kernel Linux que o transforma em hipervisor) são classificados como tipo 1, assim como VMware ESXi e Xen. O VirtualBox é tipo 2 (hospedado sobre um SO), com desempenho geralmente inferior. Cada máquina virtual tem seu próprio sistema operacional e kernel; quem compartilha o kernel do host são os contêineres.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-inf-011",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t05",
+    "enunciado": "Comparando contêineres Docker com máquinas virtuais tradicionais, é correto afirmar que os contêineres:",
+    "alternativas": {
+      "A": "incluem cada um seu próprio kernel, o que aumenta o isolamento e o tempo de inicialização.",
+      "B": "compartilham o kernel do sistema operacional hospedeiro e isolam processos por meio de recursos como namespaces e cgroups, sendo mais leves e rápidos para iniciar.",
+      "C": "dependem obrigatoriamente de um hipervisor do tipo 2 para funcionar.",
+      "D": "não permitem persistência de dados, já que todo o conteúdo é perdido ao reiniciar o host.",
+      "E": "só podem ser executados em servidores Windows."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: contêineres são processos isolados no mesmo kernel do host, usando namespaces (isolamento de visão: PID, rede, sistema de arquivos) e cgroups (limites de CPU e memória). Por isso são mais leves que VMs. D: dados podem ser persistidos com volumes. E: rodam em Linux e também em Windows.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-012",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t05",
+    "enunciado": "No Docker, o comando que cria e inicia um novo contêiner a partir de uma imagem é:",
+    "alternativas": {
+      "A": "docker build",
+      "B": "docker pull",
+      "C": "docker images",
+      "D": "docker commit",
+      "E": "docker run"
+    },
+    "correta": "E",
+    "comentario": "Correta a E: docker run cria um contêiner a partir da imagem e o inicia (baixando a imagem, se necessário). docker build constrói uma imagem a partir de um Dockerfile; docker pull baixa uma imagem do registro; docker commit cria uma imagem a partir de um contêiner; docker images lista as imagens locais.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-013",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t05",
+    "enunciado": "No Kubernetes, a menor unidade implantável, que pode conter um ou mais contêineres que compartilham rede e armazenamento, é o:",
+    "alternativas": {
+      "A": "Node.",
+      "B": "Pod.",
+      "C": "Cluster.",
+      "D": "Service.",
+      "E": "Namespace."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o Pod é a menor unidade de implantação do Kubernetes; seus contêineres compartilham o mesmo endereço IP e volumes. O Node é a máquina (física ou virtual) que executa Pods; o Cluster é o conjunto de nós; o Service expõe um conjunto de Pods com endereço estável e balanceamento; o Namespace separa logicamente recursos.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-inf-014",
+    "materia": "ima-infraestrutura",
+    "topico": "ima-inf-t03",
+    "enunciado": "Sobre a Arquitetura Orientada a Serviços (SOA), assinale a alternativa correta.",
+    "alternativas": {
+      "A": "Os serviços devem ser fortemente acoplados, para garantir o desempenho das integrações.",
+      "B": "SOA é sinônimo de REST e só pode ser implementada com JSON sobre HTTP.",
+      "C": "Os serviços são unidades de negócio reutilizáveis, com contratos padronizados e baixo acoplamento, podendo ser compostos para formar processos maiores.",
+      "D": "Em SOA, cada serviço deve acessar diretamente as tabelas dos bancos de dados dos demais serviços.",
+      "E": "SOA impede o uso de barramento de serviços (ESB)."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: entre os princípios de SOA estão contrato padronizado, baixo acoplamento, abstração, reusabilidade, autonomia, ausência de estado e composição. SOA é um estilo arquitetural, independente de protocolo (historicamente SOAP/WSDL, também REST), e é comum usar um ESB para integração, roteamento e transformação de mensagens.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  }
+]

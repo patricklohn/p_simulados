@@ -1,0 +1,223 @@
+[
+  {
+    "id": "ima-dev-001",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t01",
+    "enunciado": "Em JavaScript, os resultados das expressões 0 == '0' e 0 === '0' são, respectivamente:",
+    "alternativas": {
+      "A": "true e true.",
+      "B": "um erro de sintaxe e false.",
+      "C": "false e true.",
+      "D": "false e false.",
+      "E": "true e false."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o operador == faz coerção de tipos antes de comparar (a string '0' é convertida para o número 0), resultando em true. O operador === compara valor e tipo sem coerção; como number e string são tipos diferentes, o resultado é false. Por isso recomenda-se usar ===.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-dev-002",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t01",
+    "enunciado": "Sobre TypeScript e aplicações SPA, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "O TypeScript é executado nativamente pelos navegadores, sem necessidade de compilação.",
+      "B": "O TypeScript impede erros de lógica em tempo de execução em qualquer situação.",
+      "C": "Em uma SPA, cada clique em um link provoca o recarregamento completo da página a partir do servidor.",
+      "D": "O TypeScript é um superconjunto do JavaScript que adiciona tipagem estática, verificada em tempo de compilação, e é transpilado para JavaScript.",
+      "E": "Uma SPA não pode consumir APIs REST."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o código TypeScript é verificado pelo compilador (tsc) e convertido em JavaScript, que é o que o navegador ou o Node.js executa. Os tipos ajudam a evitar erros, mas não eliminam erros de lógica. Uma SPA carrega uma única página e atualiza o conteúdo dinamicamente, em geral consumindo APIs.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-dev-003",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t01",
+    "enunciado": "Em CSS3, ao aplicar a propriedade box-sizing: border-box a um elemento com width: 300px, padding: 20px e border: 5px, a largura total ocupada pelo elemento na página será de:",
+    "alternativas": {
+      "A": "300px, pois padding e borda ficam incluídos na largura definida.",
+      "B": "340px.",
+      "C": "350px.",
+      "D": "325px.",
+      "E": "250px, pois o padding é subtraído duas vezes da margem."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: com border-box, a largura declarada inclui conteúdo, padding e borda; o conteúdo é que encolhe (300 − 2 × 20 − 2 × 5 = 250px de área de conteúdo). No modelo padrão (content-box), a largura total seria 300 + 40 + 10 = 350px.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-dev-004",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t02",
+    "enunciado": "Considere o trecho em Java: “int total = List.of(1, 2, 3, 4, 5, 6).stream().filter(n -> n % 2 == 0).map(n -> n * n).reduce(0, Integer::sum);”. O valor armazenado em total é:",
+    "alternativas": {
+      "A": "12",
+      "B": "21",
+      "C": "35",
+      "D": "91",
+      "E": "56"
+    },
+    "correta": "E",
+    "comentario": "Correta a E: filter mantém os pares (2, 4, 6); map eleva cada um ao quadrado (4, 16, 36); reduce soma a partir de 0: 4 + 16 + 36 = 56. As operações intermediárias (filter e map) são preguiçosas e só executam quando a operação terminal (reduce) é chamada.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-dev-005",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t02",
+    "enunciado": "Em uma aplicação Spring Boot com Spring Data JPA, o desenvolvedor criou a interface “public interface LicencaRepository extends JpaRepository<Licenca, Long> { }”. É correto afirmar que:",
+    "alternativas": {
+      "A": "o desenvolvedor precisa implementar manualmente os métodos save, findById e delete.",
+      "B": "o Hibernate não pode ser usado em conjunto com o Spring Data JPA.",
+      "C": "a interface só funciona com bancos NoSQL.",
+      "D": "o Spring Data JPA gera a implementação em tempo de execução, oferecendo operações CRUD, paginação e ordenação sem código adicional.",
+      "E": "a entidade Licenca dispensa a anotação de identificador (@Id)."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: ao estender JpaRepository, o Spring Data JPA cria um proxy que implementa operações como save, findById, findAll (com paginação e ordenação) e delete, além de permitir métodos derivados do nome (ex.: findByMunicipio). O Hibernate é, em geral, o provedor JPA por trás. A entidade precisa de @Entity e @Id.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-dev-006",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t02",
+    "enunciado": "Em um teste unitário de uma classe de serviço Java que depende de um repositório de banco de dados, a ferramenta usada para criar um objeto simulado do repositório, isolando o teste do banco real, é o:",
+    "alternativas": {
+      "A": "Maven.",
+      "B": "Mockito.",
+      "C": "Hibernate.",
+      "D": "Gradle.",
+      "E": "Tomcat."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o Mockito cria mocks (objetos simulados) cujo comportamento é definido no teste (when(...).thenReturn(...)) e permite verificar interações (verify). Ele é usado em conjunto com o JUnit. Maven e Gradle são ferramentas de build e dependências; Hibernate é ORM; Tomcat é servidor web.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-dev-007",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t03",
+    "enunciado": "Considere o código em Python:\n\ndef dobra(f):\n    def interna(x):\n        return f(x) * 2\n    return interna\n\n@dobra\ndef soma_um(x):\n    return x + 1\n\nprint(soma_um(3))\n\nO valor exibido é:",
+    "alternativas": {
+      "A": "4",
+      "B": "8",
+      "C": "7",
+      "D": "6",
+      "E": "um erro, pois decoradores não aceitam funções com parâmetros."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o decorador @dobra substitui soma_um pela função interna, que chama a original e multiplica o resultado por 2. Assim, soma_um(3) = (3 + 1) × 2 = 8.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-dev-008",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t03",
+    "enunciado": "Sobre geradores em Python, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "Uma função com yield calcula e armazena todos os valores em uma lista assim que é chamada.",
+      "B": "A palavra-chave yield só pode ser usada dentro de classes.",
+      "C": "Um gerador pode ser percorrido quantas vezes se desejar, sempre recomeçando do início.",
+      "D": "Uma função que usa yield retorna um gerador, que produz os valores sob demanda (avaliação preguiçosa), economizando memória.",
+      "E": "Geradores não podem ser usados em laços for."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o gerador suspende a execução em cada yield e a retoma na próxima solicitação (next ou laço for), sem materializar todos os valores. Por isso é útil para grandes volumes, como ler um arquivo linha a linha. Depois de esgotado, o gerador não recomeça: é preciso criar outro.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-dev-009",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t03",
+    "enunciado": "Uma equipe desenvolverá em Python uma API com validação automática dos dados de entrada a partir de type hints e documentação OpenAPI gerada automaticamente. O framework que oferece esses recursos nativamente, com suporte a programação assíncrona, é o:",
+    "alternativas": {
+      "A": "FastAPI.",
+      "B": "Pytest.",
+      "C": "SQLAlchemy.",
+      "D": "Composer.",
+      "E": "Blade."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: o FastAPI usa type hints e modelos Pydantic para validar e serializar dados e gera documentação interativa (Swagger UI em /docs), com suporte a async/await. Pytest é framework de testes; SQLAlchemy é ORM; Composer e Blade pertencem ao ecossistema PHP/Laravel.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-dev-010",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t04",
+    "enunciado": "No framework Laravel, assinale a alternativa que associa corretamente o componente à sua função.",
+    "alternativas": {
+      "A": "Eloquent – motor de templates das views.",
+      "B": "Blade – ORM para mapear tabelas em models.",
+      "C": "Artisan – interface de linha de comando, usada, por exemplo, para executar as migrations com “php artisan migrate”.",
+      "D": "Composer – middleware que filtra requisições HTTP.",
+      "E": "Middleware – gerenciador de dependências do PHP."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: o Artisan é a CLI do Laravel (make:model, make:controller, migrate, route:list etc.). Eloquent é o ORM; Blade, o motor de templates; Composer, o gerenciador de dependências do PHP; middlewares filtram requisições HTTP (autenticação, CSRF, limitação de taxa).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-dev-011",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t04",
+    "enunciado": "Sobre a expressão match, introduzida no PHP 8, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "Faz comparação frouxa (==), exatamente como o switch.",
+      "B": "Exige o uso de break ao final de cada braço.",
+      "C": "É uma expressão que retorna um valor e usa comparação estrita (===) entre o valor avaliado e os braços.",
+      "D": "Não permite agrupar mais de uma condição no mesmo braço.",
+      "E": "Ignora silenciosamente valores que não correspondem a nenhum braço."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: match retorna um valor, compara de forma estrita, dispensa break e permite várias condições por braço separadas por vírgula. Se nenhum braço corresponder e não houver default, lança UnhandledMatchError. Outras novidades do PHP 8: argumentos nomeados, operador nullsafe (?->), promoção de propriedades no construtor e tipos união.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-dev-012",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t05",
+    "enunciado": "Um formulário do portal exibe na página, logo após o envio, o nome digitado pelo cidadão. Para evitar ataques de cross-site scripting (XSS), a principal medida é:",
+    "alternativas": {
+      "A": "limitar o campo a 50 caracteres com o atributo maxlength do HTML.",
+      "B": "gravar o nome no banco de dados antes de exibi-lo.",
+      "C": "usar apenas o método POST no formulário.",
+      "D": "validar o campo somente com JavaScript no navegador.",
+      "E": "codificar (escapar) a saída conforme o contexto em que o dado será exibido, além de validar a entrada no servidor."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: a codificação da saída (por exemplo, converter < em &lt;) impede que o navegador interprete o dado como código; frameworks como Blade ({{ }}) e React fazem isso por padrão. Validação no servidor e Content Security Policy complementam a defesa. Restrições no cliente (A e D) podem ser contornadas; POST não impede XSS.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-dev-013",
+    "materia": "ima-desenvolvimento",
+    "topico": "ima-dev-t05",
+    "enunciado": "Assinale a alternativa que apresenta uma prática de código seguro.",
+    "alternativas": {
+      "A": "Gravar a senha do banco de dados diretamente no código-fonte versionado no Git.",
+      "B": "Exibir ao usuário a mensagem completa da exceção, com a consulta SQL e o caminho dos arquivos.",
+      "C": "Validar no servidor todos os dados recebidos, preferencialmente por lista de valores permitidos (allowlist).",
+      "D": "Conceder à conta da aplicação privilégios de administrador no banco, para evitar erros de permissão.",
+      "E": "Desativar a verificação de certificados TLS nas chamadas a APIs externas."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: a validação no servidor, por allowlist (formato, tipo, tamanho e faixa esperados), é a base do código seguro. As demais são más práticas: segredos devem ficar em variáveis de ambiente ou cofres; erros detalhados expõem informações internas; a conta da aplicação deve ter o menor privilégio necessário; desativar a verificação TLS permite ataques man-in-the-middle.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  }
+]

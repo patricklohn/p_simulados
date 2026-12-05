@@ -4,6 +4,8 @@ export interface iSimuladoRules {
   minPercent: number;
   /** Zerar uma área de conhecimento reprova. */
   noZeroArea: boolean;
+  /** Percentual mínimo de acerto em cada área de conhecimento (ex.: FURB, 50% em Gerais e em Específicos). */
+  minAreaPercent?: number;
 }
 
 /** Status do acesso do usuário a um simulado (o gestor libera no banco). */

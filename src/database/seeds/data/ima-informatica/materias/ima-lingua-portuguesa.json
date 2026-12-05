@@ -1,0 +1,169 @@
+{
+  "id": "ima-lingua-portuguesa",
+  "nome": "Língua Portuguesa",
+  "area": "ima-gerais",
+  "questoesNaProva": 6,
+  "conteudoEdital": "Compreensão, interpretação e gêneros textuais: informações explícitas e implícitas, inferências, pressupostos, subentendidos e efeitos de sentido; tipos e gêneros textuais. Funções e figuras de linguagem. Coesão e coerência: referenciação, substituição, repetição, elipse, conectividade e progressão textual; conectivos e operadores argumentativos. Ortografia oficial, acentuação gráfica e uso dos porquês. Morfologia: estrutura e formação de palavras; classes de palavras; tempos e modos verbais. Sintaxe: termos essenciais, integrantes e acessórios; período simples e composto; coordenação e subordinação; concordância verbal e nominal; regência verbal e nominal; crase; colocação dos pronomes átonos; pontuação. Semântica: sentido conotativo e denotativo; sinônimos, antônimos, hipônimos, hiperônimos, polissemia e ambiguidade. Reescrita textual. Variação linguística e adequação da linguagem.",
+  "visaoGeral": "São 6 questões em Conhecimentos Gerais, a área em que é preciso acertar pelo menos 9 de 18. A FURB costuma partir de um texto (notícia, artigo de opinião ou texto técnico) e cobrar interpretação, sentido de conectivos e reescrita, misturando questões de gramática aplicada: crase, concordância, regência, colocação pronominal e pontuação. O edital dá destaque à reescrita (trocar palavras ou reorganizar períodos mantendo o sentido e a correção), então treine sempre perguntar se a nova frase preserva o sentido original.",
+  "dicas": [
+    "Na interpretação, desconfie de alternativas com palavras absolutas (sempre, nunca, apenas, todos): costumam extrapolar o texto.",
+    "Em reescrita, confira duas coisas: se o sentido foi mantido e se a nova frase continua correta (concordância, regência, crase e pontuação).",
+    "Decore os conectivos por grupo: adversativos (mas, porém, contudo, todavia, no entanto, entretanto), concessivos (embora, ainda que, mesmo que, conquanto), conclusivos (logo, portanto, por isso, pois depois do verbo) e explicativos (porque, pois antes do verbo, porquanto).",
+    "Crase: troque a palavra feminina por uma masculina. Se aparecer “ao”, há crase (fui à reunião → fui ao encontro).",
+    "Haver no sentido de existir e fazer indicando tempo são impessoais: ficam no singular (houve falhas, faz dois anos)."
+  ],
+  "fontesEstudo": [
+    { "titulo": "Vocabulário Ortográfico da Língua Portuguesa (VOLP) – Academia Brasileira de Letras", "url": "https://www.academia.org.br/nossa-lingua/busca-no-vocabulario" },
+    { "titulo": "Manual de Redação da Presidência da República", "url": "https://www4.planalto.gov.br/centrodeestudos/assuntos/manual-de-redacao-da-presidencia-da-republica" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-lp-t01",
+      "titulo": "Interpretação, tipos e gêneros textuais",
+      "maisCobrado": true,
+      "resumo": "Compreender é localizar o que o texto diz de forma explícita; interpretar é inferir o que ele permite concluir. Pressuposto é a informação que decorre de uma palavra da frase (“O sistema voltou a falhar” pressupõe que já falhou antes); subentendido é a insinuação que depende do contexto e da intenção do autor.\n\nTipos textuais são estruturas (narração, descrição, dissertação/argumentação, exposição e injunção). Gêneros são formas sociais concretas (notícia, artigo de opinião, ofício, manual, edital, e-mail). Um mesmo gênero pode combinar vários tipos: um manual é predominantemente injuntivo, mas pode ter trechos descritivos.",
+      "pontosChave": [
+        "Resposta certa é a que o texto sustenta, não a que parece verdadeira no mundo.",
+        "Pressuposto vem marcado na frase (voltou a, deixou de, ainda, já); subentendido depende do contexto.",
+        "Texto dissertativo-argumentativo defende uma tese com argumentos; expositivo apenas informa.",
+        "Injuntivo orienta o leitor a fazer algo (verbos no imperativo, passo a passo).",
+        "Variação linguística: a norma-padrão é a adequada a situações formais, mas não é a única variedade legítima."
+      ],
+      "pegadinhas": [
+        "Alternativa que generaliza (sempre, todos, nunca) o que o texto diz de forma restrita.",
+        "Alternativa que compara duas coisas que o texto só menciona, sem comparar.",
+        "Confundir a opinião de uma fonte citada com a opinião do autor."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Língua Portuguesa"]
+    },
+    {
+      "id": "ima-lp-t02",
+      "titulo": "Coesão, coerência e conectivos",
+      "maisCobrado": true,
+      "resumo": "Coesão é a ligação entre as partes do texto, feita por referenciação (pronomes, sinônimos, hiperônimos), elipse (omissão de termo já dito) e conectivos. Coerência é a lógica do sentido: um texto pode ter coesão e ainda assim ser incoerente.\n\nOs conectivos estabelecem relações: adição (e, além disso), oposição (mas, porém, contudo, todavia, no entanto), concessão (embora, ainda que, mesmo que, apesar de), causa (porque, já que, visto que, uma vez que), consequência (tão... que, de modo que), condição (se, caso, desde que), finalidade (para que, a fim de que), conclusão (logo, portanto, por conseguinte), conformidade (conforme, segundo, consoante), comparação (como, assim como) e tempo (quando, enquanto, assim que).",
+      "pontosChave": [
+        "Concessão admite um obstáculo que não impede o fato principal: “Embora chovesse, a vistoria ocorreu”.",
+        "Conjunção concessiva pede subjuntivo (embora fosse); “apesar de” vem com infinitivo ou substantivo.",
+        "“Pois” antes do verbo é explicativo; depois do verbo, entre vírgulas, é conclusivo.",
+        "“Desde que” pode ser condição (com subjuntivo) ou tempo (com indicativo).",
+        "Hiperônimo é o termo geral (equipamento); hipônimo, o específico (roteador) – ambos servem à referenciação."
+      ],
+      "pegadinhas": [
+        "Trocar um conectivo adversativo por um conclusivo (contudo → portanto) e dizer que o sentido se mantém.",
+        "Trocar “embora” por “porque”: muda de concessão para causa.",
+        "Pronome que retoma o termo errado (ambiguidade de referência)."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Coesão e coerência textual"]
+    },
+    {
+      "id": "ima-lp-t03",
+      "titulo": "Ortografia, acentuação e porquês",
+      "maisCobrado": false,
+      "resumo": "Pelo Acordo Ortográfico (em vigor desde 2009, obrigatório desde 2016), perderam o acento os ditongos abertos “ei” e “oi” das paroxítonas (ideia, assembleia, heroico, joia), o hiato “oo” e “ee” (voo, enjoo, creem, leem) e o trema. Oxítonas com ditongo aberto continuam acentuadas (herói, papéis, chapéu).\n\nPorquês: “por que” (separado, sem acento) em perguntas diretas e indiretas e quando equivale a “pelo qual”; “por quê” no fim de frase; “porque” (junto, sem acento) para causa ou explicação; “porquê” (junto, com acento) é substantivo, vem com artigo (o porquê).",
+      "pontosChave": [
+        "Ideia, assembleia, heroico, joia, boia: sem acento (paroxítonas).",
+        "Herói, anéis, troféu: com acento (oxítonas e monossílabos com ditongo aberto).",
+        "Voo, enjoo, perdoo, creem, deem, leem, veem: sem acento.",
+        "Pôde (passado) e pôr (verbo) mantêm o acento diferencial.",
+        "“Não sei por que ele saiu” – pergunta indireta, separado e sem acento."
+      ],
+      "pegadinhas": [
+        "Grafar “idéia”, “vôo” ou “jóia” como corretos.",
+        "Usar “porque” junto em pergunta indireta (não sei porque).",
+        "Escrever “o por que” em vez de “o porquê”."
+      ],
+      "referencias": ["Acordo Ortográfico da Língua Portuguesa (Decreto nº 6.583/2008)"]
+    },
+    {
+      "id": "ima-lp-t04",
+      "titulo": "Classes de palavras e formação",
+      "maisCobrado": false,
+      "resumo": "As dez classes são substantivo, artigo, adjetivo, numeral, pronome, verbo, advérbio, preposição, conjunção e interjeição. O mesmo vocábulo muda de classe conforme o uso: “que” pode ser pronome relativo (retoma um termo e equivale a “o qual”), conjunção integrante (inicia oração substantiva e não retoma nada), conjunção causal, comparativa, consecutiva, pronome interrogativo, advérbio de intensidade ou partícula expletiva.\n\nFormação de palavras: derivação (prefixal, sufixal, parassintética, regressiva e imprópria) e composição (justaposição, como “guarda-chuva”, ou aglutinação, como “planalto”).",
+      "pontosChave": [
+        "Pronome relativo pode ser trocado por “o qual / a qual”.",
+        "Conjunção integrante introduz oração que funciona como sujeito ou objeto: “Sei que o servidor caiu”.",
+        "Derivação imprópria muda a classe sem mudar a forma (o jantar, o porquê).",
+        "Parassintética: prefixo e sufixo ao mesmo tempo, sem existir só com um deles (entardecer, emudecer).",
+        "Modo subjuntivo exprime hipótese ou dúvida; indicativo, certeza."
+      ],
+      "pegadinhas": [
+        "Classificar como relativo o “que” que não retoma nenhum termo anterior.",
+        "Confundir derivação regressiva (o debate, de debater) com imprópria."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Morfologia"]
+    },
+    {
+      "id": "ima-lp-t05",
+      "titulo": "Sintaxe: termos da oração e período composto",
+      "maisCobrado": false,
+      "resumo": "Termos essenciais: sujeito e predicado. Integrantes: objeto direto, objeto indireto, complemento nominal e agente da passiva. Acessórios: adjunto adnominal, adjunto adverbial e aposto. O vocativo é isolado.\n\nNa voz passiva analítica (“Os relatórios foram entregues pelos analistas”), o sujeito sofre a ação e o agente da passiva é introduzido por “por/pelo”. No período composto, a coordenação liga orações independentes (aditivas, adversativas, alternativas, conclusivas, explicativas); a subordinação cria dependência (substantivas, adjetivas e adverbiais). Oração adjetiva restritiva vem sem vírgulas; explicativa, entre vírgulas.",
+      "pontosChave": [
+        "Agente da passiva: quem pratica a ação na voz passiva, com “por/pelo(a)”.",
+        "Complemento nominal completa nome (substantivo, adjetivo ou advérbio): “necessidade de backup”.",
+        "Adjunto adnominal acompanha o substantivo sem completá-lo: “o servidor de arquivos”.",
+        "Adjetiva explicativa (com vírgulas) generaliza; restritiva (sem vírgulas) delimita.",
+        "Na passiva sintética (“Vendem-se casas”), o “se” é partícula apassivadora e o verbo concorda com o sujeito."
+      ],
+      "pegadinhas": [
+        "Chamar agente da passiva de objeto indireto.",
+        "Retirar as vírgulas de uma adjetiva explicativa e dizer que o sentido se mantém."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Sintaxe"]
+    },
+    {
+      "id": "ima-lp-t06",
+      "titulo": "Concordância e regência",
+      "maisCobrado": true,
+      "resumo": "Concordância verbal: o verbo concorda com o sujeito. Haver (existir/ocorrer) e fazer (tempo) são impessoais e ficam no singular, inclusive na locução (deve haver problemas). Existir, ocorrer e acontecer são pessoais (existem falhas). Com “se” apassivador, o verbo concorda com o sujeito (alugam-se salas); com “se” índice de indeterminação (verbo transitivo indireto), fica no singular (precisa-se de técnicos).\n\nConcordância nominal: “anexo”, “incluso”, “obrigado” e “mesmo” concordam com o nome; “é necessário / é proibido” ficam invariáveis sem artigo (é necessário paciência) e variam com artigo (é necessária a paciência). Regência: assistir (ver) pede “a”; obedecer e desobedecer pedem “a”; aspirar (desejar) pede “a”; preferir pede “a” e não admite “mais” nem “do que”; esquecer e lembrar: sem pronome, diretos (esqueci o prazo); com pronome, indiretos (esqueci-me do prazo).",
+      "pontosChave": [
+        "Houve falhas; faz dois anos; deve haver soluções.",
+        "Seguem anexas as planilhas; a planilha segue anexa.",
+        "Prefiro Linux a Windows (nunca “prefiro mais... do que”).",
+        "Assisti ao treinamento; obedeci às normas; aspiro ao cargo.",
+        "Implicar (acarretar) é transitivo direto: a mudança implica custos."
+      ],
+      "pegadinhas": [
+        "“Houveram” e “fazem dois anos” como corretos.",
+        "“Segue anexo as planilhas.”",
+        "“Esqueci do prazo” sem o pronome."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Concordância e regência"]
+    },
+    {
+      "id": "ima-lp-t07",
+      "titulo": "Crase, colocação pronominal e pontuação",
+      "maisCobrado": true,
+      "resumo": "Crase é a fusão da preposição “a” com o artigo “a” (ou com “aquele/aquela”). Ocorre antes de palavra feminina que admite artigo, quando o termo regente pede “a”: vou à reunião; às 14 horas; à moda de. Não ocorre antes de masculino, verbo, pronomes que não admitem artigo (ela, esta, alguém, todas), artigo indefinido (uma) e cidades que não admitem artigo (vou a Florianópolis – volto de Florianópolis). Com cidade especificada, há crase (vou à Florianópolis dos anos 80).\n\nColocação: palavras atrativas pedem próclise (negação, advérbios, pronomes relativos, indefinidos e interrogativos, conjunções subordinativas). Não se inicia frase com pronome oblíquo na norma-padrão. Futuro do presente e do pretérito não admitem ênclise (mesóclise ou próclise). Pontuação: não se separa sujeito do verbo nem verbo do complemento por vírgula; usa-se vírgula em datas, vocativos, apostos, adjuntos adverbiais deslocados e orações explicativas.",
+      "pontosChave": [
+        "Macete: troque por masculino; se virar “ao”, há crase.",
+        "Volto da Bahia → vou à Bahia; volto de Florianópolis → vou a Florianópolis.",
+        "“Não se encontrou”, “que o configuraram”, “quem te avisou?” – próclise obrigatória.",
+        "Far-se-á / se fará; nunca “fará-se”.",
+        "Vírgula entre sujeito e verbo é erro, mesmo com sujeito longo."
+      ],
+      "pegadinhas": [
+        "Crase antes de verbo (à trabalhar) ou de “uma”.",
+        "Vírgula separando o sujeito longo do verbo.",
+        "Ênclise depois de palavra negativa (não encontrou-se)."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Crase, pronomes átonos e pontuação"]
+    },
+    {
+      "id": "ima-lp-t08",
+      "titulo": "Semântica e reescrita",
+      "maisCobrado": false,
+      "resumo": "Denotação é o sentido literal; conotação, o sentido figurado. Sinônimos têm sentidos próximos; antônimos, opostos; polissemia é a multiplicidade de sentidos de uma palavra (manga da camisa, manga fruta); ambiguidade é a duplicidade indesejada de interpretação de uma frase.\n\nNa reescrita, a banca troca palavras, inverte a ordem, passa da voz ativa para a passiva ou junta períodos. Para julgar, verifique: (1) o sentido foi mantido? (2) a nova versão está gramaticalmente correta? A passagem da voz ativa para a passiva mantém o tempo verbal (“A equipe instalou o sistema” → “O sistema foi instalado pela equipe”).",
+      "pontosChave": [
+        "Figuras comuns: metáfora (comparação implícita), metonímia (parte pelo todo, autor pela obra), hipérbole (exagero), eufemismo (suavização), ironia.",
+        "Voz ativa → passiva: o objeto direto vira sujeito e o tempo verbal se mantém.",
+        "Trocar um conectivo exige que a relação de sentido seja a mesma.",
+        "Ambiguidade costuma vir de pronome possessivo (“seu”) ou de termo mal posicionado."
+      ],
+      "pegadinhas": [
+        "Reescrita correta gramaticalmente, mas com sentido alterado.",
+        "Mudar o tempo verbal ao passar para a voz passiva."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Semântica e reescrita textual"]
+    }
+  ]
+}

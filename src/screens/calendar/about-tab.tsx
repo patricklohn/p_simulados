@@ -4,7 +4,7 @@ import { Section } from '@components/section';
 import { Stat } from '@components/stat';
 import { useContent } from '@contexts/content';
 import { formatMoney } from '@utils/format-money';
-import { BulletList, Chips, InfoGrid, Phase, PhaseList, StatGrid, Table } from './styles';
+import { AreaRow, BulletList, Chips, InfoGrid, Phase, PhaseList, StatGrid, Table } from './styles';
 
 /** Resumo do edital: números, prova, fases, requisitos e cidades. */
 export function AboutTab() {
@@ -36,23 +36,31 @@ export function AboutTab() {
           <Table>
             <thead>
               <tr>
-                <th scope="col">Área</th>
                 <th scope="col">Matéria</th>
                 <th scope="col">Questões</th>
               </tr>
             </thead>
-            <tbody>
-              {provaObjetiva.distribuicao.map((item) => (
-                <tr key={item.materia}>
-                  <td>{areaNames[areaOfSubject[item.materia]]}</td>
-                  <td>{subjectName(item.materia)}</td>
-                  <td>{item.questoes}</td>
-                </tr>
-              ))}
-            </tbody>
+            {provaObjetiva.areas.map((area) => {
+              const items = provaObjetiva.distribuicao.filter((item) => areaOfSubject[item.materia] === area.id);
+              if (items.length === 0) return null;
+              return (
+                <tbody key={area.id}>
+                  <AreaRow>
+                    <th scope="rowgroup">{areaNames[area.id]}</th>
+                    <th scope="rowgroup">{items.reduce((sum, item) => sum + item.questoes, 0)}</th>
+                  </AreaRow>
+                  {items.map((item) => (
+                    <tr key={item.materia}>
+                      <td>{subjectName(item.materia)}</td>
+                      <td>{item.questoes}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              );
+            })}
             <tfoot>
               <tr>
-                <td colSpan={2}>Total (1 ponto por questão, 5 alternativas)</td>
+                <td>Total (1 ponto por questão, 5 alternativas)</td>
                 <td>{provaObjetiva.totalQuestoes}</td>
               </tr>
             </tfoot>
@@ -64,14 +72,16 @@ export function AboutTab() {
             <p>{provaObjetiva.criterioAprovacao}</p>
             <p>{provaObjetiva.observacao}</p>
           </Card>
-          <Card>
-            <strong>Redação</strong>
-            <p>
-              {redacao.tipo}, vale {redacao.pontos} pontos e precisa de no mínimo {redacao.minimo}. Fórmula:{' '}
-              {redacao.formula}.
-            </p>
-            <p>{redacao.corrigidaAte}</p>
-          </Card>
+          {redacao && (
+            <Card>
+              <strong>Redação</strong>
+              <p>
+                {redacao.tipo}, vale {redacao.pontos} pontos e precisa de no mínimo {redacao.minimo}. Fórmula:{' '}
+                {redacao.formula}.
+              </p>
+              <p>{redacao.corrigidaAte}</p>
+            </Card>
+          )}
           <Card>
             <strong>Nota final</strong>
             <p>{notaFinal.formula}</p>

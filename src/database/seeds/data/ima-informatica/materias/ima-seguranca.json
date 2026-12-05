@@ -1,0 +1,152 @@
+{
+  "id": "ima-seguranca",
+  "nome": "Segurança da Informação",
+  "area": "ima-especificos",
+  "questoesNaProva": 6,
+  "conteudoEdital": "Segurança da informação: confidencialidade, integridade, disponibilidade, autenticidade e não repúdio; criptografia simétrica e assimétrica (AES, RSA, ECC), funções hash (SHA-256 e BCrypt), assinatura digital, certificados digitais e ICP-Brasil; gestão de identidade e acesso (IAM), MFA, SSO, RBAC, ABAC, OAuth2 e OpenID Connect; OWASP Top 10, segurança de aplicações, DevSecOps, SAST, DAST e SCA; engenharia social, phishing, ransomware, DDoS, malware, spoofing e força bruta; gestão de vulnerabilidades e incidentes, NGFW, IDS/IPS, SIEM e EDR; políticas de backup, regra 3-2-1, continuidade e recuperação de desastres (DRP); arquitetura Zero Trust.",
+  "visaoGeral": "É o tema mais extenso do edital de TI; estimamos 6 das 36 questões. Os pontos clássicos (princípios, criptografia, hash, assinatura e certificado digital) convivem com tópicos modernos: IAM (OAuth2 × OpenID Connect, RBAC × ABAC), OWASP Top 10, DevSecOps (SAST × DAST × SCA), ferramentas de defesa (IDS × IPS, SIEM, EDR), backup 3-2-1, RPO/RTO e Zero Trust. Saber diferenciar pares de conceitos parecidos resolve a maioria das questões.",
+  "dicas": [
+    "Assinatura digital: assina com a chave PRIVADA do remetente e confere com a PÚBLICA. Sigilo: cifra com a PÚBLICA do destinatário.",
+    "SHA-256 é hash rápido (bom para integridade); bcrypt é lento de propósito, com salt e fator de custo (bom para senhas).",
+    "OAuth 2.0 é autorização (token de acesso); OpenID Connect acrescenta autenticação (ID Token em JWT).",
+    "SAST analisa o código sem executar; DAST testa a aplicação rodando; SCA verifica dependências de terceiros.",
+    "Backup 3-2-1: 3 cópias, em 2 mídias diferentes, 1 fora do local. RPO = quanto dado se pode perder; RTO = em quanto tempo voltar."
+  ],
+  "fontesEstudo": [
+    { "titulo": "OWASP Top 10", "url": "https://owasp.org/Top10/" },
+    { "titulo": "Cartilha de Segurança para Internet – CERT.br", "url": "https://cartilha.cert.br/" },
+    { "titulo": "ITI – Instituto Nacional de Tecnologia da Informação (ICP-Brasil)", "url": "https://www.gov.br/iti/pt-br" },
+    { "titulo": "OpenID Connect – especificações", "url": "https://openid.net/developers/how-connect-works/" },
+    { "titulo": "NIST SP 800-207 – Zero Trust Architecture", "url": "https://csrc.nist.gov/pubs/sp/800/207/final" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-seg-t01",
+      "titulo": "Princípios da segurança da informação",
+      "maisCobrado": true,
+      "resumo": "Os pilares básicos são a confidencialidade (só pessoas autorizadas acessam a informação), a integridade (a informação não é alterada indevidamente) e a disponibilidade (a informação está acessível quando necessária) – a tríade CID. Somam-se a autenticidade (garantia da identidade de quem produziu ou enviou a informação) e o não repúdio, ou irretratabilidade (o autor não pode negar a autoria de uma ação, garantido, por exemplo, pela assinatura digital).\n\nControles: criptografia protege a confidencialidade; hash e assinatura protegem a integridade; redundância, backup e proteção contra DDoS protegem a disponibilidade. A gestão segue normas como a ABNT NBR ISO/IEC 27001 (sistema de gestão) e 27002 (controles).",
+      "pontosChave": [
+        "CID: confidencialidade, integridade e disponibilidade.",
+        "Autenticidade: identidade verdadeira do autor.",
+        "Não repúdio: o autor não pode negar a autoria (assinatura digital).",
+        "DDoS ataca a disponibilidade; vazamento, a confidencialidade; adulteração, a integridade.",
+        "ISO/IEC 27001: requisitos do SGSI; 27002: guia de controles."
+      ],
+      "pegadinhas": [
+        "Associar o não repúdio à criptografia simétrica (que não identifica um único autor).",
+        "Dizer que hash garante confidencialidade."
+      ],
+      "referencias": ["ABNT NBR ISO/IEC 27001 e 27002"]
+    },
+    {
+      "id": "ima-seg-t02",
+      "titulo": "Criptografia, hash, assinatura digital e ICP-Brasil",
+      "maisCobrado": true,
+      "resumo": "Criptografia simétrica usa a mesma chave para cifrar e decifrar: é rápida, mas exige distribuir a chave com segurança (AES, ChaCha20; DES e 3DES estão obsoletos). Assimétrica usa um par de chaves, pública e privada (RSA, ECC – curvas elípticas, que dão a mesma segurança com chaves menores – e Diffie-Hellman para troca de chaves). Para sigilo, cifra-se com a chave pública do destinatário; para assinatura, usa-se a chave privada do remetente. Na prática, sistemas híbridos (como o TLS) usam a assimétrica para combinar uma chave simétrica.\n\nHash é uma função de mão única que gera um resumo de tamanho fixo (SHA-256 gera 256 bits); qualquer alteração no dado muda o resumo. MD5 e SHA-1 são considerados inseguros. Para senhas, usa-se função lenta com salt, como bcrypt, scrypt ou Argon2. A assinatura digital cifra o hash do documento com a chave privada do signatário, garantindo autenticidade, integridade e não repúdio. O certificado digital vincula uma chave pública a uma identidade e é assinado por uma Autoridade Certificadora. Na ICP-Brasil (MP nº 2.200-2/2001), a AC Raiz é o ITI; os certificados A1 ficam em arquivo no computador, e os A3, em token ou cartão.",
+      "pontosChave": [
+        "AES: simétrico. RSA e ECC: assimétricos.",
+        "Sigilo: chave pública do destinatário. Assinatura: chave privada do remetente.",
+        "Hash: mão única, tamanho fixo; SHA-256 = 256 bits.",
+        "bcrypt: salt + fator de custo, resistente a força bruta.",
+        "ICP-Brasil: AC Raiz é o ITI; A1 em software, A3 em hardware."
+      ],
+      "pegadinhas": [
+        "Dizer que é possível “decifrar” um hash.",
+        "Assinar com a chave pública.",
+        "Usar SHA-256 puro, sem salt, para armazenar senhas como se fosse a melhor prática."
+      ],
+      "referencias": ["MP nº 2.200-2/2001 (ICP-Brasil)", "NIST FIPS 197 (AES) e FIPS 180-4 (SHA)"]
+    },
+    {
+      "id": "ima-seg-t03",
+      "titulo": "Gestão de identidade e acesso (IAM)",
+      "maisCobrado": true,
+      "resumo": "IAM cobre identificação, autenticação (provar quem é), autorização (o que pode fazer) e auditoria. MFA combina fatores de categorias diferentes: algo que você sabe (senha, PIN), algo que você tem (token, celular, chave FIDO2) e algo que você é (biometria). Senha mais PIN não é MFA, pois são do mesmo tipo. SSO permite acessar vários sistemas com uma única autenticação, apoiado em protocolos como SAML e OpenID Connect.\n\nModelos de controle de acesso: RBAC (baseado em papéis – permissões atribuídas a funções, e usuários recebem papéis), ABAC (baseado em atributos do usuário, do recurso e do contexto, como horário e local, mais granular), DAC (o dono do recurso decide) e MAC (rótulos de classificação definidos centralmente). OAuth 2.0 é um framework de autorização delegada: o usuário autoriza uma aplicação a acessar recursos em seu nome, por meio de tokens de acesso, sem compartilhar a senha. OpenID Connect é uma camada de autenticação sobre o OAuth 2.0 e entrega um ID Token (JWT) com a identidade do usuário. Princípio do menor privilégio: cada um recebe só o acesso necessário.",
+      "pontosChave": [
+        "MFA: fatores de categorias diferentes.",
+        "RBAC: papéis; ABAC: atributos e contexto.",
+        "OAuth 2.0: autorização; OIDC: autenticação (ID Token).",
+        "SSO: uma autenticação, vários sistemas.",
+        "Menor privilégio e segregação de funções reduzem riscos."
+      ],
+      "pegadinhas": [
+        "Dizer que OAuth 2.0 é um protocolo de autenticação.",
+        "Chamar senha + pergunta secreta de autenticação multifator."
+      ],
+      "referencias": ["RFC 6749 (OAuth 2.0)", "OpenID Connect Core 1.0"]
+    },
+    {
+      "id": "ima-seg-t04",
+      "titulo": "Segurança de aplicações: OWASP Top 10 e DevSecOps",
+      "maisCobrado": true,
+      "resumo": "O OWASP Top 10 (edição 2021) lista os riscos mais críticos de aplicações web: A01 Quebra de Controle de Acesso; A02 Falhas Criptográficas; A03 Injeção (inclui SQL injection e XSS); A04 Design Inseguro; A05 Configuração Incorreta de Segurança; A06 Componentes Vulneráveis e Desatualizados; A07 Falhas de Identificação e Autenticação; A08 Falhas de Integridade de Software e Dados; A09 Falhas de Registro e Monitoramento; A10 SSRF (falsificação de requisição do lado do servidor).\n\nPrevenção: consultas parametrizadas (prepared statements) contra SQL injection; codificação da saída (output encoding) e Content Security Policy contra XSS; validação de entrada no servidor; controle de acesso negado por padrão; tokens anti-CSRF. DevSecOps integra segurança em todo o ciclo (“shift left”): SAST analisa o código-fonte sem executá-lo; DAST testa a aplicação em execução, de fora para dentro; SCA identifica bibliotecas de terceiros com vulnerabilidades conhecidas (CVEs) e problemas de licença; IAST combina análise interna durante a execução.",
+      "pontosChave": [
+        "A01:2021 = Quebra de Controle de Acesso.",
+        "SQL injection: consultas parametrizadas.",
+        "XSS: codificar a saída e usar CSP.",
+        "SAST (código, sem executar) × DAST (aplicação rodando) × SCA (dependências).",
+        "Shift left: segurança desde o início do desenvolvimento."
+      ],
+      "pegadinhas": [
+        "Dizer que validação apenas no navegador (JavaScript) impede injeção.",
+        "Trocar SAST por DAST."
+      ],
+      "referencias": ["OWASP Top 10:2021", "OWASP Cheat Sheet Series"]
+    },
+    {
+      "id": "ima-seg-t05",
+      "titulo": "Ameaças e ataques",
+      "maisCobrado": false,
+      "resumo": "Engenharia social explora a confiança das pessoas para obter informações ou acesso. Phishing usa mensagens falsas que imitam instituições para roubar dados (spear phishing é direcionado a alvos específicos; smishing, por SMS; vishing, por voz). Malware é o termo geral para códigos maliciosos: vírus (precisa de hospedeiro e da execução), worm (se propaga sozinho pela rede), cavalo de troia (disfarçado de programa legítimo), spyware, keylogger, rootkit, backdoor e ransomware (cifra os dados e exige resgate, muitas vezes também ameaçando divulgar o que foi roubado).\n\nDDoS é a negação de serviço distribuída, que esgota recursos com tráfego de muitas origens (botnets). Spoofing é a falsificação de identidade: de IP, de e-mail (remetente forjado, mitigado com SPF, DKIM e DMARC), de ARP ou de DNS. Força bruta testa senhas sistematicamente; credential stuffing reutiliza senhas vazadas; contramedidas incluem bloqueio por tentativas, MFA e limitação de taxa.",
+      "pontosChave": [
+        "Worm se propaga sozinho; vírus depende de hospedeiro.",
+        "Ransomware cifra dados e pede resgate: o melhor remédio é backup isolado.",
+        "DDoS ataca a disponibilidade.",
+        "SPF, DKIM e DMARC combatem spoofing de e-mail.",
+        "MFA e bloqueio de tentativas mitigam força bruta."
+      ],
+      "pegadinhas": [
+        "Dizer que o worm precisa ser executado pelo usuário para se propagar.",
+        "Confundir phishing com pharming (redirecionamento por DNS adulterado)."
+      ],
+      "referencias": ["Cartilha de Segurança para Internet – CERT.br"]
+    },
+    {
+      "id": "ima-seg-t06",
+      "titulo": "Defesa: NGFW, IDS/IPS, SIEM, EDR e gestão de incidentes",
+      "maisCobrado": true,
+      "resumo": "IDS (sistema de detecção de intrusão) monitora o tráfego ou o host e gera alertas, de forma passiva; IPS (prevenção) fica em linha (inline) e bloqueia o tráfego malicioso. Ambos podem detectar por assinatura (padrões conhecidos) ou por anomalia (desvio do comportamento normal). NGFW (firewall de nova geração) combina filtragem stateful, identificação de aplicações e usuários, IPS e inspeção de tráfego cifrado.\n\nSIEM centraliza, normaliza e correlaciona logs e eventos de várias fontes, gerando alertas e apoiando investigação e conformidade. EDR monitora os endpoints (estações e servidores) para detectar, investigar e responder a ameaças, inclusive isolando a máquina. Gestão de vulnerabilidades é um ciclo contínuo: inventário, varredura, priorização por risco (por exemplo, pela pontuação CVSS e pela exposição), correção e verificação. Resposta a incidentes (NIST SP 800-61): preparação; detecção e análise; contenção, erradicação e recuperação; e atividades pós-incidente (lições aprendidas).",
+      "pontosChave": [
+        "IDS detecta e alerta; IPS bloqueia (inline).",
+        "SIEM: correlação centralizada de logs.",
+        "EDR: detecção e resposta nos endpoints.",
+        "CVSS mede a severidade de vulnerabilidades.",
+        "Incidentes: preparar, detectar, conter/erradicar/recuperar, aprender."
+      ],
+      "pegadinhas": [
+        "Dizer que o IDS bloqueia ataques automaticamente.",
+        "Confundir SIEM com antivírus."
+      ],
+      "referencias": ["NIST SP 800-61 (tratamento de incidentes)"]
+    },
+    {
+      "id": "ima-seg-t07",
+      "titulo": "Backup, continuidade, DRP e Zero Trust",
+      "maisCobrado": true,
+      "resumo": "Tipos de backup: completo (copia tudo); incremental (copia o que mudou desde o último backup de qualquer tipo – backup rápido, restauração exige o completo e todos os incrementais); diferencial (copia o que mudou desde o último completo – cresce a cada dia, mas a restauração exige só o completo e o último diferencial). Regra 3-2-1: três cópias dos dados, em duas mídias diferentes, uma delas fora do local (offsite); variações modernas acrescentam uma cópia imutável ou offline (3-2-1-1-0) contra ransomware. Backup só tem valor se a restauração for testada.\n\nRPO (Recovery Point Objective) é a perda máxima de dados aceitável, medida em tempo (define a frequência do backup); RTO (Recovery Time Objective) é o tempo máximo para restabelecer o serviço. O Plano de Continuidade de Negócios mantém as funções críticas; o Plano de Recuperação de Desastres (DRP) trata da recuperação da TI. Zero Trust parte do princípio “nunca confie, sempre verifique”: nenhum usuário ou dispositivo é confiável só por estar na rede interna; cada acesso é autenticado, autorizado e avaliado continuamente, com menor privilégio e microssegmentação.",
+      "pontosChave": [
+        "Incremental: desde o último backup; diferencial: desde o último completo.",
+        "3-2-1: 3 cópias, 2 mídias, 1 fora do local.",
+        "RPO = dados perdidos; RTO = tempo parado.",
+        "DRP foca a recuperação da TI após um desastre.",
+        "Zero Trust: verificação contínua, menor privilégio, microssegmentação."
+      ],
+      "pegadinhas": [
+        "Trocar as definições de incremental e diferencial.",
+        "Trocar RPO por RTO.",
+        "Dizer que Zero Trust confia no tráfego da rede interna."
+      ],
+      "referencias": ["NIST SP 800-207 (Zero Trust)", "ABNT NBR ISO 22301 (continuidade de negócios)"]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "nome": "Analista de Informática IMA-SC 2026",
+  "nomeCurto": "IMA-SC Informática",
+  "descricao": "Concurso do Instituto do Meio Ambiente de Santa Catarina (FURB), cargo Analista de Informática.",
+  "posicao": 1,
+  "regras": { "minPercent": 50, "noZeroArea": false, "minAreaPercent": 50 }
+}

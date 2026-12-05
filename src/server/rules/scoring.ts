@@ -22,7 +22,8 @@ export interface iScoringContext {
 }
 
 /**
- * Corrige a prova. Aprovação segue a regra do simulado: acerto mínimo (`minPercent`) e, se `noZeroArea`, nenhuma
+ * Corrige a prova. Aprovação segue a regra do simulado: acerto mínimo (`minPercent`), mínimo em cada área
+ * (`minAreaPercent`, se houver) e, se `noZeroArea`, nenhuma
  * área de conhecimento zerada (só conta área que tinha questão na prova).
  */
 export function scoreExam(
@@ -62,6 +63,11 @@ export function scoreExam(
     .sort((a, b) => context.areaOrder.indexOf(a.areaId) - context.areaOrder.indexOf(b.areaId));
   const rules = context.rules ?? DEFAULT_RULES;
   const zeroedAreas = rules.noZeroArea ? byArea.filter((area) => area.correct === 0).map((area) => area.areaId) : [];
+  const minArea = rules.minAreaPercent;
+  const areasBelowMin =
+    minArea === undefined
+      ? []
+      : byArea.filter((area) => area.correct * 100 < minArea * area.total).map((area) => area.areaId);
 
   return {
     correct,
@@ -70,6 +76,7 @@ export function scoreExam(
     bySubject,
     byArea,
     zeroedAreas,
-    isApproved: total > 0 && percent >= rules.minPercent && zeroedAreas.length === 0,
+    areasBelowMin,
+    isApproved: total > 0 && percent >= rules.minPercent && zeroedAreas.length === 0 && areasBelowMin.length === 0,
   };
 }

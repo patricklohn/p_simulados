@@ -10,7 +10,7 @@ const STATUS_BADGE: Record<tEventStatus, { tone: 'neutral' | 'success' | 'info';
   futuro: null,
 };
 
-/** Linha do tempo do Anexo I, agrupada por fase. */
+/** Linha do tempo do cronograma do edital, agrupada por fase. */
 export function ScheduleTab({ today }: { today: string }) {
   const { schedule } = useContent();
   return (

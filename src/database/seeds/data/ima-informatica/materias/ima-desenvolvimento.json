@@ -1,0 +1,115 @@
+{
+  "id": "ima-desenvolvimento",
+  "nome": "Desenvolvimento de Sistemas",
+  "area": "ima-especificos",
+  "questoesNaProva": 4,
+  "conteudoEdital": "Desenvolvimento de sistemas: HTML5, CSS3, JavaScript, TypeScript e SPA; Java 11 ou superior, concorrência, Streams API, Spring Boot, MVC, Data JPA, Security, Hibernate, Maven, Gradle, JUnit e Mockito; Python 3, estruturas de dados, orientação a objetos, decoradores, geradores, FastAPI, Django, SQLAlchemy e Pytest; PHP 8 ou superior, orientação a objetos, Laravel, Eloquent, Blade, Artisan, migrations, middlewares, Composer e PHPUnit/Pest; práticas de código seguro, validação e sanitização de dados.",
+  "visaoGeral": "Estimativa de 4 questões. O edital cobra quatro ecossistemas (web, Java, Python e PHP), então as questões tendem a ser conceituais ou de leitura de pequenos trechos de código: comparação em JavaScript (== × ===), Streams em Java, decoradores e geradores em Python, recursos do PHP 8 e do Laravel (Eloquent, Artisan, migrations, middlewares) e o papel de cada ferramenta (Maven/Gradle, Composer, pip, JUnit/Mockito, Pytest, PHPUnit/Pest). Feche com código seguro: validação no servidor e codificação da saída.",
+  "dicas": [
+    "JavaScript: === compara valor e tipo; == faz coerção (0 == '0' é true; 0 === '0' é false).",
+    "Java Streams: operações intermediárias (filter, map, sorted) são preguiçosas; só a terminal (collect, reduce, forEach, count) dispara o processamento.",
+    "Python: yield cria gerador (avaliação preguiçosa); decorador é uma função que recebe uma função e devolve outra.",
+    "Gerenciadores de dependências: Maven/Gradle (Java), pip/Poetry (Python), Composer (PHP), npm (JavaScript).",
+    "Laravel: Eloquent (ORM), Blade (templates), Artisan (linha de comando), migrations (versionam o esquema), middlewares (filtram requisições)."
+  ],
+  "fontesEstudo": [
+    { "titulo": "MDN Web Docs (português)", "url": "https://developer.mozilla.org/pt-BR/" },
+    { "titulo": "Documentação do TypeScript", "url": "https://www.typescriptlang.org/docs/" },
+    { "titulo": "Documentação do Spring Boot", "url": "https://spring.io/projects/spring-boot" },
+    { "titulo": "Documentação do Python 3 (português)", "url": "https://docs.python.org/pt-br/3/" },
+    { "titulo": "Documentação do FastAPI (português)", "url": "https://fastapi.tiangolo.com/pt/" },
+    { "titulo": "Documentação do Laravel", "url": "https://laravel.com/docs" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-dev-t01",
+      "titulo": "Front-end: HTML5, CSS3, JavaScript, TypeScript e SPA",
+      "maisCobrado": true,
+      "resumo": "HTML5 trouxe elementos semânticos (header, nav, main, section, article, aside, footer), formulários com novos tipos de input e validação (email, date, number, required, pattern), áudio e vídeo nativos, canvas e APIs como localStorage. Semântica correta melhora acessibilidade e SEO. CSS3: seletores, especificidade (inline > id > classe/atributo/pseudoclasse > elemento), modelo de caixa (com box-sizing: border-box, largura inclui padding e borda), Flexbox (layout em uma dimensão), Grid (duas dimensões), media queries para design responsivo e variáveis CSS.\n\nJavaScript: let e const têm escopo de bloco (var tem escopo de função); const impede a reatribuição, mas não a mutação de objetos e arrays; === compara valor e tipo; funções de seta não têm this próprio; assincronia com Promises e async/await; métodos de array map, filter e reduce. TypeScript é um superconjunto do JavaScript que adiciona tipagem estática verificada em tempo de compilação e é transpilado para JavaScript. SPA (Single Page Application) carrega uma única página e atualiza o conteúdo dinamicamente via JavaScript e APIs (React, Angular, Vue), o que exige cuidado com SEO, roteamento no cliente e tempo de carga inicial.",
+      "pontosChave": [
+        "=== compara valor e tipo; == faz coerção.",
+        "const impede reatribuição, não mutação.",
+        "TypeScript: tipagem estática, compila para JavaScript.",
+        "Flexbox: uma dimensão; Grid: duas.",
+        "SPA: uma página, conteúdo atualizado por JavaScript e APIs."
+      ],
+      "pegadinhas": [
+        "Dizer que o TypeScript é executado diretamente pelo navegador.",
+        "Afirmar que const torna um array imutável."
+      ],
+      "referencias": ["MDN Web Docs", "Documentação do TypeScript"]
+    },
+    {
+      "id": "ima-dev-t02",
+      "titulo": "Java e ecossistema Spring",
+      "maisCobrado": true,
+      "resumo": "Java 11+ (versões LTS: 11, 17, 21): var para inferência de tipo local, records (Java 16+, classes de dados imutáveis), switch expressions, text blocks. Streams API processa coleções de forma declarativa: operações intermediárias (filter, map, sorted, distinct) são preguiçosas e só executam quando há uma operação terminal (collect, reduce, forEach, count); Optional evita NullPointerException. Concorrência: Thread, Runnable, ExecutorService (pool de threads), CompletableFuture, synchronized e coleções concorrentes (ConcurrentHashMap); Java 21 trouxe as virtual threads.\n\nSpring Boot simplifica aplicações Spring com autoconfiguração e servidor embutido. Spring MVC usa @RestController e @GetMapping/@PostMapping para APIs. Injeção de dependência (preferencialmente pelo construtor) com @Component, @Service e @Repository. Spring Data JPA gera implementações de repositórios a partir de interfaces (JpaRepository já oferece CRUD e paginação); o Hibernate é a implementação JPA mais usada (mapeamento objeto-relacional com @Entity, @Id, @OneToMany). Spring Security cuida de autenticação e autorização. Maven (pom.xml) e Gradle (build.gradle) gerenciam dependências e build. Testes: JUnit (framework de testes) e Mockito (cria objetos simulados – mocks – para isolar a unidade testada).",
+      "pontosChave": [
+        "Stream: intermediárias preguiçosas, terminal dispara.",
+        "ExecutorService gerencia pool de threads.",
+        "JpaRepository oferece CRUD sem implementação manual.",
+        "Hibernate: implementação de JPA (ORM).",
+        "Mockito: mocks; JUnit: estrutura dos testes."
+      ],
+      "pegadinhas": [
+        "Dizer que um Stream pode ser reutilizado depois da operação terminal.",
+        "Confundir Maven (pom.xml) com Gradle (build.gradle)."
+      ],
+      "referencias": ["Documentação da Oracle (Java SE)", "Documentação do Spring"]
+    },
+    {
+      "id": "ima-dev-t03",
+      "titulo": "Python 3, FastAPI, Django e SQLAlchemy",
+      "maisCobrado": true,
+      "resumo": "Estruturas de dados: list (mutável, ordenada), tuple (imutável), dict (pares chave-valor; dict.get(chave, padrão) evita KeyError) e set (sem repetição). Fatiamento: lista[1:4] pega os índices 1, 2 e 3. Compreensões: [x * 2 for x in dados if x > 0]. Orientação a objetos: classes com __init__, self, herança, métodos especiais (__str__, __repr__, __eq__), @property, @classmethod e @staticmethod; dataclasses reduzem código repetitivo.\n\nDecorador é uma função que recebe uma função e retorna outra, acrescentando comportamento (aplicado com @). Gerador é uma função que usa yield: produz valores sob demanda (avaliação preguiçosa), economizando memória, e pode ser percorrido uma única vez. FastAPI cria APIs assíncronas usando type hints, valida dados com Pydantic e gera documentação OpenAPI automaticamente (/docs). Django é um framework completo (“baterias incluídas”) no padrão MTV (Model, Template, View), com ORM, painel administrativo e migrations. SQLAlchemy é um toolkit SQL e ORM. Pytest usa funções test_ com assert simples e fixtures.",
+      "pontosChave": [
+        "list mutável; tuple imutável; set sem repetição.",
+        "yield cria gerador preguiçoso.",
+        "Decorador envolve uma função para acrescentar comportamento.",
+        "FastAPI: type hints + Pydantic + OpenAPI automático.",
+        "Django: MTV, ORM, admin; SQLAlchemy: ORM independente."
+      ],
+      "pegadinhas": [
+        "Dizer que tuplas são mutáveis.",
+        "Achar que o gerador calcula todos os valores ao ser chamado."
+      ],
+      "referencias": ["Documentação oficial do Python 3", "Documentação do FastAPI e do Django"]
+    },
+    {
+      "id": "ima-dev-t04",
+      "titulo": "PHP 8 e Laravel",
+      "maisCobrado": false,
+      "resumo": "PHP 8 trouxe argumentos nomeados, expressão match (comparação estrita, retorna valor e dispensa break), operador nullsafe (?->), promoção de propriedades no construtor, tipos união (int|string), atributos e o compilador JIT; o PHP 8.1 trouxe enums e propriedades readonly. Orientação a objetos: classes, interfaces, traits (reuso horizontal de código), classes abstratas e namespaces. Composer é o gerenciador de dependências (composer.json) e faz o autoload (PSR-4).\n\nLaravel é um framework MVC: Eloquent é o ORM (cada model representa uma tabela, com relacionamentos como hasMany e belongsTo); Blade é o motor de templates (com {{ }} escapando a saída automaticamente contra XSS); Artisan é a interface de linha de comando (php artisan make:model, make:controller, migrate, route:list); migrations versionam o esquema do banco (php artisan migrate aplica as pendentes, migrate:rollback desfaz o último lote); middlewares filtram as requisições HTTP (autenticação, CSRF, limitação de taxa). Testes com PHPUnit ou Pest.",
+      "pontosChave": [
+        "match: comparação estrita (===) e retorna valor.",
+        "?-> evita erro ao acessar membro de valor nulo.",
+        "Composer: dependências e autoload.",
+        "Eloquent (ORM), Blade (views), Artisan (CLI).",
+        "php artisan migrate aplica migrations pendentes."
+      ],
+      "pegadinhas": [
+        "Dizer que match faz comparação frouxa (==) como o switch.",
+        "Confundir Blade com Eloquent."
+      ],
+      "referencias": ["Manual do PHP", "Documentação do Laravel"]
+    },
+    {
+      "id": "ima-dev-t05",
+      "titulo": "Código seguro, validação e sanitização",
+      "maisCobrado": true,
+      "resumo": "Toda entrada externa é não confiável. Validação verifica se o dado está no formato, tipo, tamanho e faixa esperados (de preferência por lista de permitidos – allowlist) e deve sempre ocorrer no servidor; a validação no cliente melhora a experiência, mas pode ser contornada. Sanitização limpa ou transforma o dado (remover tags, normalizar). Codificação da saída (output encoding), conforme o contexto (HTML, atributo, JavaScript, URL), é a principal defesa contra XSS; consultas parametrizadas, contra SQL injection.\n\nOutras práticas: menor privilégio, segredos fora do código (variáveis de ambiente, cofres de segredos), mensagens de erro sem detalhes internos, dependências atualizadas, proteção contra CSRF (tokens e cookies SameSite), cookies com HttpOnly e Secure, limitação de taxa, logs sem dados sensíveis e revisão de código.",
+      "pontosChave": [
+        "Validar no servidor, por allowlist.",
+        "Codificação da saída contra XSS; parametrização contra SQL injection.",
+        "Segredos nunca no repositório.",
+        "Cookies: HttpOnly, Secure e SameSite.",
+        "Mensagens de erro genéricas para o usuário."
+      ],
+      "pegadinhas": [
+        "Dizer que validação em JavaScript no navegador basta.",
+        "Achar que HTTPS impede SQL injection ou XSS."
+      ],
+      "referencias": ["OWASP Cheat Sheet Series", "OWASP ASVS"]
+    }
+  ]
+}

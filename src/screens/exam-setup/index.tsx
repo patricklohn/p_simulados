@@ -19,6 +19,7 @@ import { ApiError } from '@services/api-error';
 import { ROUTES } from '@shell/routes';
 import type { iCreateExamInput, tExamMode } from '@/types/exam';
 import type { tSubjectId } from '@/types/subject';
+import { describeRules } from '@utils/describe-rules';
 import { formatDuration } from '@utils/format-duration';
 import { ModeCard, ModeDescription, ModeGrid, ModeHeader, ModeIcon, ModeOptions, Notice } from './styles';
 
@@ -34,7 +35,7 @@ export function ExamSetupPage() {
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
   const { showToast } = useToast();
-  const { notice, subjects, subjectName, questionsOfSubject, questionCounts } = useContent();
+  const { notice, simulado, subjects, subjectName, questionsOfSubject, questionCounts } = useContent();
   const { data: overview } = useExamOverview();
   const initialSubject = (searchParams.get('materia') ?? subjects[0]?.id ?? '') as tSubjectId;
   const [subjectId, setSubjectId] = useState<tSubjectId>(initialSubject);
@@ -106,8 +107,9 @@ export function ExamSetupPage() {
           </ModeHeader>
           <ModeDescription>
             {notice.provaObjetiva.totalQuestoes} questões na distribuição oficial do edital, com{' '}
-            {formatDuration(FULL_EXAM_SECONDS)} de prova (as 5 horas do dia menos 1 hora para a redação). Aprovação com
-            50% e nenhuma área zerada.
+            {formatDuration(FULL_EXAM_SECONDS)} de prova
+            {notice.redacao ? ` (as ${notice.duracaoProvaHoras} horas do dia menos 1 hora para a redação)` : ''}.
+            Aprovação com {describeRules(simulado.rules)}.
           </ModeDescription>
           <Button
             icon={<LuTimer aria-hidden />}

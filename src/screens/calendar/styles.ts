@@ -88,7 +88,8 @@ export const TimelineText = styled.span<{ $isHighlight: boolean }>`
 
 export const StatGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* 2 colunas quando cabem (valores como "R$ 12.300,00" não quebram); 1 coluna nas telas de 320px */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: ${({ theme }) => theme.space[3]};
   margin-bottom: ${({ theme }) => theme.space[6]};
 
@@ -108,6 +109,7 @@ export const Table = styled.table`
     padding: ${({ theme }) => theme.space[2]};
     text-align: left;
     border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+    overflow-wrap: anywhere;
   }
 
   th {
@@ -123,6 +125,15 @@ export const Table = styled.table`
   td:last-child,
   th:last-child {
     text-align: right;
+  }
+`;
+
+/** Linha de título de um grupo (área de conhecimento) na tabela da prova. */
+export const AreaRow = styled.tr`
+  th {
+    padding-top: ${({ theme }) => theme.space[4]};
+    color: ${({ theme }) => theme.colors.text};
+    font-weight: ${({ theme }) => theme.font.weight.semibold};
   }
 `;
 

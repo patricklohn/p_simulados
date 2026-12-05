@@ -81,4 +81,18 @@ describe('scoreExam (item 8.4 do edital)', () => {
       scoreExam({ questionIds: IDS, answers: { c1: 'A', l1: 'A', p1: 'A' } }, BY_ID, { ...CONTEXT, rules }).isApproved
     ).toBe(false);
   });
+
+  it('mínimo por área (FURB): reprova quem fica abaixo em uma área mesmo com 50% no total', () => {
+    const rules = { minPercent: 50, noZeroArea: false, minAreaPercent: 50 };
+    // direito 2/2, legislação 1/2, comuns 0/2 → 50% no total, mas "comuns" abaixo de 50%
+    const below = scoreExam({ questionIds: IDS, answers: { c1: 'A', c2: 'A', l1: 'A' } }, BY_ID, { ...CONTEXT, rules });
+    expect(below.percent).toBe(50);
+    expect(below.areasBelowMin).toEqual(['comuns']);
+    expect(below.isApproved).toBe(false);
+
+    // 1 de 2 em cada área → exatamente 50% em todas: aprova
+    const exact = scoreExam({ questionIds: IDS, answers: { c1: 'A', l1: 'A', p1: 'A' } }, BY_ID, { ...CONTEXT, rules });
+    expect(exact.areasBelowMin).toEqual([]);
+    expect(exact.isApproved).toBe(true);
+  });
 });

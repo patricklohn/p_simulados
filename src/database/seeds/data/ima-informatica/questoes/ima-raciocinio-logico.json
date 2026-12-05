@@ -1,0 +1,240 @@
+[
+  {
+    "id": "ima-rl-001",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t02",
+    "enunciado": "Assinale a alternativa que apresenta a negação lógica da proposição “Se o servidor cai, então o backup é acionado”.",
+    "alternativas": {
+      "A": "Se o servidor não cai, então o backup não é acionado.",
+      "B": "O servidor cai e o backup não é acionado.",
+      "C": "O servidor não cai e o backup é acionado.",
+      "D": "O servidor não cai ou o backup é acionado.",
+      "E": "Se o backup não é acionado, então o servidor não cai."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: a negação de p → q é p ∧ ¬q (mantém o antecedente e nega o consequente). D é equivalente à proposição original (¬p ∨ q), não sua negação. E é a contrapositiva, também equivalente. A é a inversa, que não é negação nem equivalência.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-002",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t02",
+    "enunciado": "A proposição “Se chove, então a vistoria é adiada” é logicamente equivalente a:",
+    "alternativas": {
+      "A": "Se a vistoria é adiada, então chove.",
+      "B": "Se não chove, então a vistoria não é adiada.",
+      "C": "Chove ou a vistoria é adiada.",
+      "D": "Chove e a vistoria não é adiada.",
+      "E": "Se a vistoria não é adiada, então não chove."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: a contrapositiva (¬q → ¬p) é equivalente à condicional p → q. A é a recíproca e B é a inversa, que não são equivalentes. D é a negação. C (p ∨ q) não é equivalente; a disjunção equivalente seria “Não chove ou a vistoria é adiada” (¬p ∨ q).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-003",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t02",
+    "enunciado": "A negação da proposição “Todos os servidores do datacenter estão atualizados” é:",
+    "alternativas": {
+      "A": "Nenhum servidor do datacenter está atualizado.",
+      "B": "Todos os servidores do datacenter não estão atualizados.",
+      "C": "Nenhum servidor do datacenter está desatualizado.",
+      "D": "Alguns servidores do datacenter estão atualizados.",
+      "E": "Pelo menos um servidor do datacenter não está atualizado."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: para negar “todo X é Y”, basta haver um contraexemplo: “algum (pelo menos um) X não é Y”. A e B são afirmações mais fortes que a negação. C equivale à proposição original.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-004",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t01",
+    "enunciado": "Considere que as proposições p e r são verdadeiras e que a proposição q é falsa. Assinale a alternativa que apresenta uma proposição composta verdadeira.",
+    "alternativas": {
+      "A": "p → q",
+      "B": "p ∧ q",
+      "C": "q ↔ r",
+      "D": "¬p ∨ q",
+      "E": "(p ∧ r) → ¬q"
+    },
+    "correta": "E",
+    "comentario": "Correta a E: p ∧ r é V e ¬q é V; V → V é verdadeira. A: V → F é falsa. B: V ∧ F é falsa. C: F ↔ V é falsa (valores diferentes). D: ¬p é F e q é F; F ∨ F é falsa.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-rl-005",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t03",
+    "enunciado": "Considere as premissas: “Se o sistema está atualizado, então ele é seguro” e “O sistema não é seguro”. A partir delas, conclui-se corretamente que:",
+    "alternativas": {
+      "A": "o sistema está atualizado.",
+      "B": "o sistema é seguro, mas não está atualizado.",
+      "C": "nada se pode concluir sobre a atualização do sistema.",
+      "D": "o sistema pode estar atualizado.",
+      "E": "o sistema não está atualizado."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: é o modus tollens. Se p → q é verdadeira e q é falsa, p também é falsa (se o sistema estivesse atualizado, seria seguro; como não é seguro, não está atualizado).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-006",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t03",
+    "enunciado": "Três analistas – Ana, Bruno e Carla – trabalham em áreas diferentes: redes, banco de dados e segurança, um em cada área. Sabe-se que Ana não trabalha com redes nem com segurança e que Bruno não trabalha com redes. Com base nessas informações, é correto afirmar que:",
+    "alternativas": {
+      "A": "Ana trabalha com segurança.",
+      "B": "Bruno trabalha com banco de dados.",
+      "C": "Carla trabalha com segurança.",
+      "D": "Carla trabalha com redes.",
+      "E": "Bruno trabalha com redes."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: Ana não trabalha com redes nem com segurança, então trabalha com banco de dados. Bruno não trabalha com redes e banco de dados já é de Ana, então trabalha com segurança. Sobra redes para Carla.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-007",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t04",
+    "enunciado": "O orçamento de um projeto de TI, de R$ 80.000,00, sofreu um aumento de 15% e, em seguida, um corte de 10% sobre o novo valor. O valor final do orçamento é:",
+    "alternativas": {
+      "A": "R$ 80.000,00",
+      "B": "R$ 81.200,00",
+      "C": "R$ 82.800,00",
+      "D": "R$ 83.600,00",
+      "E": "R$ 84.000,00"
+    },
+    "correta": "C",
+    "comentario": "Correta a C: 80.000 × 1,15 = 92.000; 92.000 × 0,90 = 82.800. Variações sucessivas se multiplicam (1,15 × 0,90 = 1,035, alta de 3,5%). E (84.000) seria o resultado de somar as porcentagens (+5%), o que é incorreto.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-008",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t04",
+    "enunciado": "Quatro técnicos, trabalhando no mesmo ritmo, digitalizam 1.200 processos em 6 dias. Mantido o mesmo ritmo de cada técnico, quantos dias seis técnicos levarão para digitalizar 2.400 processos?",
+    "alternativas": {
+      "A": "6",
+      "B": "8",
+      "C": "9",
+      "D": "10",
+      "E": "12"
+    },
+    "correta": "B",
+    "comentario": "Correta a B: cada técnico digitaliza 1.200 ÷ (4 × 6) = 50 processos por dia. Seis técnicos fazem 300 por dia; 2.400 ÷ 300 = 8 dias. Pela regra de três composta: dias = 6 × (2.400/1.200) × (4/6) = 8.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-rl-009",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t05",
+    "enunciado": "Uma comissão de 3 pessoas será formada a partir de um grupo de 7 analistas, sem distinção de cargos dentro da comissão. Quantas comissões diferentes podem ser formadas?",
+    "alternativas": {
+      "A": "21",
+      "B": "35",
+      "C": "42",
+      "D": "120",
+      "E": "210"
+    },
+    "correta": "B",
+    "comentario": "Correta a B: a ordem não importa, então é combinação: C(7,3) = 7! ÷ (3! × 4!) = (7 × 6 × 5) ÷ 6 = 35. E (210) seria o arranjo A(7,3), adequado se houvesse cargos distintos (presidente, secretário etc.).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-010",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t05",
+    "enunciado": "Em um lote de 20 notebooks, 4 apresentam defeito. Retirando-se 2 notebooks ao acaso, sem reposição, a probabilidade de ambos serem defeituosos é:",
+    "alternativas": {
+      "A": "1/5",
+      "B": "1/25",
+      "C": "2/19",
+      "D": "3/95",
+      "E": "6/95"
+    },
+    "correta": "D",
+    "comentario": "Correta a D: P = (4/20) × (3/19) = 12/380 = 3/95. Sem reposição, depois de retirar um defeituoso restam 3 defeituosos em 19. B (1/25) seria o resultado com reposição: (4/20)².",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-rl-011",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t05",
+    "enunciado": "Em um setor com 60 servidores, 35 programam em Python, 28 programam em Java e 10 não programam em nenhuma dessas linguagens. Quantos servidores programam nas duas linguagens?",
+    "alternativas": {
+      "A": "3",
+      "B": "10",
+      "C": "13",
+      "D": "15",
+      "E": "23"
+    },
+    "correta": "C",
+    "comentario": "Correta a C: programam em pelo menos uma linguagem 60 − 10 = 50 servidores. Pela fórmula da união: 50 = 35 + 28 − x, logo x = 13.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-012",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t06",
+    "enunciado": "Observe a sequência numérica: 2, 5, 11, 23, 47, ... Mantido o padrão, o próximo termo é:",
+    "alternativas": {
+      "A": "71",
+      "B": "93",
+      "C": "94",
+      "D": "95",
+      "E": "96"
+    },
+    "correta": "D",
+    "comentario": "Correta a D: cada termo é o dobro do anterior mais 1 (2 × 2 + 1 = 5; 5 × 2 + 1 = 11; 11 × 2 + 1 = 23; 23 × 2 + 1 = 47). Logo, 47 × 2 + 1 = 95. Outra forma de ver: as diferenças (3, 6, 12, 24) dobram, e a próxima é 48.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-013",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t06",
+    "enunciado": "Em uma avaliação interna, um servidor obteve nota 7,0 na parte geral, que tem peso 2, e nota 8,0 na parte específica, que tem peso 3. A média ponderada do servidor é:",
+    "alternativas": {
+      "A": "7,4",
+      "B": "7,5",
+      "C": "7,6",
+      "D": "7,8",
+      "E": "8,0"
+    },
+    "correta": "C",
+    "comentario": "Correta a C: média ponderada = (7 × 2 + 8 × 3) ÷ (2 + 3) = (14 + 24) ÷ 5 = 38 ÷ 5 = 7,6. B (7,5) seria a média aritmética simples, que ignora os pesos.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-rl-014",
+    "materia": "ima-raciocinio-logico",
+    "topico": "ima-rl-t04",
+    "enunciado": "Uma verba de R$ 36.000,00 será dividida entre três setores em partes diretamente proporcionais a 2, 3 e 4. O setor que receber a maior parte ficará com:",
+    "alternativas": {
+      "A": "R$ 9.000,00",
+      "B": "R$ 12.000,00",
+      "C": "R$ 14.400,00",
+      "D": "R$ 16.000,00",
+      "E": "R$ 18.000,00"
+    },
+    "correta": "D",
+    "comentario": "Correta a D: a soma dos pesos é 2 + 3 + 4 = 9; a constante é 36.000 ÷ 9 = 4.000. As partes são 8.000, 12.000 e 16.000. A maior é R$ 16.000,00.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "id": "ima-infraestrutura",
+  "nome": "Infraestrutura, Sistemas Operacionais e Nuvem",
+  "area": "ima-especificos",
+  "questoesNaProva": 5,
+  "conteudoEdital": "Hardware e software. Sistemas operacionais Windows e Linux: administração de processos, memória e arquivos. Arquiteturas cliente-servidor e orientada a serviços (SOA). Computação em nuvem: modelos IaaS, PaaS e SaaS; implantação pública, privada, híbrida e multicloud; serviços AWS, Azure e GCP. Virtualização (Hyper-V e KVM), contêineres (Docker) e orquestração básica.",
+  "visaoGeral": "Parte das 36 questões de Conhecimentos Específicos (o edital não divide por assunto; aqui estimamos 5). Espere conceitos clássicos de sistemas operacionais (processo e thread, escalonamento, deadlock, memória virtual, sistemas de arquivos), comandos e permissões do Linux, os modelos de serviço e implantação de nuvem do NIST, equivalência entre serviços dos três grandes provedores e a diferença entre máquina virtual e contêiner.",
+  "dicas": [
+    "Permissões Linux em octal: r = 4, w = 2, x = 1, na ordem dono, grupo e outros (754 = rwxr-xr--).",
+    "Deadlock exige quatro condições simultâneas: exclusão mútua, posse e espera, não preempção e espera circular.",
+    "IaaS: você gerencia SO e aplicação; PaaS: só a aplicação e os dados; SaaS: só usa o software.",
+    "Contêiner compartilha o kernel do host; máquina virtual tem seu próprio sistema operacional sobre um hipervisor.",
+    "Tenha uma tabela de equivalência: EC2/Azure VM/Compute Engine; S3/Blob Storage/Cloud Storage; Lambda/Azure Functions/Cloud Functions; RDS/Azure SQL/Cloud SQL; EKS/AKS/GKE."
+  ],
+  "fontesEstudo": [
+    { "titulo": "NIST SP 800-145 – The NIST Definition of Cloud Computing", "url": "https://csrc.nist.gov/pubs/sp/800/145/final" },
+    { "titulo": "Documentação do Docker", "url": "https://docs.docker.com/get-started/" },
+    { "titulo": "Documentação do Kubernetes (português)", "url": "https://kubernetes.io/pt-br/docs/concepts/" },
+    { "titulo": "Páginas de manual do Linux (man7.org)", "url": "https://man7.org/linux/man-pages/" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-inf-t01",
+      "titulo": "Sistemas operacionais: processos, memória e arquivos",
+      "maisCobrado": true,
+      "resumo": "Processo é um programa em execução, com espaço de endereçamento próprio; thread é uma linha de execução dentro do processo, e as threads de um mesmo processo compartilham memória e recursos (por isso a troca de contexto entre threads é mais leve). Estados do processo: novo, pronto, executando, bloqueado (em espera) e terminado. Escalonadores: FCFS (ordem de chegada), SJF (menor job primeiro), Round Robin (fatia de tempo, preemptivo) e por prioridade (risco de starvation, mitigado com envelhecimento – aging).\n\nDeadlock ocorre quando processos esperam recursos uns dos outros indefinidamente; exige exclusão mútua, posse e espera, não preempção e espera circular. Memória virtual permite usar mais memória do que a RAM física, com paginação (páginas de tamanho fixo mapeadas em quadros); a falta de página (page fault) ocorre quando a página referenciada não está na RAM e precisa ser carregada do disco; thrashing é o excesso de paginação. Sistemas de arquivos: NTFS (Windows, com permissões ACL, journaling e arquivos grandes), FAT32 (limite de 4 GB por arquivo), ext4, XFS e Btrfs (Linux).",
+      "pontosChave": [
+        "Threads do mesmo processo compartilham memória; processos não.",
+        "Round Robin é preemptivo e usa quantum.",
+        "Quatro condições de Coffman para deadlock.",
+        "Page fault: página não está na memória principal.",
+        "FAT32 limita arquivos a 4 GB; NTFS e ext4 suportam journaling."
+      ],
+      "pegadinhas": [
+        "Dizer que threads têm espaço de endereçamento separado.",
+        "Achar que basta uma das condições para haver deadlock.",
+        "Confundir page fault com erro de hardware."
+      ],
+      "referencias": ["Tanenbaum – Sistemas Operacionais Modernos", "Silberschatz – Fundamentos de Sistemas Operacionais"]
+    },
+    {
+      "id": "ima-inf-t02",
+      "titulo": "Administração Linux e Windows",
+      "maisCobrado": true,
+      "resumo": "Linux: tudo é arquivo; diretórios principais /etc (configuração), /var (logs e dados variáveis), /home (usuários), /bin e /usr/bin (programas), /proc (informações do kernel e processos). Comandos: ls, cd, cp, mv, rm, mkdir, cat, less, grep (busca texto), find (busca arquivos), ps e top (processos), kill (sinal; -9 é SIGKILL, -15 é SIGTERM), df (espaço dos sistemas de arquivos), du (espaço usado por diretórios), free (memória), chmod (permissões), chown (dono), systemctl (serviços no systemd), journalctl (logs do systemd), crontab (agendamento).\n\nPermissões: r (4), w (2), x (1) para dono, grupo e outros; chmod 750 dá rwx ao dono, r-x ao grupo e nada aos outros. Windows Server: Active Directory (domínios, usuários, grupos e GPOs), PowerShell (cmdlets no formato Verbo-Substantivo, como Get-Process e Get-Service), Gerenciador de Tarefas, Visualizador de Eventos, NTFS com permissões e compartilhamentos SMB.",
+      "pontosChave": [
+        "df = espaço por sistema de arquivos; du = espaço por diretório; free = memória.",
+        "kill -15 pede o encerramento; kill -9 força.",
+        "chmod 644 = rw-r--r--; 755 = rwxr-xr-x.",
+        "systemctl start/stop/enable gerencia serviços no systemd.",
+        "PowerShell: Get-Process, Get-Service, Set-ExecutionPolicy."
+      ],
+      "pegadinhas": [
+        "Trocar df por du.",
+        "Calcular permissões na ordem errada (outros, grupo, dono)."
+      ],
+      "referencias": ["Páginas de manual (man) do Linux", "Documentação do PowerShell"]
+    },
+    {
+      "id": "ima-inf-t03",
+      "titulo": "Arquiteturas cliente-servidor e SOA",
+      "maisCobrado": false,
+      "resumo": "Na arquitetura cliente-servidor, o cliente solicita serviços e o servidor os fornece, centralizando dados e regras. Em duas camadas, o cliente acessa diretamente o banco; em três camadas (apresentação, lógica de negócio e dados), a regra fica num servidor de aplicação, o que facilita manutenção e escalabilidade.\n\nA Arquitetura Orientada a Serviços (SOA) organiza o sistema em serviços de negócio reutilizáveis, fracamente acoplados, com contratos bem definidos (historicamente WSDL e SOAP) e frequentemente integrados por um barramento (ESB). Princípios: contrato padronizado, baixo acoplamento, abstração, reusabilidade, autonomia, ausência de estado (statelessness), descoberta e composição. Microsserviços são uma evolução: serviços menores, implantados de forma independente, cada um com seus próprios dados, comunicando-se em geral por REST ou mensageria.",
+      "pontosChave": [
+        "Três camadas: apresentação, negócio e dados.",
+        "SOA: serviços reutilizáveis, baixo acoplamento e contrato padronizado.",
+        "ESB integra, roteia e transforma mensagens entre serviços.",
+        "Microsserviços: implantação independente e banco por serviço."
+      ],
+      "pegadinhas": [
+        "Dizer que SOA exige alto acoplamento entre serviços.",
+        "Igualar SOA a REST (SOA é estilo arquitetural, independe de protocolo)."
+      ],
+      "referencias": ["Thomas Erl – SOA: Princípios de Design de Serviços"]
+    },
+    {
+      "id": "ima-inf-t04",
+      "titulo": "Computação em nuvem: modelos e provedores",
+      "maisCobrado": true,
+      "resumo": "Pelo NIST, nuvem tem cinco características essenciais: autoatendimento sob demanda, amplo acesso pela rede, pool de recursos, elasticidade rápida e serviço medido. Modelos de serviço: IaaS (infraestrutura – máquinas virtuais, redes e armazenamento; o cliente gerencia o SO e as aplicações), PaaS (plataforma – o cliente implanta suas aplicações sem gerenciar SO e servidores) e SaaS (software pronto, como e-mail e suítes de escritório na web). Modelos de implantação: pública, privada, comunitária e híbrida (combinação de duas ou mais, com portabilidade de dados e aplicações). Multicloud é usar serviços de mais de um provedor público.\n\nEquivalências: máquinas virtuais – Amazon EC2, Azure Virtual Machines, Google Compute Engine; objetos – Amazon S3, Azure Blob Storage, Google Cloud Storage; funções serverless – AWS Lambda, Azure Functions, Google Cloud Functions; bancos relacionais gerenciados – Amazon RDS, Azure SQL Database, Google Cloud SQL; Kubernetes gerenciado – EKS, AKS, GKE; identidade – AWS IAM, Microsoft Entra ID, Google Cloud IAM. Modelo de responsabilidade compartilhada: o provedor protege a nuvem; o cliente protege o que coloca nela.",
+      "pontosChave": [
+        "Cinco características do NIST: autoatendimento, acesso amplo, pool, elasticidade, serviço medido.",
+        "IaaS > PaaS > SaaS: quanto mais alto, menos o cliente gerencia.",
+        "Híbrida: privada + pública integradas; multicloud: vários provedores.",
+        "S3/Blob/Cloud Storage: armazenamento de objetos.",
+        "Responsabilidade compartilhada varia conforme o modelo de serviço."
+      ],
+      "pegadinhas": [
+        "Classificar uma máquina virtual na nuvem como PaaS.",
+        "Confundir nuvem híbrida com multicloud.",
+        "Dizer que, na nuvem, toda a segurança é do provedor."
+      ],
+      "referencias": ["NIST SP 800-145"]
+    },
+    {
+      "id": "ima-inf-t05",
+      "titulo": "Virtualização, contêineres e orquestração",
+      "maisCobrado": true,
+      "resumo": "Virtualização executa várias máquinas virtuais (cada uma com seu SO) sobre um hipervisor. Hipervisor tipo 1 (bare metal) roda direto no hardware: Microsoft Hyper-V, KVM (módulo do kernel Linux), VMware ESXi, Xen. Tipo 2 (hospedado) roda sobre um SO: VirtualBox, VMware Workstation.\n\nContêineres isolam processos usando recursos do kernel do host (namespaces e cgroups) e compartilham esse kernel, por isso são mais leves e sobem em segundos. No Docker, a imagem é um modelo somente leitura em camadas, construída a partir de um Dockerfile (FROM, RUN, COPY, ENV, EXPOSE, CMD, ENTRYPOINT); o contêiner é uma instância em execução da imagem. Comandos: docker build (constrói imagem), docker run (cria e inicia contêiner), docker ps, docker images, docker exec, docker logs; volumes persistem dados; Docker Compose define aplicações multicontêiner em YAML. Orquestração (Kubernetes) automatiza implantação, escala e recuperação: Pod (menor unidade, com um ou mais contêineres), Deployment (réplicas e atualizações), Service (endereço estável e balanceamento), Namespace, ConfigMap e Secret.",
+      "pontosChave": [
+        "Hyper-V e KVM: hipervisores tipo 1.",
+        "Contêiner compartilha o kernel do host; VM tem kernel próprio.",
+        "Imagem é imutável; contêiner é a instância em execução.",
+        "docker build cria imagem; docker run cria e inicia contêiner.",
+        "Pod é a menor unidade implantável do Kubernetes."
+      ],
+      "pegadinhas": [
+        "Dizer que cada contêiner tem seu próprio kernel.",
+        "Chamar VirtualBox de hipervisor tipo 1.",
+        "Confundir Pod com nó (node)."
+      ],
+      "referencias": ["Documentação do Docker", "Documentação do Kubernetes"]
+    }
+  ]
+}

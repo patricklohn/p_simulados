@@ -109,7 +109,7 @@ export function HomePage() {
           )}
         </Countdown>
         <HeroInfo>
-          <strong>Prova objetiva e redação</strong>
+          <strong>{NOTICE.redacao ? 'Prova objetiva e redação' : 'Prova objetiva'}</strong>
           <span>
             {formatPeriod(NOTICE.dataProva)} ({formatWeekday(NOTICE.dataProva)}) · {NOTICE.duracaoProvaHoras} horas ·{' '}
             {NOTICE.provaObjetiva.totalQuestoes} questões

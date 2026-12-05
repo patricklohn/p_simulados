@@ -1,0 +1,100 @@
+{
+  "titulo": "Concurso IMA-SC 2026 – Analista de Informática",
+  "edital": "Edital nº 001/2026 – Concurso Público do Instituto do Meio Ambiente de Santa Catarina",
+  "orgao": "Instituto do Meio Ambiente do Estado de Santa Catarina (IMA)",
+  "banca": "FURB",
+  "siteBanca": "https://concursos.furb.br",
+  "cargo": "Analista de Informática (Analista de Controle Administrativo – ANA)",
+  "codigoCargo": "ANA",
+  "vagas": 5,
+  "remuneracao": 12300,
+  "auxilioAlimentacao": 550,
+  "taxa": 160,
+  "escolaridade": "Curso superior em Ciências da Computação, Engenharia de Computação, Engenharia de Software ou Sistemas de Informação, com registro no conselho regional, se houver",
+  "validade": "2 anos a partir da homologação, prorrogável uma vez por igual período",
+  "dataProva": "2027-02-14",
+  "duracaoProvaHoras": 4,
+  "observacoesVagas": [
+    "5 vagas em Florianópolis/São José: 4 de ampla concorrência e 1 reservada a pessoas com deficiência.",
+    "Cadastro de reserva de até 50 aprovados por cargo e lotação.",
+    "Jornada de 40 horas semanais, presencial, em regime estatutário (Leis Estaduais nº 6.745/1985 e nº 19.665/2025).",
+    "O nomeado fica no município de lotação por pelo menos 3 anos e não pode ser cedido durante o estágio probatório."
+  ],
+  "cidadesProva": ["Florianópolis (ou municípios da Grande Florianópolis, se faltar local)"],
+  "requisitos": [
+    "Nacionalidade brasileira ou portuguesa (com o Estatuto de Igualdade)",
+    "Idade mínima de 18 anos na data da posse",
+    "Estar em dia com os direitos políticos, a Justiça Eleitoral e o serviço militar (homens)",
+    "Curso superior em Ciências da Computação, Engenharia de Computação, Engenharia de Software ou Sistemas de Informação",
+    "Registro ativo no conselho regional de Santa Catarina, se houver",
+    "Aptidão física e mental para o cargo",
+    "Exame toxicológico negativo (últimos 90 dias), feito na convocação para a nomeação"
+  ],
+  "fases": [
+    {
+      "fase": "1ª",
+      "titulo": "Prova objetiva",
+      "carater": "Eliminatório e classificatório",
+      "descricao": "60 questões de 5 alternativas (60 pontos), em 4 horas, no dia 14/02/2027, à tarde."
+    },
+    {
+      "fase": "2ª",
+      "titulo": "Prova de títulos",
+      "carater": "Classificatório (facultativo)",
+      "descricao": "Até 6 pontos: doutorado 1,8; mestrado 1,2; especialização 0,6; experiência na área 0,6 por ano (até 2,4). Só conta para quem passar na objetiva."
+    },
+    {
+      "fase": "3ª",
+      "titulo": "Exame toxicológico",
+      "carater": "Eliminatório",
+      "descricao": "Na convocação para a nomeação, após a homologação. Não muda a classificação."
+    }
+  ],
+  "provaObjetiva": {
+    "totalQuestoes": 60,
+    "alternativas": 5,
+    "valorQuestao": 1,
+    "criterioAprovacao": "Aprovado com no mínimo 50% de acertos em Conhecimentos Gerais (9 de 18) e 50% em Conhecimentos Específicos (21 de 42), cumulativamente (item 7.3.1).",
+    "observacao": "O edital não divide as 36 questões de Conhecimentos Específicos por assunto. Aqui elas foram repartidas entre os grandes temas do conteúdo programático, como estimativa para o simulado.",
+    "areas": [
+      {
+        "id": "ima-gerais",
+        "nome": "Conhecimentos Gerais",
+        "materias": ["ima-lingua-portuguesa", "ima-raciocinio-logico", "ima-administracao-publica"]
+      },
+      {
+        "id": "ima-especificos",
+        "nome": "Conhecimentos Específicos",
+        "materias": [
+          "ima-legislacao-ambiental",
+          "ima-infraestrutura",
+          "ima-redes",
+          "ima-seguranca",
+          "ima-banco-de-dados",
+          "ima-engenharia-software",
+          "ima-desenvolvimento",
+          "ima-governanca-projetos",
+          "ima-devops-dados-ia"
+        ]
+      }
+    ],
+    "distribuicao": [
+      { "materia": "ima-lingua-portuguesa", "questoes": 6 },
+      { "materia": "ima-raciocinio-logico", "questoes": 6 },
+      { "materia": "ima-administracao-publica", "questoes": 6 },
+      { "materia": "ima-legislacao-ambiental", "questoes": 6 },
+      { "materia": "ima-infraestrutura", "questoes": 5 },
+      { "materia": "ima-redes", "questoes": 5 },
+      { "materia": "ima-seguranca", "questoes": 6 },
+      { "materia": "ima-banco-de-dados", "questoes": 5 },
+      { "materia": "ima-engenharia-software", "questoes": 5 },
+      { "materia": "ima-desenvolvimento", "questoes": 4 },
+      { "materia": "ima-governanca-projetos", "questoes": 3 },
+      { "materia": "ima-devops-dados-ia", "questoes": 3 }
+    ]
+  },
+  "notaFinal": {
+    "formula": "NF = NPO + NPT",
+    "descricao": "Nota final de 0 a 66: prova objetiva (até 60) mais prova de títulos (até 6). Desempate: mais acertos em Conhecimentos Específicos, depois Legislação Ambiental, Administração Pública, Português e Raciocínio Lógico."
+  }
+}

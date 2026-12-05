@@ -10,6 +10,7 @@ import { Section } from '@components/section';
 import { SelectField } from '@components/select-field';
 import { StatusBadge } from '@components/status-badge';
 import { useContent } from '@contexts/content';
+import type { iNotice } from '@/types/notice';
 import { ESSAY_MAX_LINES, ESSAY_MIN_LINES, estimateEssayScore, estimateLines } from '@services/essay';
 import { readStorage, writeStorage } from '@services/storage';
 import {
@@ -28,7 +29,22 @@ const DRAFT_KEY = (themeId: string) => `essay:draft:${themeId}`;
 
 /** Redação: orientações do edital, temas de treino com textos motivadores, rascunho e estimativa de nota. */
 export function EssayPage() {
-  const { essay: ESSAY, notice: NOTICE } = useContent();
+  const { notice, hasEssay } = useContent();
+  if (!hasEssay || !notice.redacao) {
+    return (
+      <>
+        <PageHeader title="Redação" backTo={ROUTES.study} />
+        <Alert tone="info">Este concurso não tem prova de redação.</Alert>
+      </>
+    );
+  }
+  return <EssayContent rules={notice.redacao} />;
+}
+
+type tEssayRules = NonNullable<iNotice['redacao']>;
+
+function EssayContent({ rules }: { rules: tEssayRules }) {
+  const { essay: ESSAY } = useContent();
   const [themeId, setThemeId] = useState(ESSAY.temas[0]?.id ?? '');
   const [draft, setDraft] = useState(() => readStorage(DRAFT_KEY(themeId), ''));
   const [checked, setChecked] = useState<string[]>([]);
@@ -55,7 +71,7 @@ export function EssayPage() {
     <>
       <PageHeader
         title="Redação"
-        subtitle={`${NOTICE.redacao.tipo} · ${NOTICE.redacao.pontos} pontos · mínimo ${NOTICE.redacao.minimo}`}
+        subtitle={`${rules.tipo} · ${rules.pontos} pontos · mínimo ${rules.minimo}`}
         backTo={ROUTES.study}
       />
 
@@ -175,8 +191,8 @@ export function EssayPage() {
                     {lines > 0 && lines < ESSAY_MIN_LINES ? ` − ${ESSAY_MIN_LINES - lines} × 0,20` : ''} ={' '}
                     <strong>{score.toFixed(2).replace('.', ',')}</strong>
                   </p>
-                  <Alert tone={score >= NOTICE.redacao.minimo ? 'success' : 'warning'}>
-                    {score >= NOTICE.redacao.minimo
+                  <Alert tone={score >= rules.minimo ? 'success' : 'warning'}>
+                    {score >= rules.minimo
                       ? 'Acima do mínimo de 10 pontos.'
                       : 'Abaixo do mínimo de 10 pontos: a redação eliminaria.'}
                   </Alert>

@@ -1,0 +1,128 @@
+{
+  "id": "ima-raciocinio-logico",
+  "nome": "Raciocínio Lógico-Matemático",
+  "area": "ima-gerais",
+  "questoesNaProva": 6,
+  "conteudoEdital": "Estruturas lógicas envolvendo pessoas, lugares, objetos, eventos e situações hipotéticas; dedução de novas informações; condições necessárias e suficientes. Raciocínio verbal, matemático, sequencial, espacial e temporal. Problemas aritméticos e geométricos; números inteiros e racionais; razões e proporções; divisão em partes proporcionais; regra de três simples e composta; porcentagem. Princípios de contagem, probabilidade e análise combinatória básica. Operações com conjuntos. Sistema métrico. Gráficos, tabelas e médias aritmética e ponderada. Sequências e padrões. Lógica proposicional: proposições, conectivos, valores lógicos, equivalências e negações, inferências e argumentos. Formação e classificação de conceitos. Resolução de situações-problema.",
+  "visaoGeral": "São 6 questões de Conhecimentos Gerais. O conteúdo mistura lógica proposicional (negação e equivalência da condicional, “todo/algum/nenhum”, tabela-verdade e argumentos) com matemática básica aplicada (porcentagem, regra de três, divisão proporcional, contagem, probabilidade e conjuntos). São questões em que treino resolve: refaça listas cronometradas, porque o tempo médio de 4 minutos por questão precisa sobrar para as 36 de Específicos.",
+  "dicas": [
+    "Negação da condicional: mantém a primeira e nega a segunda, trocando por “e” (¬(p → q) ≡ p ∧ ¬q).",
+    "Equivalências da condicional: contrapositiva (¬q → ¬p) e disjunção (¬p ∨ q). A recíproca (q → p) NÃO é equivalente.",
+    "Negação de “todo A é B” é “algum A não é B”; de “algum A é B” é “nenhum A é B”.",
+    "Aumentos e descontos sucessivos se multiplicam: +15% e −10% dão 1,15 × 0,90 = 1,035 (alta de 3,5%), não 5%.",
+    "Em conjuntos, use |A ∪ B| = |A| + |B| − |A ∩ B| e lembre de quem está fora de todos."
+  ],
+  "fontesEstudo": [
+    { "titulo": "Khan Academy – Probabilidade e combinatória (em português)", "url": "https://pt.khanacademy.org/math/statistics-probability/probability-library" },
+    { "titulo": "Khan Academy – Porcentagens", "url": "https://pt.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-rl-t01",
+      "titulo": "Lógica proposicional e tabela-verdade",
+      "maisCobrado": true,
+      "resumo": "Proposição é toda sentença declarativa que pode ser julgada verdadeira (V) ou falsa (F). Não são proposições perguntas, ordens, exclamações e sentenças abertas (com variável, como “x + 2 = 5”).\n\nConectivos: negação (¬p) inverte o valor; conjunção (p ∧ q) só é V se ambas forem V; disjunção inclusiva (p ∨ q) só é F se ambas forem F; disjunção exclusiva (ou p ou q) é V quando exatamente uma for V; condicional (p → q) só é F quando p é V e q é F (“Vera Fischer é falsa”); bicondicional (p ↔ q) é V quando as duas têm o mesmo valor. Com n proposições simples, a tabela-verdade tem 2ⁿ linhas.",
+      "pontosChave": [
+        "Condicional: só é falsa no caso V → F.",
+        "Na condicional, p é condição suficiente para q, e q é condição necessária para p.",
+        "Bicondicional: V quando os valores são iguais.",
+        "Tautologia: sempre V; contradição: sempre F; contingência: depende.",
+        "Número de linhas da tabela: 2ⁿ."
+      ],
+      "pegadinhas": [
+        "Achar que a condicional com antecedente falso é falsa (é verdadeira).",
+        "Confundir disjunção inclusiva (∨) com exclusiva."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Lógica proposicional"]
+    },
+    {
+      "id": "ima-rl-t02",
+      "titulo": "Equivalências e negações",
+      "maisCobrado": true,
+      "resumo": "Leis de De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q e ¬(p ∨ q) ≡ ¬p ∧ ¬q. Negação da condicional: ¬(p → q) ≡ p ∧ ¬q. Equivalências da condicional: p → q ≡ ¬q → ¬p (contrapositiva) ≡ ¬p ∨ q. Negação da bicondicional: ou p ou q (disjunção exclusiva).\n\nQuantificadores: a negação de “Todo A é B” é “Algum A não é B” (pelo menos um); a negação de “Algum A é B” é “Nenhum A é B”; a negação de “Nenhum A é B” é “Algum A é B”.",
+      "pontosChave": [
+        "¬(p → q) ≡ p ∧ ¬q.",
+        "p → q ≡ ¬q → ¬p ≡ ¬p ∨ q.",
+        "¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q.",
+        "Negação de “todos” é “pelo menos um não”.",
+        "Recíproca (q → p) e inversa (¬p → ¬q) não são equivalentes à condicional."
+      ],
+      "pegadinhas": [
+        "Negar “todos são” com “nenhum é”.",
+        "Apresentar a contrapositiva (equivalência) como se fosse negação.",
+        "Negar a condicional mantendo o “se... então”."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Equivalências e negações"]
+    },
+    {
+      "id": "ima-rl-t03",
+      "titulo": "Argumentos e estruturas lógicas",
+      "maisCobrado": false,
+      "resumo": "Argumento é um conjunto de premissas que leva a uma conclusão. É válido quando, se as premissas forem verdadeiras, a conclusão é obrigatoriamente verdadeira (a validade depende da forma, não do conteúdo).\n\nFormas válidas: modus ponens (p → q; p; logo q), modus tollens (p → q; ¬q; logo ¬p), silogismo hipotético (p → q; q → r; logo p → r) e silogismo disjuntivo (p ∨ q; ¬p; logo q). Falácias: afirmar o consequente (p → q; q; logo p) e negar o antecedente (p → q; ¬p; logo ¬q). Em problemas de associação (quem faz o quê), monte uma tabela e elimine as possibilidades a partir das informações mais restritivas.",
+      "pontosChave": [
+        "Modus tollens: negar o consequente permite negar o antecedente.",
+        "Afirmar o consequente e negar o antecedente são falácias.",
+        "Diagramas de Venn ajudam em argumentos com todo/algum/nenhum.",
+        "Em associação, comece pela pessoa ou item com mais restrições."
+      ],
+      "pegadinhas": [
+        "Concluir p a partir de p → q e q.",
+        "Achar que argumento com conclusão verdadeira é sempre válido."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Estruturas lógicas e dedução"]
+    },
+    {
+      "id": "ima-rl-t04",
+      "titulo": "Razão, proporção, regra de três e porcentagem",
+      "maisCobrado": true,
+      "resumo": "Razão é o quociente entre duas grandezas; proporção é a igualdade entre duas razões. Na divisão em partes diretamente proporcionais, soma-se os pesos, divide-se o total pela soma (constante de proporcionalidade) e multiplica-se por cada peso.\n\nRegra de três: grandezas diretamente proporcionais crescem juntas; inversamente proporcionais, uma cresce e a outra diminui (mais trabalhadores, menos dias). Na composta, analise cada grandeza em relação à incógnita. Porcentagem: aumento de x% multiplica por (1 + x/100); desconto de x% multiplica por (1 − x/100); variações sucessivas se multiplicam.",
+      "pontosChave": [
+        "Divisão proporcional: total ÷ soma dos pesos × cada peso.",
+        "Trabalhadores e dias são inversamente proporcionais; produção e dias, diretamente.",
+        "Aumento de 20% seguido de desconto de 20% resulta em queda de 4%.",
+        "Fator de aumento de 15%: 1,15; de desconto de 10%: 0,90."
+      ],
+      "pegadinhas": [
+        "Somar porcentagens sucessivas (15% − 10% = 5%).",
+        "Tratar grandezas inversas como diretas na regra de três."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Razões, proporções e porcentagem"]
+    },
+    {
+      "id": "ima-rl-t05",
+      "titulo": "Contagem, probabilidade e conjuntos",
+      "maisCobrado": true,
+      "resumo": "Princípio fundamental da contagem: se uma decisão tem m opções e outra tem n, as duas juntas têm m × n. Arranjo (a ordem importa): A(n,p) = n!/(n−p)!. Combinação (a ordem não importa, como comissões): C(n,p) = n!/[p!(n−p)!]. Permutação: n!.\n\nProbabilidade = casos favoráveis ÷ casos possíveis. Eventos sucessivos e independentes: multiplica-se; “ou” de eventos excludentes: soma-se. Sem reposição, o total diminui a cada retirada. Conjuntos: n(A ∪ B) = n(A) + n(B) − n(A ∩ B); quem não está em nenhum conjunto fica fora da união.",
+      "pontosChave": [
+        "Comissão, grupo, equipe: combinação (a ordem não importa).",
+        "Senha, fila, cargos distintos: arranjo (a ordem importa).",
+        "Sem reposição: 4/20 × 3/19.",
+        "P(não A) = 1 − P(A).",
+        "União de dois conjuntos: soma menos a interseção."
+      ],
+      "pegadinhas": [
+        "Usar arranjo quando a ordem não importa.",
+        "Esquecer de reduzir o total na retirada sem reposição.",
+        "Esquecer os elementos que não estão em nenhum conjunto."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Contagem, probabilidade e conjuntos"]
+    },
+    {
+      "id": "ima-rl-t06",
+      "titulo": "Sequências, médias e gráficos",
+      "maisCobrado": false,
+      "resumo": "Em sequências, procure a regra: diferença constante (progressão aritmética), razão constante (progressão geométrica), operações combinadas (×2 + 1), alternância de duas sequências ou padrões com letras (posição no alfabeto).\n\nMédia aritmética: soma ÷ quantidade. Média ponderada: soma dos (valor × peso) ÷ soma dos pesos. Em gráficos e tabelas, leia com atenção as unidades e a escala, e calcule variações percentuais em relação ao valor inicial.",
+      "pontosChave": [
+        "PA: aₙ = a₁ + (n − 1)r; PG: aₙ = a₁ · qⁿ⁻¹.",
+        "Média ponderada: Σ(valor × peso) ÷ Σ pesos.",
+        "Variação percentual = (final − inicial) ÷ inicial.",
+        "Quando a diferença entre termos dobra, pense em ×2."
+      ],
+      "pegadinhas": [
+        "Calcular variação percentual sobre o valor final.",
+        "Fazer média simples quando há pesos."
+      ],
+      "referencias": ["Edital nº 001/2026, Anexo V – Sequências, gráficos e médias"]
+    }
+  ]
+}

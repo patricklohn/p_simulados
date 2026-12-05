@@ -1,0 +1,114 @@
+{
+  "id": "ima-governanca-projetos",
+  "nome": "Governança de TI, Projetos e Gestão do Conhecimento",
+  "area": "ima-especificos",
+  "questoesNaProva": 3,
+  "conteudoEdital": "Governança e serviços de TI: governança, alinhamento estratégico, ITIL 4, sistema de valor de serviço (SVS), quatro dimensões, gestão de incidentes, problemas, mudanças, ativos e configurações, SLA/OLA, Service Desk, catálogo de serviços, continuidade e disponibilidade. Gestão do conhecimento: dados, informação, conhecimento e inteligência; conhecimentos tácito e explícito, modelo SECI e espiral do conhecimento; criação, organização, compartilhamento e aplicação do conhecimento; portais, intranets, wikis, repositórios digitais, taxonomias, ontologias, metadados, indexação, colaboração e comunidades de prática. Gestão de projetos e metodologias ágeis: ciclo de vida, partes interessadas, escopo, prazo, custos e restrição tripla; Manifesto Ágil, Scrum (papéis, eventos e artefatos), Kanban, limites de WIP, Lead Time e Cycle Time. Relações humanas no trabalho e ética profissional no serviço público.",
+  "visaoGeral": "Estimativa de 3 questões, mas com três assuntos distintos: ITIL 4 (componentes do SVS, quatro dimensões, princípios orientadores e as práticas de incidente, problema, mudança e configuração), gestão de projetos e ágil (restrição tripla, Manifesto Ágil, Scrum pelo Guia de 2020 e métricas de Kanban) e gestão do conhecimento (tácito × explícito e as quatro fases do modelo SECI). São temas de memorização: uma tabela-resumo de cada um rende pontos rápidos.",
+  "dicas": [
+    "ITIL 4 – quatro dimensões: organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos.",
+    "Incidente é a interrupção ou queda de qualidade do serviço; problema é a causa de um ou mais incidentes.",
+    "SLA: provedor × cliente; OLA: entre equipes internas do provedor; contrato de apoio (UC): com fornecedor externo.",
+    "Scrum (Guia 2020): Product Owner, Scrum Master e Developers; Daily de 15 minutos; Sprint de até 1 mês.",
+    "SECI: Socialização (tácito → tácito), Externalização (tácito → explícito), Combinação (explícito → explícito), Internalização (explícito → tácito)."
+  ],
+  "fontesEstudo": [
+    { "titulo": "Guia do Scrum 2020 (português)", "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Portuguese-Brazilian.pdf" },
+    { "titulo": "Manifesto para Desenvolvimento Ágil de Software (português)", "url": "https://agilemanifesto.org/iso/ptbr/manifesto.html" },
+    { "titulo": "ITIL 4 – PeopleCert/Axelos", "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1" },
+    { "titulo": "PMI – Guia PMBOK", "url": "https://www.pmi.org/standards/pmbok" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-gov-t01",
+      "titulo": "Governança de TI e ITIL 4",
+      "maisCobrado": true,
+      "resumo": "Governança de TI é o sistema pelo qual o uso da TI é dirigido, monitorado e avaliado, garantindo o alinhamento estratégico com os objetivos da organização, a entrega de valor, a gestão de riscos e de recursos e a medição de desempenho (a governança avalia, dirige e monitora; a gestão planeja, constrói, executa e monitora). Frameworks: COBIT (governança), ITIL (gestão de serviços), ISO/IEC 38500 (governança corporativa de TI).\n\nO ITIL 4 é centrado na cocriação de valor. O Sistema de Valor de Serviço (SVS) tem cinco componentes: princípios orientadores, governança, cadeia de valor de serviço (atividades planejar, melhorar, engajar, desenho e transição, obter/construir, entregar e suportar), práticas (34) e melhoria contínua. As quatro dimensões do gerenciamento de serviços são: organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos. Os sete princípios orientadores: foco no valor; comece de onde você está; progrida iterativamente com feedback; colabore e promova visibilidade; pense e trabalhe de forma holística; mantenha a simplicidade e a praticidade; otimize e automatize.",
+      "pontosChave": [
+        "Governança avalia, dirige e monitora; gestão executa.",
+        "SVS: princípios, governança, cadeia de valor, práticas e melhoria contínua.",
+        "Quatro dimensões: pessoas, tecnologia, fornecedores e processos.",
+        "Sete princípios orientadores (foco no valor, comece de onde está...).",
+        "ITIL 4 fala em práticas, não em processos."
+      ],
+      "pegadinhas": [
+        "Incluir “custos” ou “clientes” como uma das quatro dimensões.",
+        "Confundir governança com gestão."
+      ],
+      "referencias": ["ITIL 4 Foundation", "ABNT NBR ISO/IEC 38500"]
+    },
+    {
+      "id": "ima-gov-t02",
+      "titulo": "Práticas ITIL: incidentes, problemas, mudanças, configuração e níveis de serviço",
+      "maisCobrado": true,
+      "resumo": "Gerenciamento de incidentes: restaurar a operação normal do serviço o mais rápido possível, minimizando o impacto (incidente é uma interrupção não planejada ou redução da qualidade de um serviço). Gerenciamento de problemas: reduzir a probabilidade e o impacto de incidentes identificando causas reais e potenciais (problema é a causa de um ou mais incidentes; erro conhecido é um problema já analisado, com causa identificada e, muitas vezes, solução de contorno – workaround). Habilitação de mudança: maximizar mudanças bem-sucedidas avaliando riscos; tipos: padrão (baixo risco, pré-autorizada), normal (avaliada e autorizada) e emergencial (implementada o quanto antes).\n\nGerenciamento de configuração de serviço mantém informações sobre os itens de configuração (ICs) e seus relacionamentos, em uma CMDB. Gerenciamento de ativos de TI cuida do ciclo de vida e do valor dos ativos. Gerenciamento de nível de serviço define metas e acompanha acordos: SLA (acordo entre provedor e cliente), OLA (acordo interno entre áreas do provedor) e contrato de apoio (com fornecedor externo). O Service Desk é o ponto único de contato com os usuários. O catálogo de serviços descreve os serviços disponíveis. Continuidade e disponibilidade garantem que o serviço funcione quando necessário e se recupere de desastres.",
+      "pontosChave": [
+        "Incidente: restaurar rápido; problema: eliminar a causa.",
+        "Erro conhecido: causa conhecida, geralmente com workaround.",
+        "Mudança padrão: pré-autorizada e de baixo risco.",
+        "CMDB guarda ICs e relacionamentos.",
+        "OLA é interno; SLA é com o cliente."
+      ],
+      "pegadinhas": [
+        "Dizer que o gerenciamento de incidentes busca a causa raiz.",
+        "Trocar SLA por OLA."
+      ],
+      "referencias": ["ITIL 4 – Práticas de gerenciamento"]
+    },
+    {
+      "id": "ima-gov-t03",
+      "titulo": "Gestão de projetos",
+      "maisCobrado": false,
+      "resumo": "Projeto é um esforço temporário empreendido para criar um produto, serviço ou resultado único, com início e fim definidos (diferente das operações, que são contínuas). O ciclo de vida pode ser preditivo (cascata, escopo definido no início), iterativo, incremental, adaptativo (ágil) ou híbrido. Partes interessadas (stakeholders) são pessoas ou organizações que afetam ou são afetadas pelo projeto; precisam ser identificadas e engajadas.\n\nA restrição tripla relaciona escopo, prazo e custo: alterar um deles afeta os outros e, por consequência, a qualidade. O PMBOK (7ª edição) organiza a gestão em princípios e domínios de desempenho; edições anteriores usavam áreas de conhecimento (integração, escopo, cronograma, custos, qualidade, recursos, comunicações, riscos, aquisições e partes interessadas) e grupos de processos (iniciação, planejamento, execução, monitoramento e controle, encerramento). A EAP (estrutura analítica do projeto) decompõe o escopo em entregas menores; o caminho crítico é a sequência de atividades que determina a menor duração do projeto.",
+      "pontosChave": [
+        "Projeto: temporário e com resultado único.",
+        "Restrição tripla: escopo, prazo e custo.",
+        "EAP decompõe o escopo em pacotes de trabalho.",
+        "Caminho crítico: atividades sem folga que definem a duração.",
+        "Stakeholders afetam ou são afetados pelo projeto."
+      ],
+      "pegadinhas": [
+        "Chamar operação contínua de projeto.",
+        "Dizer que atividades do caminho crítico têm folga."
+      ],
+      "referencias": ["PMI – Guia PMBOK"]
+    },
+    {
+      "id": "ima-gov-t04",
+      "titulo": "Manifesto Ágil, Scrum e Kanban",
+      "maisCobrado": true,
+      "resumo": "O Manifesto Ágil (2001) valoriza indivíduos e interações mais que processos e ferramentas; software em funcionamento mais que documentação abrangente; colaboração com o cliente mais que negociação de contratos; e responder a mudanças mais que seguir um plano (os itens à direita têm valor, mas os da esquerda são mais valorizados). Tem 12 princípios, como entregas frequentes e simplicidade.\n\nScrum (Guia 2020): equipe pequena, autogerenciável e multifuncional, com três responsabilidades – Product Owner (maximiza o valor e gerencia o Product Backlog), Scrum Master (responsável pela eficácia do time e pela adoção do Scrum) e Developers (criam o incremento). Eventos: Sprint (até um mês, contém os demais), Sprint Planning (até 8 h para Sprint de um mês), Daily Scrum (15 min), Sprint Review (até 4 h) e Sprint Retrospective (até 3 h). Artefatos e compromissos: Product Backlog (Meta do Produto), Sprint Backlog (Meta da Sprint) e Incremento (Definição de Pronto). Kanban visualiza o fluxo em um quadro, limita o trabalho em progresso (WIP) e mede o fluxo: lead time é o tempo do pedido até a entrega; cycle time, do início do trabalho até a entrega; throughput, a quantidade entregue por período.",
+      "pontosChave": [
+        "Quatro valores do Manifesto (pessoas, software funcionando, colaboração, resposta a mudanças).",
+        "Scrum: PO, Scrum Master e Developers.",
+        "Daily: 15 minutos; Sprint: até 1 mês.",
+        "Compromissos: Meta do Produto, Meta da Sprint e Definição de Pronto.",
+        "Lead time (pedido → entrega) ≥ cycle time (início → entrega)."
+      ],
+      "pegadinhas": [
+        "Dizer que o Manifesto despreza documentação ou planejamento.",
+        "Chamar o Scrum Master de gerente do projeto ou chefe da equipe.",
+        "Trocar lead time por cycle time."
+      ],
+      "referencias": ["Guia do Scrum 2020", "Manifesto Ágil (2001)"]
+    },
+    {
+      "id": "ima-gov-t05",
+      "titulo": "Gestão do conhecimento",
+      "maisCobrado": false,
+      "resumo": "Hierarquia: dados (fatos brutos, sem contexto), informação (dados contextualizados e com significado), conhecimento (informação interpretada e aplicada com experiência) e inteligência/sabedoria (uso do conhecimento para decidir e agir). Conhecimento tácito é pessoal, ligado à experiência e difícil de formalizar (o “saber fazer” de um fiscal experiente); explícito é codificado e transmissível (manuais, normas, bases de dados).\n\nNonaka e Takeuchi propuseram o modelo SECI, em espiral: socialização (tácito → tácito, pela convivência e observação), externalização (tácito → explícito, ao registrar o que se sabe em documentos, modelos e metáforas), combinação (explícito → explícito, ao reunir e sistematizar documentos) e internalização (explícito → tácito, ao aprender fazendo a partir do material explícito). Instrumentos: portais e intranets, wikis, repositórios digitais, taxonomias (classificação hierárquica de termos), ontologias (conceitos e relações formais, legíveis por máquina), metadados (dados sobre dados), indexação e comunidades de prática (grupos que compartilham interesse e aprendem juntos).",
+      "pontosChave": [
+        "Dados → informação → conhecimento → inteligência.",
+        "Tácito: pessoal e difícil de formalizar; explícito: registrado.",
+        "Externalização: tácito → explícito.",
+        "Internalização: explícito → tácito.",
+        "Taxonomia: hierarquia de termos; ontologia: conceitos e relações formais."
+      ],
+      "pegadinhas": [
+        "Trocar externalização por internalização.",
+        "Dizer que conhecimento tácito é facilmente documentado."
+      ],
+      "referencias": ["Nonaka e Takeuchi – Criação de Conhecimento na Empresa"]
+    }
+  ]
+}

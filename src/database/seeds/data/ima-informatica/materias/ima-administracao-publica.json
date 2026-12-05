@@ -1,0 +1,184 @@
+{
+  "id": "ima-administracao-publica",
+  "nome": "Noções de Administração Pública",
+  "area": "ima-gerais",
+  "questoesNaProva": 6,
+  "conteudoEdital": "Constituição Federal de 1988: Princípios Fundamentais, Direitos e Deveres Individuais e Coletivos, Direitos Sociais e Administração Pública. Administração Pública: conceitos, princípios, regime jurídico-administrativo, supremacia e indisponibilidade do interesse público. Organização administrativa: centralização, descentralização, concentração e desconcentração; Administração Direta e Indireta; autarquias, fundações, empresas públicas e sociedades de economia mista. Atos administrativos: conceito, requisitos, atributos, espécies, validade, vícios, convalidação, anulação, revogação. Processo administrativo – Lei nº 9.784/1999. Orçamento público: princípios, PPA, LDO e LOA. Transparência e acesso à informação – Lei nº 12.527/2011. Ética e integridade no setor público; conflito de interesses. Improbidade administrativa – Lei nº 8.429/1992. Inteligência Artificial, automação e transformação digital no setor público: riscos, vieses, transparência, explicabilidade e supervisão humana. Proteção de dados pessoais no setor público – Lei nº 13.709/2018 (LGPD).",
+  "visaoGeral": "São 6 questões de Conhecimentos Gerais, com um conteúdo amplo: Constituição, direito administrativo (organização, atos e Lei nº 9.784/1999), orçamento, LAI, improbidade, LGPD e um tema novo, IA no setor público. A FURB cobra muito a letra da lei: prazos (recurso de 10 dias, resposta da LAI em 20 + 10 dias, sigilo de 25/15/5 anos), listas (princípios do art. 37, elementos do ato) e as mudanças da Lei nº 14.230/2021 na improbidade (só há ato de improbidade com dolo). Para um analista de TI, LGPD e IA são pontos fáceis de garantir.",
+  "dicas": [
+    "LIMPE: legalidade, impessoalidade, moralidade, publicidade e eficiência (art. 37, caput).",
+    "Lei nº 9.784/1999: recurso em 10 dias; decisão em 30 dias; reconsideração em 5 dias; no máximo 3 instâncias; anulação de ato favorável em até 5 anos (salvo má-fé).",
+    "LAI: resposta em até 20 dias, prorrogáveis por mais 10; não se exige motivo do pedido; sigilo de 25 (ultrassecreta), 15 (secreta) e 5 anos (reservada).",
+    "Improbidade após a Lei nº 14.230/2021: só modalidade dolosa; rol do art. 11 é taxativo; prescrição em 8 anos.",
+    "Desconcentração cria órgãos dentro da mesma pessoa jurídica; descentralização transfere para outra pessoa (autarquia, fundação, empresa estatal ou particular)."
+  ],
+  "fontesEstudo": [
+    { "titulo": "Constituição Federal de 1988 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" },
+    { "titulo": "Lei nº 9.784/1999 – Processo administrativo federal (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm" },
+    { "titulo": "Lei nº 12.527/2011 – Lei de Acesso à Informação (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm" },
+    { "titulo": "Lei nº 8.429/1992 – Improbidade administrativa (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm" },
+    { "titulo": "Lei nº 13.709/2018 – LGPD (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-ap-t01",
+      "titulo": "Constituição: princípios fundamentais e Administração Pública",
+      "maisCobrado": true,
+      "resumo": "Fundamentos da República (art. 1º): soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa e pluralismo político. Objetivos (art. 3º): construir uma sociedade livre, justa e solidária, garantir o desenvolvimento nacional, erradicar a pobreza e reduzir as desigualdades, promover o bem de todos sem preconceitos.\n\nO art. 37 traz os princípios expressos da Administração (legalidade, impessoalidade, moralidade, publicidade e eficiência) e regras como: acesso a cargos por concurso público de provas ou de provas e títulos (inciso II); validade do concurso de até 2 anos, prorrogável uma vez por igual período (inciso III); responsabilidade objetiva do Estado pelos danos que seus agentes causarem a terceiros, com direito de regresso contra o agente em caso de dolo ou culpa (§6º). Supremacia e indisponibilidade do interesse público são os pilares do regime jurídico-administrativo.",
+      "pontosChave": [
+        "LIMPE: princípios expressos do caput do art. 37.",
+        "Razoabilidade, proporcionalidade, motivação e segurança jurídica são princípios implícitos na CF e expressos na Lei nº 9.784/1999.",
+        "Concurso: validade de até 2 anos, prorrogável uma vez por igual período.",
+        "Responsabilidade civil do Estado: objetiva; do agente (em regresso): subjetiva.",
+        "Legalidade para o administrador: só pode fazer o que a lei permite."
+      ],
+      "pegadinhas": [
+        "Incluir razoabilidade ou supremacia do interesse público entre os princípios expressos do art. 37.",
+        "Dizer que o concurso pode ser prorrogado mais de uma vez."
+      ],
+      "referencias": ["CF/1988, arts. 1º, 3º, 5º, 6º e 37"]
+    },
+    {
+      "id": "ima-ap-t02",
+      "titulo": "Organização administrativa",
+      "maisCobrado": false,
+      "resumo": "Centralização: o Estado atua diretamente por seus órgãos. Descentralização: a atividade é transferida a outra pessoa jurídica (por outorga, a entidades da Administração Indireta criadas por lei, ou por delegação, a particulares por contrato). Desconcentração: distribuição interna de competências entre órgãos da mesma pessoa jurídica, com hierarquia; concentração é o inverso.\n\nAdministração Direta: União, Estados, DF e Municípios e seus órgãos (sem personalidade jurídica). Administração Indireta: autarquias (pessoas de direito público, criadas por lei específica), fundações públicas, empresas públicas (capital 100% público) e sociedades de economia mista (maioria do capital votante do poder público, sempre sociedade anônima). Pelo art. 37, XIX, só por lei específica se cria autarquia e se autoriza a instituição de empresa pública, sociedade de economia mista e fundação.",
+      "pontosChave": [
+        "Órgão não tem personalidade jurídica; entidade tem.",
+        "Autarquia: criada por lei; EP, SEM e fundação: criação autorizada por lei.",
+        "Sociedade de economia mista é sempre S.A.; empresa pública pode ter qualquer forma societária.",
+        "Entre Administração Direta e entidades da Indireta há vinculação (controle finalístico/tutela), não hierarquia."
+      ],
+      "pegadinhas": [
+        "Chamar a criação de um departamento interno de descentralização.",
+        "Afirmar que há subordinação hierárquica entre ministério e autarquia."
+      ],
+      "referencias": ["CF/1988, art. 37, XIX; Decreto-Lei nº 200/1967"]
+    },
+    {
+      "id": "ima-ap-t03",
+      "titulo": "Atos administrativos",
+      "maisCobrado": true,
+      "resumo": "Elementos (requisitos): competência, finalidade, forma, motivo e objeto (CoFiFoMOb). Competência, finalidade e forma são vinculados; motivo e objeto formam o mérito nos atos discricionários. Atributos: presunção de legitimidade e veracidade, imperatividade (impõe obrigações independentemente da concordância), autoexecutoriedade (executa sem ordem judicial) e tipicidade.\n\nExtinção: anulação (por ilegalidade, efeitos retroativos – ex tunc –, pela Administração ou pelo Judiciário) e revogação (por conveniência e oportunidade, efeitos a partir de então – ex nunc –, só pela própria Administração, respeitados os direitos adquiridos). Súmula 473 do STF. Convalidação: correção de vícios sanáveis (competência não exclusiva e forma não essencial), quando não houver lesão ao interesse público nem prejuízo a terceiros.",
+      "pontosChave": [
+        "CoFiFoMOb: competência, finalidade, forma, motivo e objeto.",
+        "Anulação: ilegalidade, ex tunc, Administração ou Judiciário.",
+        "Revogação: mérito, ex nunc, só a Administração que praticou o ato.",
+        "Vícios de finalidade, motivo e objeto não admitem convalidação.",
+        "Atos vinculados não podem ser revogados."
+      ],
+      "pegadinhas": [
+        "Dizer que o Judiciário revoga atos do Executivo (só anula, no controle de legalidade).",
+        "Atribuir efeitos ex tunc à revogação."
+      ],
+      "referencias": ["Súmula 473 do STF; Lei nº 9.784/1999, arts. 53 a 55"]
+    },
+    {
+      "id": "ima-ap-t04",
+      "titulo": "Processo administrativo – Lei nº 9.784/1999",
+      "maisCobrado": true,
+      "resumo": "A lei rege o processo administrativo federal (os Estados podem ter leis próprias, mas ela é base de estudo e aplicada subsidiariamente). Princípios do art. 2º: legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência.\n\nPrazos: atos do órgão em 5 dias (prorrogáveis até o dobro); decisão em até 30 dias após a instrução (prorrogável por igual período, motivadamente); recurso em 10 dias, dirigido à autoridade que decidiu, que pode reconsiderar em 5 dias antes de encaminhar à superior; tramitação por no máximo 3 instâncias; o recurso, em regra, não tem efeito suspensivo. A Administração tem 5 anos para anular atos favoráveis ao destinatário, salvo má-fé. Não podem ser delegados: atos normativos, decisão de recursos e matérias de competência exclusiva. Impedimento (art. 18) é objetivo; suspeição (art. 20) envolve amizade íntima ou inimizade notória.",
+      "pontosChave": [
+        "Recurso: 10 dias; reconsideração: 5 dias; decisão do recurso: 30 dias.",
+        "No máximo 3 instâncias administrativas.",
+        "Indelegáveis: atos normativos, recursos e competência exclusiva.",
+        "Decadência para anular ato favorável: 5 anos, salvo má-fé.",
+        "Revisão (fatos novos) não pode agravar a sanção; no recurso, o agravamento é possível com ciência prévia."
+      ],
+      "pegadinhas": [
+        "Dizer que o recurso é dirigido diretamente à autoridade superior.",
+        "Afirmar que a decisão de recurso pode ser delegada.",
+        "Trocar o prazo de recurso (10 dias) pelo de reconsideração (5 dias)."
+      ],
+      "referencias": ["Lei nº 9.784/1999, arts. 2º, 13, 18, 20, 24, 49, 54, 56, 57, 59 e 65"]
+    },
+    {
+      "id": "ima-ap-t05",
+      "titulo": "Orçamento público: PPA, LDO e LOA",
+      "maisCobrado": false,
+      "resumo": "As três leis orçamentárias são de iniciativa do Poder Executivo (CF, art. 165). O Plano Plurianual (PPA), de quatro anos, estabelece de forma regionalizada as diretrizes, objetivos e metas para as despesas de capital e os programas de duração continuada. A Lei de Diretrizes Orçamentárias (LDO), anual, define metas e prioridades, orienta a elaboração da LOA e dispõe sobre alterações na legislação tributária. A Lei Orçamentária Anual (LOA) estima a receita e fixa a despesa, compreendendo os orçamentos fiscal, de investimento das estatais e da seguridade social.\n\nPrincípios: anualidade, unidade, universalidade (todas as receitas e despesas), exclusividade (a LOA não contém dispositivo estranho à previsão da receita e à fixação da despesa, salvo autorização para créditos suplementares e operações de crédito, inclusive por antecipação de receita), equilíbrio e não afetação de receitas de impostos.",
+      "pontosChave": [
+        "PPA: médio prazo (4 anos), metas para despesas de capital e programas continuados.",
+        "LDO: ponte entre o PPA e a LOA; metas e prioridades do ano seguinte.",
+        "LOA: estima a receita e fixa a despesa; três orçamentos.",
+        "Exclusividade: exceções são créditos suplementares e operações de crédito."
+      ],
+      "pegadinhas": [
+        "Dizer que a LOA fixa a receita e estima a despesa (é o contrário).",
+        "Atribuir ao Legislativo a iniciativa das leis orçamentárias."
+      ],
+      "referencias": ["CF/1988, arts. 165 a 169"]
+    },
+    {
+      "id": "ima-ap-t06",
+      "titulo": "Transparência e Lei de Acesso à Informação",
+      "maisCobrado": true,
+      "resumo": "A LAI (Lei nº 12.527/2011) vale para os três Poderes e todos os entes, incluindo autarquias, fundações e empresas estatais. Transparência ativa é a divulgação espontânea (sites com estrutura, despesas, licitações, contratos, perguntas frequentes); transparência passiva é a resposta a pedidos.\n\nQualquer interessado pode pedir informação, com identificação, e são vedadas exigências relativas aos motivos do pedido. Não sendo possível o acesso imediato, o órgão tem até 20 dias para responder, prorrogáveis por mais 10, com justificativa. Da negativa cabe recurso em 10 dias. Classificação de sigilo: ultrassecreta (25 anos), secreta (15 anos) e reservada (5 anos). Informações pessoais relativas à intimidade têm acesso restrito por até 100 anos.",
+      "pontosChave": [
+        "Prazo de resposta: imediato ou até 20 dias + 10 de prorrogação.",
+        "Não se exige motivação do pedido.",
+        "Sigilo: 25/15/5 anos (ultrassecreta, secreta, reservada).",
+        "Informação pessoal: até 100 anos, independentemente de classificação.",
+        "O serviço de busca é gratuito; só se cobra o custo de reprodução."
+      ],
+      "pegadinhas": [
+        "Dizer que o pedido precisa ser justificado.",
+        "Trocar os prazos de sigilo (ex.: reservada com 15 anos)."
+      ],
+      "referencias": ["Lei nº 12.527/2011, arts. 8º, 10, 11, 15, 24 e 31"]
+    },
+    {
+      "id": "ima-ap-t07",
+      "titulo": "Ética, integridade e improbidade administrativa",
+      "maisCobrado": true,
+      "resumo": "Ética no serviço público envolve agir com honestidade, imparcialidade e transparência, evitando conflito de interesses (situação em que o interesse privado pode comprometer o interesse público ou influenciar o desempenho da função). Programas de integridade combinam prevenção, detecção e correção de desvios.\n\nA Lei nº 8.429/1992, alterada pela Lei nº 14.230/2021, define três espécies de improbidade: enriquecimento ilícito (art. 9º), lesão ao erário (art. 10) e violação aos princípios da Administração (art. 11, rol taxativo). Desde 2021, só há improbidade com dolo (vontade livre e consciente de alcançar o resultado ilícito); a mera divergência de interpretação da lei não configura improbidade. As sanções incluem perda dos bens acrescidos, ressarcimento, perda da função, suspensão dos direitos políticos (nos arts. 9º e 10), multa e proibição de contratar com o poder público. A ação prescreve em 8 anos contados do fato.",
+      "pontosChave": [
+        "Três espécies: enriquecimento ilícito, lesão ao erário e violação de princípios.",
+        "Exige dolo em todas as espécies (Lei nº 14.230/2021).",
+        "Rol do art. 11 é taxativo.",
+        "Prescrição: 8 anos.",
+        "Suspensão de direitos políticos: até 14 anos (art. 9º) e até 12 anos (art. 10)."
+      ],
+      "pegadinhas": [
+        "Afirmar que ainda existe improbidade culposa por lesão ao erário.",
+        "Dizer que o rol do art. 11 é exemplificativo."
+      ],
+      "referencias": ["Lei nº 8.429/1992 (com a Lei nº 14.230/2021), arts. 1º, 9º a 12 e 23"]
+    },
+    {
+      "id": "ima-ap-t08",
+      "titulo": "IA, automação e transformação digital no setor público",
+      "maisCobrado": false,
+      "resumo": "A transformação digital usa tecnologia para melhorar a prestação de serviços públicos, a produtividade e o apoio à decisão (triagem de processos, atendimento automatizado, análise de imagens de satélite em fiscalização ambiental, por exemplo). Os riscos incluem vieses (dados históricos que reproduzem discriminações), falta de transparência e explicabilidade (modelos “caixa-preta”), alucinações em IA generativa, vazamento de dados e responsabilização difusa.\n\nBoas práticas: supervisão humana significativa, sobretudo em decisões que afetam direitos; motivação das decisões administrativas mesmo quando apoiadas por algoritmos; avaliação de impacto; segurança da informação; e respeito à LGPD, que garante ao titular o direito de pedir a revisão de decisões tomadas unicamente com base em tratamento automatizado (art. 20).",
+      "pontosChave": [
+        "Explicabilidade: capacidade de entender e justificar como o sistema chegou ao resultado.",
+        "Viés algorítmico vem, em geral, dos dados de treinamento ou do desenho do modelo.",
+        "Decisão administrativa apoiada por IA continua exigindo motivação e responsável humano.",
+        "LGPD, art. 20: revisão de decisões automatizadas."
+      ],
+      "pegadinhas": [
+        "Dizer que a IA é neutra por ser matemática.",
+        "Afirmar que decisão automatizada dispensa motivação."
+      ],
+      "referencias": ["Lei nº 13.709/2018, art. 20; Lei nº 14.129/2021 (Governo Digital)"]
+    },
+    {
+      "id": "ima-ap-t09",
+      "titulo": "LGPD no setor público",
+      "maisCobrado": true,
+      "resumo": "A LGPD se aplica ao poder público, que trata dados pessoais para atender à sua finalidade pública, na persecução do interesse público, com o objetivo de executar competências legais ou cumprir atribuições do serviço público (art. 23). Bases legais (art. 7º) incluem consentimento, cumprimento de obrigação legal, execução de políticas públicas pela Administração, estudos por órgão de pesquisa, execução de contrato, exercício de direitos, proteção da vida, tutela da saúde, interesse legítimo e proteção do crédito.\n\nDados sensíveis (art. 5º, II): origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou organização religiosa, filosófica ou política, saúde, vida sexual, dado genético ou biométrico. Princípios (art. 6º): finalidade, adequação, necessidade, livre acesso, qualidade, transparência, segurança, prevenção, não discriminação e responsabilização. A lei não se aplica a tratamentos para fins exclusivamente de segurança pública, defesa nacional, segurança do Estado e investigação penal (art. 4º). A fiscalizadora é a ANPD.",
+      "pontosChave": [
+        "Controlador decide; operador trata em nome do controlador; encarregado é o canal com titulares e ANPD.",
+        "Biometria é dado sensível.",
+        "Necessidade: tratar o mínimo de dados necessário para a finalidade.",
+        "O poder público não depende de consentimento para executar políticas públicas previstas em lei.",
+        "Dado anonimizado não é dado pessoal, salvo se a anonimização puder ser revertida."
+      ],
+      "pegadinhas": [
+        "Dizer que todo tratamento pelo poder público exige consentimento.",
+        "Classificar endereço ou CPF como dado sensível."
+      ],
+      "referencias": ["Lei nº 13.709/2018, arts. 4º a 7º, 11, 20 e 23"]
+    }
+  ]
+}

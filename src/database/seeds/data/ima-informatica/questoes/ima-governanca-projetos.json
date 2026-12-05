@@ -1,0 +1,206 @@
+[
+  {
+    "id": "ima-gov-001",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t01",
+    "enunciado": "Segundo o ITIL 4, as quatro dimensões do gerenciamento de serviços são:",
+    "alternativas": {
+      "A": "estratégia, desenho, transição e operação.",
+      "B": "clientes, usuários, patrocinadores e fornecedores.",
+      "C": "pessoas, processos, produtos e preço.",
+      "D": "planejar, fazer, checar e agir.",
+      "E": "organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: as quatro dimensões devem ser consideradas de forma equilibrada para que os serviços entreguem valor. A corresponde às fases do ciclo de vida do ITIL v3; D é o ciclo PDCA.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-002",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t01",
+    "enunciado": "Assinale a alternativa que apresenta apenas princípios orientadores do ITIL 4.",
+    "alternativas": {
+      "A": "Foco no valor; comece de onde você está; progrida iterativamente com feedback.",
+      "B": "Maximize a burocracia; centralize as decisões; evite automatizar.",
+      "C": "Foco no custo; comece do zero; entregue tudo de uma vez.",
+      "D": "Planejar, construir, executar e monitorar.",
+      "E": "Avaliar, dirigir e monitorar."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: os sete princípios orientadores são foco no valor; comece de onde você está; progrida iterativamente com feedback; colabore e promova visibilidade; pense e trabalhe de forma holística; mantenha a simplicidade e a praticidade; otimize e automatize. E corresponde às atividades da governança (ISO/IEC 38500 e COBIT).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-003",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t02",
+    "enunciado": "Vários usuários relataram que o sistema de protocolo ficou fora do ar três vezes na semana. O Service Desk restabeleceu o serviço em cada ocorrência reiniciando o servidor de aplicação, e uma equipe passou a investigar a causa raiz das falhas recorrentes. Segundo o ITIL, as reinicializações e a investigação da causa estão relacionadas, respectivamente, ao gerenciamento de:",
+    "alternativas": {
+      "A": "mudanças e configuração.",
+      "B": "nível de serviço e disponibilidade.",
+      "C": "problemas e incidentes.",
+      "D": "incidentes e problemas.",
+      "E": "ativos e continuidade."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o gerenciamento de incidentes busca restaurar o serviço o mais rápido possível (a reinicialização é uma solução de contorno). O gerenciamento de problemas investiga e trata a causa de um ou mais incidentes, para evitar que se repitam; quando a causa é identificada, registra-se um erro conhecido.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-004",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t02",
+    "enunciado": "A equipe de sistemas do IMA acordou com a equipe de infraestrutura, também do IMA, o prazo máximo de 2 horas para restaurar o banco de dados em caso de falha, de modo a cumprir o compromisso assumido com as áreas usuárias. Esse acordo interno entre equipes do próprio provedor de serviços é chamado de:",
+    "alternativas": {
+      "A": "SLA (Acordo de Nível de Serviço).",
+      "B": "requisição de mudança.",
+      "C": "contrato de apoio com fornecedor externo.",
+      "D": "catálogo de serviços.",
+      "E": "OLA (Acordo de Nível Operacional)."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o OLA é firmado entre áreas internas do provedor e sustenta o cumprimento do SLA, que é o acordo entre o provedor e seus clientes. Acordos com fornecedores externos são contratos de apoio (underpinning contracts).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-005",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t02",
+    "enunciado": "No ITIL 4, a mudança de baixo risco, bem compreendida e totalmente documentada, que é pré-autorizada e pode ser implementada sem nova avaliação a cada execução (como a criação de uma conta de usuário), é classificada como mudança:",
+    "alternativas": {
+      "A": "emergencial.",
+      "B": "normal.",
+      "C": "padrão.",
+      "D": "maior.",
+      "E": "não planejada."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: mudanças padrão são de baixo risco e pré-autorizadas, geralmente iniciadas como requisições de serviço. Mudanças normais precisam ser programadas, avaliadas e autorizadas conforme o processo. Mudanças emergenciais devem ser implementadas o mais rápido possível (por exemplo, para resolver um incidente grave ou aplicar uma correção de segurança).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-006",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t02",
+    "enunciado": "O repositório que armazena as informações sobre os itens de configuração (servidores, aplicações, licenças, documentos) e os relacionamentos entre eles, apoiando a análise de impacto de mudanças e incidentes, é a:",
+    "alternativas": {
+      "A": "CMDB (Configuration Management Database).",
+      "B": "base de erros conhecidos, exclusivamente.",
+      "C": "Matriz RACI.",
+      "D": "EAP (Estrutura Analítica do Projeto).",
+      "E": "Definição de Pronto."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: a CMDB, mantida pela prática de gerenciamento de configuração de serviço, registra os itens de configuração (ICs) e seus relacionamentos. Com ela, é possível saber, por exemplo, quais serviços serão afetados se um servidor for desligado.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-007",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t03",
+    "enunciado": "Em gestão de projetos, a chamada restrição tripla relaciona:",
+    "alternativas": {
+      "A": "escopo, prazo e custo.",
+      "B": "pessoas, processos e tecnologia.",
+      "C": "iniciação, execução e encerramento.",
+      "D": "confidencialidade, integridade e disponibilidade.",
+      "E": "Product Owner, Scrum Master e Developers."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: a restrição tripla indica que escopo, prazo (tempo) e custo estão interligados – ampliar o escopo, por exemplo, tende a exigir mais prazo ou mais recursos – e a qualidade resulta do equilíbrio entre eles. D é a tríade da segurança da informação; E são as responsabilidades do Scrum.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-008",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t04",
+    "enunciado": "Segundo o Manifesto para Desenvolvimento Ágil de Software, valorizam-se mais:",
+    "alternativas": {
+      "A": "processos e ferramentas do que indivíduos e interações.",
+      "B": "documentação abrangente do que software em funcionamento.",
+      "C": "negociação de contratos do que colaboração com o cliente.",
+      "D": "responder a mudanças do que seguir um plano.",
+      "E": "seguir um plano do que responder a mudanças."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: os quatro valores são indivíduos e interações mais que processos e ferramentas; software em funcionamento mais que documentação abrangente; colaboração com o cliente mais que negociação de contratos; responder a mudanças mais que seguir um plano. O manifesto reconhece valor nos itens à direita, mas valoriza mais os da esquerda.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-009",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t04",
+    "enunciado": "De acordo com o Guia do Scrum (2020), assinale a alternativa correta.",
+    "alternativas": {
+      "A": "O Scrum Master é o gerente do projeto e define as tarefas de cada desenvolvedor.",
+      "B": "O Product Owner é responsável por maximizar o valor do produto e por gerenciar o Product Backlog.",
+      "C": "A Daily Scrum tem duração de até 1 hora e é conduzida pelo Product Owner.",
+      "D": "A Sprint pode durar até três meses, conforme a complexidade do produto.",
+      "E": "O Sprint Backlog é de responsabilidade exclusiva do Scrum Master."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o Product Owner maximiza o valor e gerencia o Product Backlog (incluindo a Meta do Produto). O Scrum Master não é gerente: serve ao time e à organização, promovendo a eficácia do Scrum. A Daily Scrum dura 15 minutos e é para os Developers; a Sprint tem no máximo um mês; o Sprint Backlog pertence aos Developers.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-010",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t04",
+    "enunciado": "Em um quadro Kanban, a métrica que mede o tempo decorrido desde que um item é solicitado pelo cliente até sua entrega, e a que mede o tempo desde o início efetivo do trabalho no item até sua entrega, são, respectivamente:",
+    "alternativas": {
+      "A": "cycle time e lead time.",
+      "B": "lead time e throughput.",
+      "C": "throughput e WIP.",
+      "D": "velocity e burndown.",
+      "E": "lead time e cycle time."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: lead time vai do pedido à entrega (é o tempo percebido pelo cliente); cycle time vai do início do trabalho à entrega. Throughput é a quantidade de itens entregues por período; WIP é o trabalho em progresso, que o Kanban limita por coluna para melhorar o fluxo.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-gov-011",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t05",
+    "enunciado": "Um fiscal experiente do IMA registrou em um manual, com fotos e passo a passo, a forma como identifica irregularidades em vistorias – conhecimento que antes só existia na sua prática. No modelo SECI de Nonaka e Takeuchi, essa conversão de conhecimento é chamada de:",
+    "alternativas": {
+      "A": "socialização.",
+      "B": "internalização.",
+      "C": "combinação.",
+      "D": "externalização.",
+      "E": "indexação."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: externalização é a conversão do conhecimento tácito (pessoal, da experiência) em explícito (registrado). Socialização: tácito → tácito (convivência, observação); combinação: explícito → explícito (reunir e sistematizar documentos); internalização: explícito → tácito (aprender fazendo a partir do material).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-gov-012",
+    "materia": "ima-governanca-projetos",
+    "topico": "ima-gov-t05",
+    "enunciado": "Sobre gestão do conhecimento, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "Conhecimento tácito é aquele formalmente registrado em manuais e bases de dados.",
+      "B": "Dados são informações já interpretadas e aplicadas à tomada de decisão.",
+      "C": "Comunidades de prática são grupos de pessoas que compartilham um interesse ou área de atuação e aprendem juntas por meio da interação contínua.",
+      "D": "Taxonomia e ontologia são sinônimos de backup de documentos.",
+      "E": "Metadados são cópias de segurança dos dados originais."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: comunidades de prática favorecem o compartilhamento de conhecimento tácito. A descreve o conhecimento explícito; B inverte a hierarquia (dados são fatos brutos, sem contexto); taxonomias organizam termos em hierarquia, e ontologias descrevem conceitos e relações de forma estruturada; metadados são dados que descrevem outros dados (autor, data, assunto).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "id": "ima-banco-de-dados",
+  "nome": "Banco de Dados",
+  "area": "ima-especificos",
+  "questoesNaProva": 5,
+  "conteudoEdital": "Banco de dados: modelagem conceitual, lógica e física, modelo entidade-relacionamento e normalização (1FN a 3FN); PostgreSQL e MySQL; SQL (DDL, DML, DCL), consultas, junções, subconsultas, agregações, views, triggers e stored procedures; índices, planos de execução, transações ACID e concorrência; bancos NoSQL, Redis e MongoDB.",
+  "visaoGeral": "Estimativa de 5 questões. Os temas de sempre são normalização (1FN, 2FN e 3FN), classificação dos comandos SQL, leitura de consultas com JOIN, GROUP BY/HAVING e subconsultas, propriedades ACID e anomalias de concorrência. O edital também cita índices e planos de execução (EXPLAIN), views, triggers e procedures, e NoSQL (Redis chave-valor, MongoDB documentos). Treine lendo consultas e prevendo o resultado.",
+  "dicas": [
+    "1FN: valores atômicos; 2FN: sem dependência parcial da chave composta; 3FN: sem dependência transitiva (atributo não chave dependendo de outro não chave).",
+    "DDL: CREATE, ALTER, DROP, TRUNCATE. DML: SELECT, INSERT, UPDATE, DELETE. DCL: GRANT, REVOKE. TCL: COMMIT, ROLLBACK.",
+    "WHERE filtra linhas antes de agrupar; HAVING filtra grupos depois da agregação.",
+    "LEFT JOIN traz todas as linhas da tabela da esquerda, com NULL onde não houver correspondência.",
+    "ACID: atomicidade (tudo ou nada), consistência, isolamento e durabilidade."
+  ],
+  "fontesEstudo": [
+    { "titulo": "Documentação do PostgreSQL", "url": "https://www.postgresql.org/docs/current/" },
+    { "titulo": "Documentação do MySQL", "url": "https://dev.mysql.com/doc/" },
+    { "titulo": "Documentação do MongoDB", "url": "https://www.mongodb.com/docs/manual/" },
+    { "titulo": "Documentação do Redis", "url": "https://redis.io/docs/latest/" }
+  ],
+  "topicos": [
+    {
+      "id": "ima-bd-t01",
+      "titulo": "Modelagem de dados e normalização",
+      "maisCobrado": true,
+      "resumo": "A modelagem tem três níveis: conceitual (entidades, atributos e relacionamentos, independente de SGBD, geralmente em diagrama entidade-relacionamento), lógica (tabelas, colunas, chaves primárias e estrangeiras, segundo o modelo relacional) e física (tipos de dados, índices, particionamento e parâmetros do SGBD escolhido). Cardinalidades: 1:1, 1:N e N:N; um relacionamento N:N vira uma tabela associativa com as chaves das duas entidades.\n\nNormalização reduz redundância e anomalias de inserção, atualização e exclusão. 1FN: todos os atributos são atômicos (sem grupos repetitivos ou atributos multivalorados). 2FN: está na 1FN e nenhum atributo não chave depende de apenas parte de uma chave primária composta. 3FN: está na 2FN e não há dependência transitiva (um atributo não chave dependendo de outro atributo não chave). A FNBC (Boyce-Codd) exige que todo determinante seja chave candidata.",
+      "pontosChave": [
+        "Conceitual: ER; lógico: tabelas e chaves; físico: SGBD, tipos e índices.",
+        "N:N vira tabela associativa.",
+        "2FN só é problema com chave composta (dependência parcial).",
+        "3FN elimina dependência transitiva.",
+        "Desnormalização pode ser usada de propósito para desempenho (ex.: data warehouse)."
+      ],
+      "pegadinhas": [
+        "Dizer que uma tabela com chave primária simples pode violar a 2FN.",
+        "Confundir dependência parcial (2FN) com transitiva (3FN)."
+      ],
+      "referencias": ["Elmasri e Navathe – Sistemas de Banco de Dados", "Heuser – Projeto de Banco de Dados"]
+    },
+    {
+      "id": "ima-bd-t02",
+      "titulo": "SQL: comandos, junções, agregações e subconsultas",
+      "maisCobrado": true,
+      "resumo": "Categorias: DDL (definição – CREATE, ALTER, DROP, TRUNCATE), DML (manipulação – SELECT, INSERT, UPDATE, DELETE; alguns autores separam o SELECT como DQL), DCL (controle – GRANT, REVOKE) e TCL (transação – COMMIT, ROLLBACK, SAVEPOINT).\n\nJunções: INNER JOIN traz só as linhas com correspondência nas duas tabelas; LEFT JOIN traz todas da esquerda (com NULL nas colunas da direita sem par); RIGHT JOIN, o inverso; FULL OUTER JOIN, todas de ambas; CROSS JOIN, o produto cartesiano. Agregações (COUNT, SUM, AVG, MIN, MAX) com GROUP BY; HAVING filtra grupos e pode usar funções de agregação, o que WHERE não pode. Ordem lógica de execução: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT. Subconsultas podem aparecer no WHERE (com IN, EXISTS, comparações), no FROM (tabela derivada) e no SELECT; a correlacionada referencia a consulta externa. COUNT(*) conta linhas; COUNT(coluna) ignora NULL.",
+      "pontosChave": [
+        "GRANT e REVOKE: DCL. TRUNCATE: DDL.",
+        "LEFT JOIN preserva a tabela da esquerda.",
+        "HAVING filtra grupos; WHERE, linhas.",
+        "COUNT(coluna) ignora NULL; COUNT(*) não.",
+        "Comparar com NULL usa IS NULL, nunca = NULL."
+      ],
+      "pegadinhas": [
+        "Usar função de agregação no WHERE.",
+        "Classificar TRUNCATE como DML.",
+        "Esperar que INNER JOIN traga linhas sem correspondência."
+      ],
+      "referencias": ["Documentação do PostgreSQL – SQL Commands"]
+    },
+    {
+      "id": "ima-bd-t03",
+      "titulo": "Views, triggers, procedures, índices e planos de execução",
+      "maisCobrado": false,
+      "resumo": "View é uma consulta armazenada que funciona como tabela virtual (não guarda dados); simplifica consultas e restringe acesso a colunas. A view materializada (PostgreSQL) guarda o resultado fisicamente e precisa ser atualizada (REFRESH MATERIALIZED VIEW). Trigger (gatilho) é executado automaticamente em resposta a eventos (INSERT, UPDATE, DELETE), antes (BEFORE) ou depois (AFTER), por linha ou por comando – útil para auditoria e regras de integridade. Stored procedure é um bloco de código armazenado no banco e chamado explicitamente (CALL); funções retornam valor e podem ser usadas em consultas.\n\nÍndices aceleram buscas ao custo de espaço e de escritas mais lentas. O tipo padrão é a B-tree (igualdade e intervalo); há também hash, GIN (texto completo, JSONB, arrays) e GiST (dados geoespaciais, no PostGIS). O plano de execução mostra como o otimizador vai executar a consulta (varredura sequencial ou por índice, tipo de junção, custos); no PostgreSQL e no MySQL, obtém-se com EXPLAIN, e EXPLAIN ANALYZE executa a consulta e mostra os tempos reais.",
+      "pontosChave": [
+        "View: tabela virtual; materializada: guarda dados e precisa de REFRESH.",
+        "Trigger dispara sozinho; procedure é chamada.",
+        "B-tree: índice padrão, serve para igualdade e intervalos.",
+        "Índice acelera leitura e encarece escrita.",
+        "EXPLAIN mostra o plano; EXPLAIN ANALYZE executa e mede."
+      ],
+      "pegadinhas": [
+        "Dizer que uma view comum armazena os dados fisicamente.",
+        "Achar que mais índices sempre melhoram o desempenho."
+      ],
+      "referencias": ["Documentação do PostgreSQL – Indexes, Triggers e EXPLAIN"]
+    },
+    {
+      "id": "ima-bd-t04",
+      "titulo": "Transações ACID e concorrência",
+      "maisCobrado": true,
+      "resumo": "Transação é uma unidade lógica de trabalho. Propriedades ACID: atomicidade (todas as operações são concluídas ou nenhuma é – tudo ou nada, com ROLLBACK em caso de falha), consistência (a transação leva o banco de um estado válido a outro, respeitando as restrições), isolamento (transações concorrentes não interferem indevidamente umas nas outras) e durabilidade (após o COMMIT, as alterações persistem mesmo com falhas, graças ao log de transações, como o WAL do PostgreSQL).\n\nAnomalias de concorrência: leitura suja (ler dado ainda não confirmado por outra transação), leitura não repetível (reler uma linha e encontrá-la alterada) e leitura fantasma (refazer uma consulta e encontrar novas linhas). Níveis de isolamento do padrão SQL: READ UNCOMMITTED (permite todas), READ COMMITTED (evita leitura suja; é o padrão do PostgreSQL), REPEATABLE READ (evita também a não repetível; é o padrão do InnoDB, no MySQL) e SERIALIZABLE (evita todas). Controle de concorrência usa bloqueios (locks, com risco de deadlock) ou MVCC (múltiplas versões, usado por PostgreSQL e InnoDB, em que leitores não bloqueiam escritores).",
+      "pontosChave": [
+        "Atomicidade: tudo ou nada.",
+        "Durabilidade: depois do COMMIT, os dados persistem (log/WAL).",
+        "READ COMMITTED evita leitura suja.",
+        "SERIALIZABLE evita leitura suja, não repetível e fantasma.",
+        "MVCC: leitores não bloqueiam escritores."
+      ],
+      "pegadinhas": [
+        "Confundir atomicidade com isolamento.",
+        "Dizer que READ COMMITTED evita leitura fantasma."
+      ],
+      "referencias": ["Documentação do PostgreSQL – Transaction Isolation"]
+    },
+    {
+      "id": "ima-bd-t05",
+      "titulo": "PostgreSQL, MySQL e bancos NoSQL",
+      "maisCobrado": false,
+      "resumo": "PostgreSQL é um SGBD objeto-relacional de código aberto, conhecido pela aderência ao padrão SQL, MVCC, tipos avançados (JSONB, arrays, intervalos), extensões (como PostGIS, para dados geoespaciais – muito útil em órgãos ambientais) e recursos como CTEs, funções de janela e views materializadas. MySQL é um SGBD relacional de código aberto muito usado em aplicações web; o mecanismo de armazenamento padrão, InnoDB, oferece transações ACID e chaves estrangeiras.\n\nNoSQL agrupa bancos não relacionais, voltados à escala horizontal e a esquemas flexíveis: chave-valor (Redis – em memória, muito rápido, usado como cache, filas e sessões, com estruturas como strings, listas, hashes e conjuntos ordenados, e TTL para expirar chaves); documentos (MongoDB – armazena documentos BSON, semelhantes a JSON, em coleções, sem esquema fixo, com escalabilidade por sharding e alta disponibilidade por replica sets); colunares (Cassandra); e grafos (Neo4j). O teorema CAP afirma que, diante de uma partição de rede, um sistema distribuído precisa escolher entre consistência e disponibilidade.",
+      "pontosChave": [
+        "PostgreSQL: objeto-relacional, JSONB, PostGIS, MVCC.",
+        "MySQL/InnoDB: transações ACID e chaves estrangeiras.",
+        "Redis: chave-valor em memória, cache, TTL.",
+        "MongoDB: documentos BSON em coleções; sharding e replica sets.",
+        "CAP: consistência, disponibilidade e tolerância a partição."
+      ],
+      "pegadinhas": [
+        "Classificar o MongoDB como chave-valor ou o Redis como orientado a documentos.",
+        "Dizer que NoSQL nunca oferece transações."
+      ],
+      "referencias": ["Documentação do PostgreSQL, MySQL, Redis e MongoDB"]
+    }
+  ]
+}

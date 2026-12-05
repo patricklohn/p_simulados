@@ -1,0 +1,67 @@
+{
+  "aviso": "O cronograma é uma previsão (Anexo I do Edital nº 001/2026) e pode ser alterado pela FURB ou pelo IMA. Confira sempre em concursos.furb.br e ima.sc.gov.br/concurso-publico.",
+  "grupos": [
+    {
+      "id": "ima-edital",
+      "titulo": "Edital",
+      "eventos": [
+        { "id": "ima-edital-01", "titulo": "Publicação do edital", "inicio": "2026-11-04", "destaque": false },
+        { "id": "ima-edital-02", "titulo": "Período de impugnação do edital", "inicio": "2026-11-05", "fim": "2026-11-06", "destaque": false },
+        { "id": "ima-edital-03", "titulo": "Resposta às impugnações do edital", "inicio": "2026-11-12", "destaque": false }
+      ]
+    },
+    {
+      "id": "ima-isencao",
+      "titulo": "Isenção da taxa",
+      "eventos": [
+        { "id": "ima-isencao-01", "titulo": "Pedido de isenção da taxa de inscrição", "inicio": "2026-11-13", "fim": "2026-11-19", "destaque": false },
+        { "id": "ima-isencao-02", "titulo": "Resultado dos pedidos de isenção", "inicio": "2026-11-30", "destaque": false },
+        { "id": "ima-isencao-03", "titulo": "Recursos contra o indeferimento da isenção", "inicio": "2026-12-01", "fim": "2026-12-02", "destaque": false },
+        { "id": "ima-isencao-04", "titulo": "Respostas aos recursos da isenção", "inicio": "2026-12-08", "destaque": false }
+      ]
+    },
+    {
+      "id": "ima-inscricao",
+      "titulo": "Inscrição",
+      "eventos": [
+        { "id": "ima-inscricao-01", "titulo": "Inscrições (e pedidos de vaga PcD e de condição especial)", "inicio": "2026-11-13", "fim": "2026-12-14", "destaque": true },
+        { "id": "ima-inscricao-02", "titulo": "Último dia para pagar a taxa (R$ 160,00)", "inicio": "2026-12-15", "destaque": true },
+        { "id": "ima-inscricao-03", "titulo": "Inscrições deferidas e resultados de PcD e condições especiais", "inicio": "2027-01-20", "destaque": false },
+        { "id": "ima-inscricao-04", "titulo": "Recursos contra inscrições, PcD e condições especiais indeferidas", "inicio": "2027-01-21", "fim": "2027-01-22", "destaque": false },
+        { "id": "ima-inscricao-05", "titulo": "Respostas aos recursos das inscrições", "inicio": "2027-02-02", "destaque": false },
+        { "id": "ima-inscricao-06", "titulo": "Homologação das inscrições", "inicio": "2027-02-03", "destaque": false }
+      ]
+    },
+    {
+      "id": "ima-prova-objetiva",
+      "titulo": "Prova objetiva",
+      "eventos": [
+        { "id": "ima-prova-01", "titulo": "Locais e salas da prova", "inicio": "2027-02-04", "destaque": true },
+        { "id": "ima-prova-02", "titulo": "Prova objetiva (portões das 13h15 às 14h; prova das 14h15 às 18h15)", "inicio": "2027-02-14", "destaque": true },
+        { "id": "ima-prova-03", "titulo": "Gabarito preliminar e cadernos de questões", "inicio": "2027-02-15", "destaque": false },
+        { "id": "ima-prova-04", "titulo": "Recursos contra o gabarito preliminar", "inicio": "2027-02-16", "fim": "2027-02-17", "destaque": false },
+        { "id": "ima-prova-05", "titulo": "Gabarito oficial e resultado da prova objetiva", "inicio": "2027-03-01", "destaque": true }
+      ]
+    },
+    {
+      "id": "ima-titulos",
+      "titulo": "Prova de títulos",
+      "eventos": [
+        { "id": "ima-titulos-01", "titulo": "Envio dos títulos (Área do Candidato)", "inicio": "2027-02-18", "fim": "2027-02-24", "destaque": true },
+        { "id": "ima-titulos-02", "titulo": "Resultado preliminar da prova de títulos", "inicio": "2027-03-10", "destaque": false },
+        { "id": "ima-titulos-03", "titulo": "Recursos contra o resultado dos títulos", "inicio": "2027-03-11", "fim": "2027-03-12", "destaque": false },
+        { "id": "ima-titulos-04", "titulo": "Resultado definitivo da prova de títulos", "inicio": "2027-03-17", "destaque": false }
+      ]
+    },
+    {
+      "id": "ima-resultado",
+      "titulo": "Resultado final",
+      "eventos": [
+        { "id": "ima-resultado-01", "titulo": "Resultado preliminar do concurso", "inicio": "2027-03-18", "destaque": false },
+        { "id": "ima-resultado-02", "titulo": "Recursos contra o resultado preliminar", "inicio": "2027-03-19", "fim": "2027-03-20", "destaque": false },
+        { "id": "ima-resultado-03", "titulo": "Respostas aos recursos do resultado preliminar", "inicio": "2027-03-25", "destaque": false },
+        { "id": "ima-resultado-04", "titulo": "Resultado final do concurso", "inicio": "2027-03-26", "destaque": true }
+      ]
+    }
+  ]
+}

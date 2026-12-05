@@ -1,0 +1,240 @@
+[
+  {
+    "id": "ima-bd-001",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t01",
+    "enunciado": "Considere a tabela VISTORIA(cod_processo, cod_fiscal, data_vistoria, nome_fiscal), cuja chave primária é composta por (cod_processo, cod_fiscal). O atributo nome_fiscal depende apenas de cod_fiscal. Essa situação viola a:",
+    "alternativas": {
+      "A": "primeira forma normal, por haver atributo multivalorado.",
+      "B": "integridade referencial, por não haver chave estrangeira.",
+      "C": "terceira forma normal, por haver dependência transitiva entre chaves.",
+      "D": "forma normal de Boyce-Codd, apenas, estando a tabela na 3FN.",
+      "E": "segunda forma normal, por haver dependência parcial da chave primária."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: há dependência parcial quando um atributo não chave depende de apenas parte da chave primária composta – aqui, nome_fiscal depende só de cod_fiscal. Para chegar à 2FN, cria-se uma tabela FISCAL(cod_fiscal, nome_fiscal). A 3FN trata de dependência transitiva entre atributos não chave.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-bd-002",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t01",
+    "enunciado": "A tabela EMPREENDIMENTO(cod_empreendimento, nome, cod_municipio, nome_municipio) tem chave primária simples cod_empreendimento. Como nome_municipio depende de cod_municipio, que não é chave, a tabela viola a:",
+    "alternativas": {
+      "A": "primeira forma normal.",
+      "B": "segunda forma normal.",
+      "C": "primeira e a segunda formas normais.",
+      "D": "integridade de entidade.",
+      "E": "terceira forma normal."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: há dependência transitiva (cod_empreendimento → cod_municipio → nome_municipio), pois um atributo não chave depende de outro atributo não chave. A tabela está na 2FN (com chave simples não há dependência parcial), mas não na 3FN. A solução é separar MUNICIPIO(cod_municipio, nome_municipio).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-bd-003",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t01",
+    "enunciado": "No modelo entidade-relacionamento de um sistema, um analista pode atuar em vários processos, e cada processo pode ter vários analistas. Ao passar para o modelo lógico relacional, esse relacionamento é normalmente implementado:",
+    "alternativas": {
+      "A": "com uma chave estrangeira de analista na tabela de processos.",
+      "B": "com uma chave estrangeira de processo na tabela de analistas.",
+      "C": "com um atributo multivalorado na tabela de analistas, listando os processos.",
+      "D": "com uma tabela associativa contendo as chaves estrangeiras de analista e de processo.",
+      "E": "unindo as duas tabelas em uma só."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: relacionamentos N:N são implementados por uma tabela associativa (ex.: ANALISTA_PROCESSO), cuja chave costuma ser composta pelas chaves estrangeiras das duas entidades; ela também pode guardar atributos do relacionamento, como a data de designação. C violaria a 1FN.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-bd-004",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t02",
+    "enunciado": "Os comandos SQL GRANT e REVOKE pertencem à categoria:",
+    "alternativas": {
+      "A": "DDL (Data Definition Language).",
+      "B": "DML (Data Manipulation Language).",
+      "C": "TCL (Transaction Control Language).",
+      "D": "DCL (Data Control Language).",
+      "E": "DQL (Data Query Language)."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: GRANT concede e REVOKE retira privilégios, controlando o acesso aos dados (DCL). DDL: CREATE, ALTER, DROP, TRUNCATE. DML: INSERT, UPDATE, DELETE (e SELECT, que alguns autores chamam de DQL). TCL: COMMIT, ROLLBACK, SAVEPOINT.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-bd-005",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t02",
+    "enunciado": "Considere as tabelas MUNICIPIO(id, nome) e LICENCA(id, municipio_id, tipo). A consulta “SELECT m.nome, l.id FROM municipio m LEFT JOIN licenca l ON l.municipio_id = m.id;” retorna:",
+    "alternativas": {
+      "A": "apenas os municípios que possuem pelo menos uma licença.",
+      "B": "todas as licenças, inclusive as sem município, e apenas os municípios com licença.",
+      "C": "todos os municípios, inclusive os que não possuem licença, que aparecem com NULL na coluna l.id.",
+      "D": "o produto cartesiano entre municípios e licenças.",
+      "E": "apenas as licenças sem município associado."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: o LEFT JOIN preserva todas as linhas da tabela à esquerda (municipio). Quando não há licença correspondente, as colunas da tabela da direita vêm como NULL. A descreve o INNER JOIN; D, o CROSS JOIN; B, um RIGHT JOIN.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-bd-006",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t02",
+    "enunciado": "Considere a consulta: “SELECT regional, COUNT(*) FROM licenca WHERE ano = 2026 GROUP BY regional HAVING COUNT(*) > 10;”. É correto afirmar que ela:",
+    "alternativas": {
+      "A": "filtra pelo HAVING as licenças de 2026 antes de agrupá-las.",
+      "B": "retorna, para cada regional com mais de 10 licenças emitidas em 2026, a quantidade de licenças.",
+      "C": "retorna todas as regionais, inclusive as com até 10 licenças, ordenadas pela quantidade.",
+      "D": "está incorreta, pois funções de agregação não podem ser usadas no HAVING.",
+      "E": "retorna apenas a regional com o maior número de licenças."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o WHERE filtra as linhas (ano = 2026) antes do agrupamento; o GROUP BY agrupa por regional; o HAVING filtra os grupos depois da agregação, mantendo os que têm mais de 10 licenças. Funções de agregação podem ser usadas no HAVING, mas não no WHERE. Não há ORDER BY na consulta.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-bd-007",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t02",
+    "enunciado": "A consulta “SELECT nome FROM servidor WHERE salario > (SELECT AVG(salario) FROM servidor);” retorna:",
+    "alternativas": {
+      "A": "o nome do servidor com o maior salário.",
+      "B": "os nomes de todos os servidores, ordenados pelo salário.",
+      "C": "os nomes dos servidores cujo salário é superior à média salarial de todos os servidores.",
+      "D": "um erro, pois não é permitido usar subconsulta na cláusula WHERE.",
+      "E": "a média salarial dos servidores."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: a subconsulta escalar calcula a média dos salários, e a consulta externa seleciona os servidores com salário acima dela. Subconsultas são permitidas no WHERE, no FROM (tabela derivada) e no SELECT.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-bd-008",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t03",
+    "enunciado": "Sobre views em bancos de dados relacionais, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "Uma view comum armazena fisicamente uma cópia dos dados das tabelas de origem.",
+      "B": "Views substituem a necessidade de índices.",
+      "C": "Uma view é uma consulta armazenada que se comporta como uma tabela virtual, podendo simplificar consultas e restringir o acesso a colunas e linhas.",
+      "D": "Views não podem conter junções entre tabelas.",
+      "E": "No PostgreSQL, uma view materializada é atualizada automaticamente a cada alteração nas tabelas base."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: a view comum não guarda dados; sua consulta é executada quando ela é usada. Ela é útil para encapsular junções complexas e conceder acesso apenas a parte dos dados. A view materializada guarda o resultado e, no PostgreSQL, precisa ser atualizada com REFRESH MATERIALIZED VIEW.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-bd-009",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t03",
+    "enunciado": "Para registrar automaticamente, em uma tabela de auditoria, toda alteração feita no status de uma licença ambiental, independentemente da aplicação que fizer a alteração, o recurso de banco de dados mais adequado é:",
+    "alternativas": {
+      "A": "uma view.",
+      "B": "um trigger (gatilho) associado ao evento UPDATE da tabela.",
+      "C": "um comando GRANT.",
+      "D": "um índice B-tree.",
+      "E": "uma chave primária composta."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o trigger é executado automaticamente pelo SGBD quando ocorre o evento (INSERT, UPDATE ou DELETE), antes ou depois dele, o que garante a auditoria mesmo quando a alteração vem de aplicações diferentes. Uma stored procedure, ao contrário, precisa ser chamada explicitamente.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-bd-010",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t03",
+    "enunciado": "Uma consulta no PostgreSQL está lenta. Para verificar se o otimizador está usando um índice ou fazendo uma varredura sequencial na tabela, executando a consulta e exibindo os tempos reais de cada etapa, o analista deve usar:",
+    "alternativas": {
+      "A": "VACUUM FULL",
+      "B": "EXPLAIN ANALYZE",
+      "C": "SHOW TABLES",
+      "D": "GRANT SELECT",
+      "E": "ROLLBACK"
+    },
+    "correta": "B",
+    "comentario": "Correta a B: EXPLAIN mostra o plano de execução estimado (Seq Scan, Index Scan, tipo de junção e custos); EXPLAIN ANALYZE executa de fato a consulta e acrescenta tempos e quantidades reais de linhas. VACUUM recupera espaço e atualiza informações de visibilidade; SHOW TABLES é comando do MySQL.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-bd-011",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t04",
+    "enunciado": "Em uma transferência de valores entre duas contas, o débito foi registrado, mas o sistema caiu antes do crédito. Ao reiniciar, o SGBD desfez o débito, para que nenhuma das operações ficasse registrada. A propriedade ACID garantida nesse caso é a:",
+    "alternativas": {
+      "A": "atomicidade.",
+      "B": "consistência.",
+      "C": "isolamento.",
+      "D": "durabilidade.",
+      "E": "disponibilidade."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: a atomicidade garante que a transação seja executada por inteiro ou não tenha efeito algum (tudo ou nada). Consistência é manter o banco em estado válido; isolamento é a não interferência entre transações concorrentes; durabilidade é a persistência após o COMMIT. Disponibilidade não faz parte do ACID.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-bd-012",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t04",
+    "enunciado": "Uma transação lê dados alterados por outra transação que ainda não foi confirmada (COMMIT) e que depois é desfeita. Essa anomalia de concorrência e o nível de isolamento mínimo, do padrão SQL, que a impede são, respectivamente:",
+    "alternativas": {
+      "A": "leitura fantasma e READ UNCOMMITTED.",
+      "B": "deadlock e REPEATABLE READ.",
+      "C": "leitura não repetível e READ UNCOMMITTED.",
+      "D": "leitura suja e SERIALIZABLE, apenas.",
+      "E": "leitura suja (dirty read) e READ COMMITTED."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: ler dados não confirmados é leitura suja, evitada a partir do nível READ COMMITTED (padrão do PostgreSQL). REPEATABLE READ evita também a leitura não repetível, e SERIALIZABLE evita ainda a leitura fantasma. READ UNCOMMITTED permite todas.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-bd-013",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t05",
+    "enunciado": "Sobre bancos de dados NoSQL, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "O Redis é um banco orientado a documentos, que armazena dados em disco no formato BSON.",
+      "B": "O Redis não permite definir tempo de expiração para as chaves.",
+      "C": "O MongoDB é um banco de grafos, usado principalmente para redes sociais.",
+      "D": "O MongoDB é um banco orientado a documentos, que armazena documentos semelhantes a JSON (BSON) em coleções, sem esquema rígido.",
+      "E": "Bancos NoSQL exigem que todas as tabelas sigam a terceira forma normal."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o MongoDB armazena documentos BSON em coleções, com esquema flexível, escalabilidade por sharding e alta disponibilidade por replica sets. O Redis é um banco chave-valor em memória, muito usado como cache, filas e sessões, e permite TTL (expiração) nas chaves. Bancos de grafos são, por exemplo, o Neo4j.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-bd-014",
+    "materia": "ima-banco-de-dados",
+    "topico": "ima-bd-t05",
+    "enunciado": "Um órgão ambiental precisa armazenar polígonos de áreas de preservação e consultar quais empreendimentos estão dentro dessas áreas. No PostgreSQL, o recurso mais adequado para isso é:",
+    "alternativas": {
+      "A": "a extensão PostGIS, com tipos geométricos e índices espaciais (GiST).",
+      "B": "o comando TRUNCATE.",
+      "C": "o nível de isolamento READ UNCOMMITTED.",
+      "D": "a cláusula HAVING.",
+      "E": "o mecanismo de armazenamento InnoDB."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: o PostGIS acrescenta ao PostgreSQL tipos geométricos e geográficos, funções espaciais (como ST_Contains e ST_Intersects) e índices GiST, sendo muito usado em sistemas de informação geográfica de órgãos ambientais. InnoDB é o mecanismo de armazenamento do MySQL.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  }
+]

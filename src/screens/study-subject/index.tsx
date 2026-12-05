@@ -81,7 +81,7 @@ export function StudySubjectPage() {
           </Tips>
         )}
         <details>
-          <summary>Conteúdo do edital (Anexo II)</summary>
+          <summary>Conteúdo do edital</summary>
           <EditalText>{subject.conteudoEdital}</EditalText>
         </details>
       </Section>

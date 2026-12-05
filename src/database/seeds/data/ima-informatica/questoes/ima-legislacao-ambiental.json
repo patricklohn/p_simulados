@@ -1,0 +1,240 @@
+[
+  {
+    "id": "ima-la-001",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t01",
+    "enunciado": "De acordo com o art. 225 da Constituição Federal, o meio ambiente ecologicamente equilibrado é:",
+    "alternativas": {
+      "A": "bem dominical do Estado, cabendo exclusivamente ao Poder Público o dever de preservá-lo.",
+      "B": "bem privado de interesse público, protegido apenas quando houver dano comprovado.",
+      "C": "bem de uso especial da União, administrado pelo IBAMA.",
+      "D": "direito individual disponível, que pode ser objeto de renúncia pelo titular.",
+      "E": "bem de uso comum do povo, impondo-se ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: é a literalidade do caput do art. 225 – “Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à sadia qualidade de vida, impondo-se ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações.”",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-002",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t01",
+    "enunciado": "Segundo o §4º do art. 225 da Constituição Federal, são patrimônio nacional, EXCETO:",
+    "alternativas": {
+      "A": "a Floresta Amazônica brasileira.",
+      "B": "a Mata Atlântica.",
+      "C": "a Serra do Mar.",
+      "D": "o Cerrado.",
+      "E": "a Zona Costeira."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: o §4º lista como patrimônio nacional a Floresta Amazônica brasileira, a Mata Atlântica, a Serra do Mar, o Pantanal Mato-Grossense e a Zona Costeira. O Cerrado e a Caatinga não constam do dispositivo.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-003",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t01",
+    "enunciado": "Para a instalação de obra ou atividade potencialmente causadora de significativa degradação do meio ambiente, a Constituição Federal determina que o Poder Público exija, na forma da lei:",
+    "alternativas": {
+      "A": "estudo prévio de impacto ambiental, a que se dará publicidade.",
+      "B": "estudo de impacto ambiental posterior à instalação, mantido em sigilo para proteger o segredo industrial.",
+      "C": "apenas o pagamento de compensação ambiental, dispensado qualquer estudo.",
+      "D": "autorização do Congresso Nacional em todos os casos.",
+      "E": "estudo de impacto de vizinhança, aprovado pela Câmara Municipal."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: art. 225, §1º, IV – exigir, na forma da lei, para instalação de obra ou atividade potencialmente causadora de significativa degradação do meio ambiente, estudo prévio de impacto ambiental, a que se dará publicidade. O EIA é prévio e público.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-004",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t01",
+    "enunciado": "Conforme o §3º do art. 225 da Constituição Federal, as condutas e atividades consideradas lesivas ao meio ambiente sujeitarão os infratores:",
+    "alternativas": {
+      "A": "pessoas físicas, apenas, a sanções penais, ficando as pessoas jurídicas sujeitas somente a sanções civis.",
+      "B": "pessoas jurídicas de direito privado, apenas, a sanções administrativas.",
+      "C": "a sanções administrativas, que substituem a obrigação de reparar os danos.",
+      "D": "a sanções penais apenas quando não houver reparação voluntária do dano.",
+      "E": "pessoas físicas ou jurídicas, a sanções penais e administrativas, independentemente da obrigação de reparar os danos causados."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: o §3º consagra a tríplice responsabilidade (penal, administrativa e civil), que é independente: as sanções não afastam a obrigação de reparar. A pessoa jurídica também responde penalmente (regulamentado pela Lei nº 9.605/1998).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-005",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t02",
+    "enunciado": "Nos termos da Lei Complementar nº 140/2011, a ação do ente da Federação que se substitui ao ente federativo originariamente detentor das atribuições, nas hipóteses definidas na lei, denomina-se atuação:",
+    "alternativas": {
+      "A": "subsidiária.",
+      "B": "complementar.",
+      "C": "concorrente.",
+      "D": "delegada.",
+      "E": "supletiva."
+    },
+    "correta": "E",
+    "comentario": "Correta a E: art. 2º, II, da LC nº 140/2011. A atuação subsidiária (art. 2º, III) é a ação do ente que visa auxiliar no desempenho das atribuições do ente originariamente detentor, quando solicitado. Macete: supletiva substitui; subsidiária ajuda.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-006",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t02",
+    "enunciado": "Sobre o licenciamento ambiental na Lei Complementar nº 140/2011, assinale a alternativa correta.",
+    "alternativas": {
+      "A": "Os empreendimentos devem ser licenciados simultaneamente pela União, pelo Estado e pelo Município.",
+      "B": "Os empreendimentos são licenciados ou autorizados por um único ente federativo, podendo os demais entes interessados manifestar-se de maneira não vinculante.",
+      "C": "A manifestação dos demais entes federativos no licenciamento é vinculante para o órgão licenciador.",
+      "D": "O decurso do prazo de licenciamento sem decisão implica a emissão tácita da licença.",
+      "E": "Os Municípios não podem promover licenciamento ambiental em nenhuma hipótese."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: art. 13 da LC nº 140/2011. D: o decurso dos prazos sem emissão da licença não implica emissão tácita nem autoriza a atividade, mas instaura a competência supletiva (art. 14, §3º). E: o Município licencia atividades de impacto ambiental local, conforme tipologia definida pelos Conselhos Estaduais de Meio Ambiente (art. 9º, XIV).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-007",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t02",
+    "enunciado": "Um empreendimento licenciado pelo órgão ambiental estadual foi autuado, pela mesma infração, tanto pelo órgão estadual quanto pelo órgão municipal. De acordo com a Lei Complementar nº 140/2011:",
+    "alternativas": {
+      "A": "prevalece o auto de infração lavrado primeiro, independentemente do órgão.",
+      "B": "prevalece o auto de infração do Município, por ser o ente mais próximo do local do dano.",
+      "C": "ambos os autos prevalecem, e as multas devem ser somadas.",
+      "D": "prevalece o auto de infração lavrado pelo órgão que detenha a atribuição de licenciamento, no caso o estadual.",
+      "E": "o Município não poderia ter fiscalizado, pois a fiscalização é privativa do órgão licenciador."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: art. 17, §3º, da LC nº 140/2011 – a atribuição de fiscalização é comum a todos os entes, mas prevalece o auto de infração ambiental lavrado pelo órgão que detenha a atribuição de licenciamento ou autorização. Por isso E está errada: o Município pode fiscalizar.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-la-008",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t02",
+    "enunciado": "Segundo a Lei Complementar nº 140/2011, inexistindo órgão ambiental capacitado ou conselho de meio ambiente no Município, as ações administrativas municipais até a sua criação serão desempenhadas:",
+    "alternativas": {
+      "A": "pela União, por meio do IBAMA.",
+      "B": "pelo Estado, em atuação supletiva.",
+      "C": "pelo Ministério Público estadual.",
+      "D": "pelo consórcio de Municípios mais próximo.",
+      "E": "pelo CONAMA."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: art. 15, II, da LC nº 140/2011 – inexistindo órgão ambiental capacitado ou conselho de meio ambiente no Município, o Estado deve desempenhar as ações administrativas municipais até a sua criação. Se a lacuna for no Estado, a União atua supletivamente (art. 15, I).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-la-009",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t04",
+    "enunciado": "Na estrutura do Sistema Nacional do Meio Ambiente (SISNAMA), prevista na Lei nº 6.938/1981, o órgão consultivo e deliberativo é:",
+    "alternativas": {
+      "A": "o Conselho de Governo.",
+      "B": "o Ministério do Meio Ambiente.",
+      "C": "o Conselho Nacional do Meio Ambiente (CONAMA).",
+      "D": "o IBAMA.",
+      "E": "o Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: art. 6º, II, da Lei nº 6.938/1981. O Conselho de Governo é o órgão superior; o Ministério do Meio Ambiente, o órgão central; IBAMA e ICMBio são os órgãos executores.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-010",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t04",
+    "enunciado": "No SISNAMA, os órgãos ou entidades estaduais responsáveis pela execução de programas, projetos e pelo controle e fiscalização de atividades capazes de provocar a degradação ambiental, como o IMA em Santa Catarina, são classificados como órgãos:",
+    "alternativas": {
+      "A": "centrais.",
+      "B": "superiores.",
+      "C": "executores.",
+      "D": "seccionais.",
+      "E": "locais."
+    },
+    "correta": "D",
+    "comentario": "Correta a D: art. 6º, V, da Lei nº 6.938/1981 – órgãos seccionais são os órgãos ou entidades estaduais. Os órgãos locais são os municipais (inciso VI), e os executores são o IBAMA e o ICMBio (inciso IV).",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-011",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t03",
+    "enunciado": "Quanto à responsabilidade civil por danos ambientais prevista na Lei nº 6.938/1981, é correto afirmar que o poluidor é obrigado a indenizar ou reparar os danos causados ao meio ambiente e a terceiros afetados por sua atividade:",
+    "alternativas": {
+      "A": "somente se comprovado o dolo.",
+      "B": "somente se comprovada a culpa, nas modalidades negligência, imprudência ou imperícia.",
+      "C": "independentemente da existência de culpa.",
+      "D": "apenas quando a atividade não estiver licenciada.",
+      "E": "apenas se o dano atingir unidade de conservação."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: art. 14, §1º, da Lei nº 6.938/1981 – a responsabilidade civil ambiental é objetiva, independe de culpa. O Ministério Público da União e dos Estados tem legitimidade para propor ação de responsabilidade civil e criminal por danos ao meio ambiente. A existência de licença não afasta o dever de reparar.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-012",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t03",
+    "enunciado": "Para os fins da Lei nº 6.938/1981, poluidor é:",
+    "alternativas": {
+      "A": "apenas a pessoa jurídica de direito privado que explore atividade econômica.",
+      "B": "apenas a pessoa física que pratique diretamente a conduta lesiva.",
+      "C": "a pessoa física ou jurídica, de direito público ou privado, responsável, direta ou indiretamente, por atividade causadora de degradação ambiental.",
+      "D": "somente quem tenha sido condenado criminalmente por crime ambiental.",
+      "E": "a pessoa que exerça atividade sem licença ambiental, exclusivamente."
+    },
+    "correta": "C",
+    "comentario": "Correta a C: art. 3º, IV, da Lei nº 6.938/1981. Note que pessoas jurídicas de direito público também podem ser poluidoras, e a responsabilidade alcança quem contribui indiretamente para a degradação.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "facil"
+  },
+  {
+    "id": "ima-la-013",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t04",
+    "enunciado": "Assinale a alternativa que apresenta um instrumento da Política Nacional do Meio Ambiente previsto no art. 9º da Lei nº 6.938/1981.",
+    "alternativas": {
+      "A": "Outorga dos direitos de uso de recursos hídricos.",
+      "B": "Zoneamento ambiental.",
+      "C": "Estudo de impacto de vizinhança.",
+      "D": "Tombamento.",
+      "E": "Plano diretor municipal."
+    },
+    "correta": "B",
+    "comentario": "Correta a B: o zoneamento ambiental é instrumento da PNMA (art. 9º, II). A outorga de uso de recursos hídricos é instrumento da Política Nacional de Recursos Hídricos (Lei nº 9.433/1997). O estudo de impacto de vizinhança e o plano diretor são instrumentos do Estatuto da Cidade (Lei nº 10.257/2001). O tombamento é regido pelo Decreto-Lei nº 25/1937.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  },
+  {
+    "id": "ima-la-014",
+    "materia": "ima-legislacao-ambiental",
+    "topico": "ima-la-t03",
+    "enunciado": "Ao estabelecer que a Política Nacional do Meio Ambiente visará à imposição, ao poluidor e ao predador, da obrigação de recuperar e/ou indenizar os danos causados e, ao usuário, da contribuição pela utilização de recursos ambientais com fins econômicos, a Lei nº 6.938/1981 consagra, respectivamente, os princípios do:",
+    "alternativas": {
+      "A": "poluidor-pagador e usuário-pagador.",
+      "B": "protetor-recebedor e precaução.",
+      "C": "desenvolvimento sustentável e prevenção.",
+      "D": "usuário-pagador e protetor-recebedor.",
+      "E": "precaução e prevenção."
+    },
+    "correta": "A",
+    "comentario": "Correta a A: art. 4º, VII, da Lei nº 6.938/1981. A obrigação de recuperar/indenizar corresponde ao poluidor-pagador; a contribuição pelo uso econômico de recursos ambientais, ao usuário-pagador. O protetor-recebedor (que recompensa quem protege) está previsto em outras leis, como a Política Nacional de Resíduos Sólidos.",
+    "fonte": "Inédita – estilo FURB",
+    "dificuldade": "media"
+  }
+]
