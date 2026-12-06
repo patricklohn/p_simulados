@@ -15,7 +15,7 @@ export function createPool(): Pool {
     user: Env.DB_USER,
     password: Env.DB_PASSWORD,
     database: Env.DB_NAME,
-    ssl: Env.DB_SSL ? { rejectUnauthorized: false } : undefined,
+    ssl: { rejectUnauthorized: false }, // o Supabase exige SSL
     max: Env.MAX_DB_CONNECTIONS,
     connectionTimeoutMillis: 10_000,
     idleTimeoutMillis: 10_000,

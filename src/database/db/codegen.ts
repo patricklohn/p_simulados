@@ -6,9 +6,9 @@ import { Env } from '@/configs/env';
  * `pnpm migrate:types`: gera/atualiza `model.ts` a partir do banco (kysely-codegen), com o prefixo `i` nas
  * interfaces e preservando os ajustes manuais de tipo. Mesmo script dos backends.
  */
-const { DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME, DB_SSL: isSsl } = Env;
+const { DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME } = Env;
 
-const DATABASE_URL = `postgres://${encodeURIComponent(DB_USER)}:${encodeURIComponent(DB_PASSWORD)}@${DB_HOST}:${DB_PORT}/${DB_NAME}${isSsl ? '?sslmode=no-verify' : ''}`;
+const DATABASE_URL = `postgres://${encodeURIComponent(DB_USER)}:${encodeURIComponent(DB_PASSWORD)}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=no-verify`;
 
 const REQUIRED_TABLES = [
   'user',

@@ -17,7 +17,7 @@ export const Env = {
     return required('DB_HOST');
   },
   get DB_PORT() {
-    return numberOr('DB_PORT', 5432);
+    return numberOr('DB_PORT', 6543);
   },
   get DB_USER() {
     return required('DB_USER');
@@ -27,10 +27,6 @@ export const Env = {
   },
   get DB_NAME() {
     return process.env.DB_NAME ?? 'postgres';
-  },
-  /** Supabase exige SSL. Desligue (`false`) só para um Postgres local. */
-  get DB_SSL() {
-    return process.env.DB_SSL !== 'false';
   },
   /** Conexões por instância. Na Vercel cada função tem a sua pool, então o número fica baixo. */
   get MAX_DB_CONNECTIONS() {
