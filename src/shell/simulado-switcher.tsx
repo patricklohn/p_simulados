@@ -5,6 +5,7 @@ import { LuChevronsUpDown } from 'react-icons/lu';
 import styled from 'styled-components';
 import { Modal } from '@components/modal';
 import { DEFAULT_SIMULADO_ICON, SimuladoPicker } from '@components/simulado-picker';
+import { useAuth } from '@contexts/auth';
 import { useSimulado } from '@contexts/simulado';
 import { useRequestSimulado } from './use-simulado-actions';
 
@@ -66,11 +67,18 @@ const Label = styled.span`
 export function SimuladoSwitcher() {
   const { simulados, catalog, current, select, requestingId } = useSimulado();
   const request = useRequestSimulado();
+  const { reloadMe } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
+
+  const open = () => {
+    setIsOpen(true);
+    // Busca de novo os simulados: um pedido pode ter sido liberado no banco desde que o app abriu.
+    reloadMe().catch(() => undefined);
+  };
 
   return (
     <>
-      <Trigger type="button" onClick={() => setIsOpen(true)} aria-haspopup="dialog" aria-label="Trocar de simulado">
+      <Trigger type="button" onClick={open} aria-haspopup="dialog" aria-label="Trocar de simulado">
         <img src={current?.icon ?? DEFAULT_SIMULADO_ICON} alt="" width={32} height={32} />
         <Label>
           <small>Simulado</small>

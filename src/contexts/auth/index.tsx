@@ -24,6 +24,9 @@ interface iAuthContext {
   reloadMe: () => Promise<void>;
 }
 
+/** Intervalo mínimo entre duas conferências do `/auth/eu` ao voltar para o app. */
+const ME_RECHECK_MS = 30_000;
+
 const AuthContext = createContext<iAuthContext | null>(null);
 
 /**
@@ -57,6 +60,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       unsubscribe();
     };
   }, [loadMe]);
+
+  // Ao voltar para a aba ou para o app instalado, confere de novo os simulados (liberações feitas no banco).
+  useEffect(() => {
+    if (status !== 'authenticated') return;
+    let lastCheck = Date.now();
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - lastCheck < ME_RECHECK_MS) return;
+      lastCheck = Date.now();
+      authApi
+        .me()
+        .then(setMe)
+        .catch(() => undefined);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [status]);
 
   const login = useCallback(
     async (input: iLoginInput) => {
